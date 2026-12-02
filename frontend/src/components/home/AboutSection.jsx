@@ -1,5 +1,6 @@
 import { CheckCircle2, UsersRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { assetUrl } from "../../config/site";
 
 export default function AboutSection() {
   const { t } = useTranslation();
@@ -36,7 +37,7 @@ export default function AboutSection() {
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
           <div className="absolute -bottom-4 -end-4 -z-10 h-2/3 w-2/3 rounded-bl-4xl bg-brand-secondary/15 sm:-bottom-6 sm:-end-6" />
           <img
-            src="/assets/media/about-section.jpg"
+            src={assetUrl("media/about-section.jpg")}
             alt={t("aboutSection.imageAlt")}
             className="aspect-[1.45] w-full object-cover shadow-[0_1.5rem_3.5rem_rgb(14_35_102_/_0.14)] [border-radius:1.5rem_5rem_1.5rem_5rem] sm:aspect-[1.25] lg:aspect-[1.2]"
           />

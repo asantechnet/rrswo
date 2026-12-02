@@ -1,4 +1,5 @@
 import { aboutPageContent } from "../content/aboutPageContent";
+import { assetUrl } from "../config/site";
 
 function AboutRow({ image, imageAlt, title, paragraphs, imageFirst = false, headingLevel = "h2" }) {
   const Heading = headingLevel;
@@ -41,8 +42,8 @@ export default function AboutPage({ locale }) {
 
   return (
     <main className="bg-white pb-10 pt-4 lg:pb-16 lg:pt-10">
-      <AboutRow image="/assets/media/about-us-1.jpg" {...content.overview} />
-      <AboutRow image="/assets/media/about-us-2.png" imageFirst {...content.approach} />
+      <AboutRow image={assetUrl("media/about-us-1.jpg")} {...content.overview} />
+      <AboutRow image={assetUrl("media/about-us-2.png")} imageFirst {...content.approach} />
     </main>
   );
 }

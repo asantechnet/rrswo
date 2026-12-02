@@ -2,6 +2,7 @@ import { ChevronRight, Home } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { localizedPath } from "../../lib/localizedPath";
+import { assetUrl } from "../../config/site";
 
 export default function Breadcrumb({ locale, page }) {
   const { t } = useTranslation();
@@ -14,7 +15,7 @@ export default function Breadcrumb({ locale, page }) {
       className="relative isolate mt-[4.75rem] flex min-h-52 items-center overflow-hidden px-5 py-12 sm:px-8 lg:mt-[5.5rem] lg:min-h-[19.125rem]"
     >
       <img
-        src="/assets/media/breadcrumb.jpg"
+        src={assetUrl("media/breadcrumb.jpg")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 -z-20 size-full object-cover object-center"

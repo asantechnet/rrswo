@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { footerContent } from "../../content/footerContent";
-import { navigationItems } from "../../config/site";
+import { assetUrl, navigationItems } from "../../config/site";
 import { localizedPath } from "../../lib/localizedPath";
 
 const exploreLinks = navigationItems.slice(0, 3);
@@ -83,7 +83,7 @@ export default function Footer({ locale }) {
             <img
               alt="RRSWO"
               className="w-32 xl:w-36"
-              src="/assets/media/logo.png"
+              src={assetUrl("media/logo.png")}
             />
           </Link>
           <p className="max-w-md text-base text-ink lg:text-center lg:text-xl">

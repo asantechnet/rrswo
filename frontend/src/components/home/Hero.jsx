@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { assetUrl } from "../../config/site";
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -9,7 +10,7 @@ export default function Hero() {
       className="relative isolate flex min-h-[42rem] items-center justify-center overflow-hidden bg-brand-primary px-5 pb-28 pt-40 sm:px-8 sm:pt-44 md:min-h-[46rem] md:pt-48"
     >
       <img
-        src="/assets/media/hero-bg.jpg"
+        src={assetUrl("media/hero-bg.jpg")}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 -z-20 size-full object-cover object-center"

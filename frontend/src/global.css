@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: "Peyda";
-  src: url("/assets/fonts/peyda/Peyda-Regular.woff2") format("woff2");
+  src: url("../public/assets/fonts/peyda/Peyda-Regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -21,7 +21,7 @@
 
 @font-face {
   font-family: "Peyda";
-  src: url("/assets/fonts/peyda/Peyda-Medium.woff2") format("woff2");
+  src: url("../public/assets/fonts/peyda/Peyda-Medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -29,7 +29,7 @@
 
 @font-face {
   font-family: "Peyda";
-  src: url("/assets/fonts/peyda/Peyda-SemiBold.woff2") format("woff2");
+  src: url("../public/assets/fonts/peyda/Peyda-SemiBold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -37,7 +37,7 @@
 
 @font-face {
   font-family: "Peyda";
-  src: url("/assets/fonts/peyda/Peyda-Bold.woff2") format("woff2");
+  src: url("../public/assets/fonts/peyda/Peyda-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -45,7 +45,7 @@
 
 @font-face {
   font-family: "Peyda";
-  src: url("/assets/fonts/peyda/Peyda-Black.woff2") format("woff2");
+  src: url("../public/assets/fonts/peyda/Peyda-Black.woff2") format("woff2");
   font-style: normal;
   font-weight: 900;
   font-display: swap;

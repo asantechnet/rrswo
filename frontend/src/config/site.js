@@ -1,5 +1,7 @@
 export const supportedLocales = ["en", "fa", "ps"];
 
+export const assetUrl = (path) => `${import.meta.env.BASE_URL}assets/${path}`;
+
 export const localeMetadata = {
   en: { direction: "ltr", htmlLanguage: "en", flag: "US" },
   fa: { direction: "rtl", htmlLanguage: "fa", flag: "AF" },

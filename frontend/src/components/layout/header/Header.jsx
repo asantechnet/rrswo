@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { navigationItems } from "../../../config/site";
+import { assetUrl, navigationItems } from "../../../config/site";
 import { localizedPath } from "../../../lib/localizedPath";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -28,7 +28,7 @@ export default function Header({ locale, slug }) {
       <div className="relative mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[5.5rem] lg:px-10">
         <Link to={localizedPath(locale)} aria-label="RRSWO home" className="shrink-0">
           <img
-            src="/assets/media/logo.png"
+            src={assetUrl("media/logo.png")}
             alt="RRSWO"
             className="h-10 w-auto drop-shadow-sm transition-opacity duration-300 sm:h-11 lg:h-12"
           />
@@ -95,7 +95,7 @@ export default function Header({ locale, slug }) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-border pb-4">
-          <img src="/assets/media/logo.png" alt="RRSWO" className="h-10 w-auto" />
+          <img src={assetUrl("media/logo.png")} alt="RRSWO" className="h-10 w-auto" />
           <button
             type="button"
             aria-label={t("menu.close")}
