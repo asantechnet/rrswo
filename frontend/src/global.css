@@ -112,16 +112,19 @@ body {
 .locale-en {
   --font-heading-family: "Plus Jakarta Sans", sans-serif;
   --font-body-family: "Manrope", sans-serif;
+  font-family: var(--font-body-family);
 }
 
 .locale-fa {
   --font-heading-family: "Peyda", sans-serif;
   --font-body-family: "Peyda", sans-serif;
+  font-family: var(--font-body-family);
 }
 
 .locale-ps {
   --font-heading-family: "Vazirmatn", sans-serif;
   --font-body-family: "Vazirmatn", sans-serif;
+  font-family: var(--font-body-family);
 }
 
 .locale-fa,

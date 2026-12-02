@@ -209,3 +209,116 @@ The five-hour result depends heavily on receiving the selected logo, approved co
 ## Planning conclusion
 
 The public site confirms a six-item main navigation but not a six-page content estate. The first build should focus on an approved organization-led information architecture and a reusable multilingual frontend, while preserving the option to migrate an audited news/activity archive and add only the backend functions the client actually needs.
+
+## Development Guidelines and Working Rules
+
+The purpose of this section is to guide the RRSWO website project throughout its development. It should keep the code, design, content, and future backend integration consistent as the website is built step by step.
+
+### 1. Before starting any task
+
+- Read `PROJECT_PLAN.md` and the relevant existing files before making changes.
+- Understand the current project structure and reuse existing patterns where they make sense.
+- Follow the agreed project scope and the specific task I give you.
+- If an important requirement is unclear, ask me before making a decision that would significantly affect the project.
+- Do not invent organizational facts, statistics, translations, or client requirements.
+- Do not make unrelated changes.
+
+### 2. Clean project structure
+
+- Organize files and folders by their purpose, using clear and consistent names.
+- Keep pages, layouts, reusable components, content, assets, translations, and utility functions organized.
+- Avoid putting the entire website or all page sections in one large file.
+- Avoid creating unnecessary folders, abstractions, or files for a simple feature.
+- Keep the structure easy for another developer to understand and maintain.
+
+### 3. Reusable components
+
+- Reuse shared components such as the header, footer, buttons, section headings, cards, and form fields where appropriate.
+- Build components that are focused and easy to understand.
+- Avoid duplicating the same UI or logic across multiple pages.
+- Do not force unrelated sections into one overly complicated reusable component.
+- Keep components flexible enough for different content and languages.
+
+### 4. UI and UX quality
+
+- Build a modern, polished, professional website appropriate for an Afghan nonprofit organization.
+- Use the existing RRSWO identity and approved branding as the starting point.
+- Maintain consistent typography, colors, spacing, buttons, cards, and layouts.
+- Make the design visually engaging and distinctive without making it feel crowded or overly decorative.
+- Use meaningful visual hierarchy so visitors can easily understand each page.
+- Ensure layouts work well on mobile, tablet, laptop, and large screens.
+- Handle hover, focus, active, loading, empty, and error states where relevant.
+- Use subtle animations only when they improve the experience; support reduced-motion preferences.
+- Do not add fake statistics, partner logos, claims, or content just to make the design look impressive.
+
+### 5. Accessibility
+
+- Use semantic HTML and a clear heading structure.
+- Make navigation, menus, forms, and interactive controls usable with a keyboard.
+- Provide visible focus states, suitable contrast, meaningful labels, and appropriate image alt text.
+- Use accessible names for icon-only buttons.
+- Test accessibility in both LTR and RTL layouts.
+
+### 6. Three-language and RTL support
+
+- Prepare the website for English, Dari, and Pashto.
+- Keep translated text organized outside page components where practical.
+- Set the correct page language and text direction for each locale.
+- Make sure the entire interface works correctly in both LTR and RTL, including navigation, icons, spacing, cards, forms, and mobile menus.
+- Use CSS logical properties and direction-aware styling where practical.
+- Test with real Dari and Pashto text because their length and layout can differ from English.
+- Do not silently present missing or machine-generated translations as approved content. Clearly identify content that needs review.
+
+### 7. Content and data
+
+- Keep organizational content and sample data separate from presentation components where practical.
+- Use a clear and consistent structure for repeatable content such as articles and activities.
+- Use stable IDs and account for translations and missing content.
+- Clearly document placeholder content and replace it before launch.
+- Preserve the meaning of existing content; do not make unsupported claims.
+- Use approved logos, images, and other assets, and keep their source and approval status clear.
+
+### 8. Frontend logic and maintainability
+
+- Keep business logic, data access, and presentation reasonably separated.
+- Write clear, readable code with consistent naming.
+- Avoid unnecessary dependencies and overly complex solutions.
+- Handle errors and edge cases that are relevant to each feature.
+- Avoid adding comments that merely repeat what the code already says; explain non-obvious decisions when necessary.
+- Do not add features that were not requested without discussing significant scope changes with me.
+
+### 9. Future Laravel and MySQL integration
+
+- The current phase is frontend-first. Do not build a backend until I ask for it.
+- Organize local or sample data so it can later be replaced by Laravel API responses without rebuilding the UI.
+- Keep a simple and consistent data-access boundary; do not overengineer it.
+- Do not hardcode assumptions that every page needs to be dynamic.
+- Clearly distinguish a frontend demonstration from features that are connected to a real backend.
+- Do not claim that a form sends messages, content is saved, or an admin feature works when it is only a prototype.
+
+### 10. Performance and SEO
+
+- Optimize images and avoid unnecessarily large assets or libraries.
+- Consider loading performance, particularly on mobile connections.
+- Use meaningful page titles, descriptions, URLs, and semantic markup where supported by the chosen architecture.
+- Keep the existing website’s URLs and future redirects in mind.
+- Do not claim that client-side React alone solves all indexing or SEO needs; raise rendering and SEO decisions before production launch.
+
+### 11. Verification
+
+After completing each implementation task:
+
+- Run the relevant available checks, such as build, lint, or tests, when appropriate.
+- Check the affected pages or features at relevant screen sizes and in both directions when applicable.
+- Verify navigation, interactions, and language switching for the changes you made.
+- Fix issues caused by your changes.
+- Tell me what you changed, how you verified it, and any remaining issues or limitations.
+- Be honest if you could not run a check or visually inspect the result.
+
+### 12. Working together
+
+- Work step by step based on my requests.
+- Before implementing each new feature or page, refer to `PROJECT_PLAN.md` and follow its applicable guidelines.
+- Update the plan when I approve a significant decision or change in project scope.
+- Do not treat suggestions or unanswered questions in the plan as confirmed decisions.
+- Do not modify the live WordPress website or deploy anything unless I explicitly ask you to.
