@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/600.css";
+@import "@fontsource/vazirmatn/700.css";
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/assets/fonts/peyda/Peyda-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/assets/fonts/peyda/Peyda-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/assets/fonts/peyda/Peyda-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/assets/fonts/peyda/Peyda-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/assets/fonts/peyda/Peyda-Black.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --brand-primary: #0e2366;
+  --brand-secondary: #6688ee;
+  --ink: #131313;
+  --surface: #ffffff;
+  --surface-muted: #f6f8fd;
+  --border: #e2e7f3;
+  --muted: #5d6578;
+  --font-heading-family: "Plus Jakarta Sans", sans-serif;
+  --font-body-family: "Manrope", sans-serif;
+}
+
+@theme inline {
+  --font-heading: var(--font-heading-family);
+  --font-body: var(--font-body-family);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+
+  --text-h1: clamp(2rem, 4vw, 3.25rem);
+  --text-h2: clamp(1.625rem, 3.2vw, 2.5rem);
+  --text-h3: clamp(1.375rem, 2.4vw, 2rem);
+  --text-h4: clamp(1.125rem, 1.8vw, 1.5rem);
+  --text-body-lg: clamp(1rem, 1.2vw, 1.125rem);
+  --text-body-md: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-body-xs: 0.75rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --shadow-card: 0 0.25rem 1.25rem rgb(14 35 102 / 0.08);
+}
+
+html {
+  background: var(--surface);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 20rem;
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body-family);
+  font-size: var(--text-body-md);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.locale-en {
+  --font-heading-family: "Plus Jakarta Sans", sans-serif;
+  --font-body-family: "Manrope", sans-serif;
+}
+
+.locale-fa {
+  --font-heading-family: "Peyda", sans-serif;
+  --font-body-family: "Peyda", sans-serif;
+}
+
+.locale-ps {
+  --font-heading-family: "Vazirmatn", sans-serif;
+  --font-body-family: "Vazirmatn", sans-serif;
+}
+
+.locale-fa,
+.locale-ps {
+  --text-body-lg: clamp(1.125rem, 1.4vw, 1.25rem);
+  --text-body-md: clamp(1rem, 1.2vw, 1.125rem);
+  --text-body-sm: clamp(0.875rem, 1vw, 1rem);
+  --text-body-xs: 0.8125rem;
+}
+
+::selection {
+  background: rgb(102 136 238 / 0.28);
+  color: var(--brand-primary);
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--brand-secondary);
+  outline-offset: 0.1875rem;
+}
+
+@layer components {
+  .h1 { @apply font-heading text-h1 font-bold tracking-tight text-ink; }
+  .h2 { @apply font-heading text-h2 font-bold tracking-tight text-ink; }
+  .h3 { @apply font-heading text-h3 font-bold text-ink; }
+  .h4 { @apply font-heading text-h4 font-semibold text-ink; }
+  .body-lg { @apply font-body text-body-lg text-ink; }
+  .body-md { @apply font-body text-body-md text-ink; }
+  .body-sm { @apply font-body text-body-sm text-muted; }
+}
