@@ -1,7 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { assetUrl } from "../../config/site";
+import { Link } from "react-router-dom";
+import { localizedPath } from "../../lib/localizedPath";
 
-export default function Hero() {
+export default function Hero({ locale }) {
   const { t } = useTranslation();
 
   return (
@@ -31,18 +33,18 @@ export default function Hero() {
           {t("hero.description")}
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#our-work"
-            className="rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7"
+          <Link
+            to={localizedPath(locale, "services")}
+            className="cursor-pointer rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7"
           >
             {t("hero.primaryAction")}
-          </a>
-          <a
-            href="#contact"
-            className="rounded-md border border-white/80 px-6 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7"
+          </Link>
+          <Link
+            to={localizedPath(locale, "contact-us")}
+            className="cursor-pointer rounded-md border border-white/80 px-6 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7"
           >
             {t("hero.secondaryAction")}
-          </a>
+          </Link>
         </div>
       </div>
     </section>

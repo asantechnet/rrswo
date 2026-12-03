@@ -6,7 +6,7 @@ function AboutRow({ image, imageAlt, title, paragraphs, imageFirst = false, head
 
   return (
     <section className="px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div
           className={`flex items-center justify-center lg:col-span-6 ${
             imageFirst ? "order-1" : "order-1 lg:order-2"
@@ -41,7 +41,7 @@ export default function AboutPage({ locale }) {
   const content = aboutPageContent[locale];
 
   return (
-    <main className="bg-white pb-10 pt-4 lg:pb-16 lg:pt-10">
+    <main className="bg-white pb-20 pt-4 sm:pb-24 lg:pb-28 lg:pt-10 xl:pb-16">
       <AboutRow image={assetUrl("media/about-us-1.jpg")} {...content.overview} />
       <AboutRow image={assetUrl("media/about-us-2.png")} imageFirst {...content.approach} />
     </main>

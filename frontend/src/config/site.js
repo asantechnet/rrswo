@@ -14,6 +14,7 @@ export const navigationItems = [
   { key: "services", slug: "services" },
   { key: "activities", slug: "activities" },
   { key: "blog", slug: "blog" },
+  { key: "jobs", slug: "jobs" },
   { key: "contact", slug: "contact-us" },
 ];
 

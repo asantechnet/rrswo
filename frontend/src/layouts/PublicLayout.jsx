@@ -4,7 +4,7 @@ import Header from "../components/layout/header/Header";
 import { localeMetadata } from "../config/site";
 import { useTranslation } from "react-i18next";
 
-export default function PublicLayout({ locale, slug, children }) {
+export default function PublicLayout({ locale, slug, children, hideChrome = false }) {
   const { i18n } = useTranslation();
 
   useEffect(() => {
@@ -21,9 +21,9 @@ export default function PublicLayout({ locale, slug, children }) {
 
   return (
     <div className={`locale-${locale} min-h-screen bg-surface`} dir={localeMetadata[locale].direction}>
-      <Header locale={locale} slug={slug} />
+      {!hideChrome && <Header locale={locale} slug={slug} />}
       {children}
-      <Footer locale={locale} />
+      {!hideChrome && <Footer locale={locale} />}
     </div>
   );
 }

@@ -3,19 +3,11 @@ import { Link } from "react-router-dom";
 import { footerContent } from "../../content/footerContent";
 import { assetUrl, navigationItems } from "../../config/site";
 import { localizedPath } from "../../lib/localizedPath";
+import { socialLinks } from "../../config/socialLinks";
+import Button from "../ui/Button";
 
 const exploreLinks = navigationItems.slice(0, 3);
 const quickLinks = navigationItems.slice(3);
-
-const socialLinks = [
-  {
-    label: "Instagram",
-    iconUrl: "https://cdn.simpleicons.org/instagram/FFFFFF",
-  },
-  { label: "Facebook", iconUrl: "https://cdn.simpleicons.org/facebook/FFFFFF" },
-  { label: "YouTube", iconUrl: "https://cdn.simpleicons.org/youtube/FFFFFF" },
-  { label: "Telegram", iconUrl: "https://cdn.simpleicons.org/telegram/FFFFFF" },
-];
 
 function FooterLinks({ items, locale }) {
   const { t } = useTranslation();
@@ -43,29 +35,31 @@ export default function Footer({ locale }) {
     <footer className="relative space-y-6 bg-surface-muted px-4 pb-6 pt-20 sm:px-6 md:space-y-8 md:px-8 md:pb-8 md:pt-12 lg:px-16 lg:pb-10 lg:pt-20 xl:px-20 xl:pt-24">
       <div className="absolute -top-12 left-1/2 flex w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center text-white sm:w-auto md:-top-9 lg:-top-8">
         <form
-          className="flex w-full items-center gap-2 rounded-2xl bg-brand-primary p-4 shadow-lg shadow-brand-primary/15 sm:w-auto md:gap-10"
+          className="flex w-full flex-col items-center gap-3 rounded-2xl bg-brand-primary p-4 shadow-lg shadow-brand-primary/15 sm:w-auto lg:flex-row lg:gap-10"
           onSubmit={(event) => event.preventDefault()}
         >
           <p className="shrink-0 text-center text-sm font-medium sm:text-base">
             {content.newsletterTitle}
           </p>
-          <div className="relative min-w-0 flex-1 sm:w-72 sm:flex-none">
+          <div className="relative w-full min-w-0 sm:w-72 lg:flex-none">
             <label className="sr-only" htmlFor={`footer-email-${locale}`}>
               {content.newsletterPlaceholder}
             </label>
             <input
-              className="w-full rounded-lg bg-white px-3 py-2 pe-24 text-sm text-ink outline-none ring-brand-secondary transition focus:ring-2"
+              className="w-full rounded-lg border border-transparent bg-white px-3 py-2 pe-24 text-sm text-ink outline-none ring-brand-secondary transition-shadow duration-200 hover:ring-2 focus:ring-2"
               id={`footer-email-${locale}`}
               name="email"
               placeholder={content.newsletterPlaceholder}
               type="email"
             />
-            <button
+            <Button
               className="absolute end-1 top-1/2 -translate-y-1/2 rounded-md bg-brand-secondary px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#5579e8] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-primary"
               type="submit"
+              size="none"
+              variant="unstyled"
             >
               {content.newsletterButton}
-            </button>
+            </Button>
           </div>
         </form>
       </div>
@@ -90,7 +84,7 @@ export default function Footer({ locale }) {
             {content.tagline}
           </p>
           <ul className="flex items-center gap-2 text-white lg:text-lg">
-            {socialLinks.map(({ label, iconUrl }) => (
+            {socialLinks.map(({ label, iconUrl, href }) => (
               <li
                 className="group rounded-full bg-brand-primary p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-brand-secondary hover:shadow-md hover:shadow-brand-secondary/30"
                 key={label}
@@ -98,7 +92,7 @@ export default function Footer({ locale }) {
                 <a
                   aria-label={label}
                   className="block rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2"
-                  href="#"
+                  href={href}
                   onClick={(event) => event.preventDefault()}
                 >
                   <img

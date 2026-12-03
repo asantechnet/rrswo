@@ -4,11 +4,26 @@ export function parseLocalizedPath(pathname) {
   const segments = pathname.split("/").filter(Boolean);
   const locale = supportedLocales.includes(segments[0]) ? segments.shift() : "en";
   const slug = segments.join("/");
+  const activitySegments = slug.split("/");
+  const blogSegments = slug.split("/");
+  const jobSegments = slug.split("/");
+  const activitySlug = activitySegments[0] === "activities" && activitySegments.length === 2
+    ? activitySegments[1]
+    : null;
+  const blogSlug = blogSegments[0] === "blog" && blogSegments.length === 2
+    ? blogSegments[1]
+    : null;
+  const jobSlug = jobSegments[0] === "jobs" && jobSegments.length === 2
+    ? jobSegments[1]
+    : null;
 
   return {
     locale,
     slug,
-    page: pageBySlug[slug] ?? null,
+    page: activitySlug ? pageBySlug.activities : blogSlug ? pageBySlug.blog : jobSlug ? pageBySlug.jobs : pageBySlug[slug] ?? null,
+    activitySlug,
+    blogSlug,
+    jobSlug,
   };
 }
 

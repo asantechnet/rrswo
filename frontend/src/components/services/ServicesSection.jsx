@@ -7,13 +7,12 @@ export default function ServicesSection({ locale }) {
 
   return (
     <section aria-labelledby="services-overview-title" className="overflow-hidden bg-surface-muted px-5 py-18 sm:px-8 sm:py-24 lg:py-30">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><HeartHandshake aria-hidden="true" className="size-5" strokeWidth={2} />{content.homeEyebrow}</p>
           <h2 id="services-overview-title" className="mt-4 font-heading text-h2 font-extrabold leading-[1.2] tracking-tight text-brand-primary">
             {content.homeTitle}
           </h2>
-          <p className="mt-5 text-base leading-8 text-muted sm:text-lg">{content.homeDescription}</p>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">

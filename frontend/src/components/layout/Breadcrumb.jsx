@@ -4,10 +4,12 @@ import { useTranslation } from "react-i18next";
 import { localizedPath } from "../../lib/localizedPath";
 import { assetUrl } from "../../config/site";
 
-export default function Breadcrumb({ locale, page }) {
+export default function Breadcrumb({ locale, page, detailTitle, detailCategory }) {
   const { t } = useTranslation();
   const homePath = localizedPath(locale);
-  const pageTitle = t(`navigation.${page.key}`);
+  const pageTitle = detailTitle ?? t(`navigation.${page.key}`);
+  const breadcrumbTitle = detailCategory ?? pageTitle;
+  const pagePath = localizedPath(locale, page.slug);
 
   return (
     <section
@@ -21,7 +23,7 @@ export default function Breadcrumb({ locale, page }) {
         className="absolute inset-0 -z-20 size-full object-cover object-center"
       />
       <div className="absolute inset-0 -z-10 bg-[#071637]/75" />
-      <div className="mx-auto w-full max-w-6xl text-center text-white">
+      <div className="mx-auto w-full max-w-7xl text-center text-white">
         <h1 id="breadcrumb-title" className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl">
           {pageTitle}
         </h1>
@@ -33,9 +35,10 @@ export default function Breadcrumb({ locale, page }) {
                 {t("navigation.home")}
               </Link>
             </li>
+            {detailTitle && <li className="inline-flex items-center gap-2"><ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" /><Link className="transition hover:text-white" to={pagePath}>{t(`navigation.${page.key}`)}</Link></li>}
             <li className="inline-flex items-center gap-2" aria-current="page">
               <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />
-              <span className="text-white">{pageTitle}</span>
+              <span className="text-white">{breadcrumbTitle}</span>
             </li>
           </ol>
         </nav>

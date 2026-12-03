@@ -8,7 +8,7 @@ export default function AboutSection() {
 
   return (
     <section id="about" aria-labelledby="about-title" className="bg-white px-5 py-18 sm:px-8 sm:py-24 lg:py-30">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
         <div className="max-w-xl">
           <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary">
             <UsersRound aria-hidden="true" className="size-5" strokeWidth={2} />
