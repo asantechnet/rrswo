@@ -14,3 +14,5 @@ frontend/.env
 .laravel-scaffold/
 vendor/
 
+asantech-web
+asantech-web/
