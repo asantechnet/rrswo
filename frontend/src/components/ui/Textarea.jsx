@@ -11,7 +11,7 @@ const Textarea = forwardRef(function Textarea(
       {...props}
       ref={ref}
       aria-invalid={hasError || undefined}
-      className={`w-full rounded-md border bg-white px-3 py-2 text-sm text-ink shadow-sm outline-none transition placeholder:text-muted/75 focus:border-brand-secondary focus:ring-4 focus:ring-brand-secondary/15 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted ${hasError ? "border-red-500 focus:border-red-500 focus:ring-red-500/15" : "border-border"} ${className ?? ""}`}
+      className={`w-full rounded-md border bg-white px-3 py-2 !text-base text-ink shadow-[0_1px_2px_rgb(14_35_102_/_0.035)] outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-muted/75 hover:border-brand-secondary/55 focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/12 sm:!text-sm disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted ${hasError ? "border-red-500 hover:border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/12" : "border-border"} ${className ?? ""}`}
     />
   );
 });

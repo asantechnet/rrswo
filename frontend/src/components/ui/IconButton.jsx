@@ -4,12 +4,19 @@ import Button from "./Button";
 const sizes = {
   sm: "size-9",
   md: "size-10",
-  lg: "size-11",
+  lg: "size-10 sm:size-11",
   none: "",
 };
 
 const IconButton = forwardRef(function IconButton(
-  { "aria-label": ariaLabel, children, className, size = "md", variant = "outline", ...props },
+  {
+    "aria-label": ariaLabel,
+    children,
+    className,
+    size = "md",
+    variant = "outline",
+    ...props
+  },
   ref,
 ) {
   if (!ariaLabel) {

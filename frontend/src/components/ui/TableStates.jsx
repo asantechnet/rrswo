@@ -3,8 +3,8 @@ import Skeleton from "./Skeleton";
 
 function TableStateRow({ children, columnCount }) {
   return (
-    <tr>
-      <td className="px-4 py-8 text-center sm:px-5" colSpan={columnCount}>
+    <tr className="block sm:table-row">
+      <td className="block px-4 py-10 text-center sm:table-cell sm:px-5 sm:py-14" colSpan={columnCount}>
         {children}
       </td>
     </tr>
@@ -17,10 +17,10 @@ export function TableLoadingState({
   rows = 5,
 }) {
   return Array.from({ length: rows }, (_, index) => (
-    <tr key={`loading-row-${index}`}>
+    <tr className="mb-3 block rounded-md border border-border bg-white p-4 last:mb-0 sm:mb-0 sm:table-row sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0" key={`loading-row-${index}`}>
       {Array.from({ length: columnCount }, (_, columnIndex) => (
-        <td className="px-4 py-3.5 sm:px-5" key={`loading-cell-${columnIndex}`}>
-          <Skeleton className="h-5 w-full max-w-48" />
+        <td className="block py-2.5 first:pt-0 last:pb-0 sm:table-cell sm:px-5 sm:py-3.5" key={`loading-cell-${columnIndex}`}>
+          <Skeleton className={columnIndex === 0 ? "h-5 w-full max-w-48" : "h-4 w-full max-w-32"} />
           {index === 0 && columnIndex === 0 && (
             <span className="sr-only" role="status">
               {label}
@@ -32,12 +32,14 @@ export function TableLoadingState({
   ));
 }
 
-export function TableEmptyState({ children, columnCount }) {
+export function TableEmptyState({ action, children, columnCount, title }) {
   return (
     <TableStateRow columnCount={columnCount}>
-      <p className="text-sm text-muted" role="status">
-        {children}
-      </p>
+      <div className="mx-auto grid max-w-sm justify-items-center gap-2">
+        <h3 className="font-heading text-base font-extrabold text-ink" role="status">{title}</h3>
+        {children && <p className="text-sm leading-6 text-muted">{children}</p>}
+        {action && <div className="pt-2">{action}</div>}
+      </div>
     </TableStateRow>
   );
 }
@@ -47,15 +49,15 @@ export function TableErrorState({
   columnCount,
   onRetry,
   retryLabel,
+  title,
 }) {
   return (
     <TableStateRow columnCount={columnCount}>
-      <div className="flex flex-col items-center gap-3">
-        <p className="text-sm text-red-700" role="alert">
-          {children}
-        </p>
+      <div className="mx-auto grid max-w-sm justify-items-center gap-2">
+        <h3 className="font-heading text-base font-extrabold text-ink" role="alert">{title}</h3>
+        {children && <p className="text-sm leading-6 text-muted">{children}</p>}
         {onRetry && (
-          <Button onClick={onRetry} size="sm" variant="outline">
+          <Button className="mt-2" onClick={onRetry} size="sm" variant="outline">
             {retryLabel}
           </Button>
         )}

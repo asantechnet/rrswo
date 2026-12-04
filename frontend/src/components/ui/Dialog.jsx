@@ -31,13 +31,15 @@ export default function Dialog({
 
   return (
     <DialogPrimitive.Root {...rootProps} onOpenChange={onOpenChange}>
-      {trigger && <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>}
+      {trigger && (
+        <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>
+      )}
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-brand-primary/45 backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className="ui-dialog-overlay fixed inset-0 z-50 bg-brand-primary/45 backdrop-blur-sm" />
         <DialogPrimitive.Content
           {...contentAriaProps}
           className={joinClasses(
-            "fixed start-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 rounded-xl border border-border bg-white p-5 text-start shadow-2xl outline-none sm:w-full sm:p-6",
+            "ui-dialog-content fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 rounded-md border border-border bg-white p-4 text-start shadow-2xl outline-none sm:w-full sm:p-6",
             "max-h-[calc(100dvh-2rem)] overflow-y-auto",
             className,
           )}
@@ -56,7 +58,11 @@ export default function Dialog({
             </div>
             {showClose && (
               <DialogPrimitive.Close asChild>
-                <IconButton aria-label={closeLabel} className="-me-2 -mt-2 text-muted hover:bg-surface-muted hover:text-ink" size="sm">
+                <IconButton
+                  aria-label={closeLabel}
+                  className="-me-2 -mt-2 text-muted hover:bg-surface-muted hover:text-ink"
+                  size="sm"
+                >
                   <X aria-hidden="true" className="size-4" />
                 </IconButton>
               </DialogPrimitive.Close>

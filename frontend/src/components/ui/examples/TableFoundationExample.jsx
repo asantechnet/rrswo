@@ -1,8 +1,14 @@
 import { useMemo, useState } from "react";
+import { SlidersHorizontal } from "lucide-react";
 import Badge from "../Badge";
 import Button from "../Button";
 import DataTable from "../DataTable";
+import DropdownSelect from "../DropdownSelect";
+import Field from "../Field";
+import FilterBar from "../FilterBar";
+import FilterPopover from "../FilterPopover";
 import Pagination from "../Pagination";
+import SearchField from "../SearchField";
 
 const temporaryRecords = [
   {
@@ -42,6 +48,12 @@ const statusVariants = {
   Draft: "warning",
   Published: "success",
 };
+
+const statusOptions = [
+  { label: "Published", value: "Published" },
+  { label: "Draft", value: "Draft" },
+  { label: "Archived", value: "Archived" },
+];
 
 const columns = [
   { accessorKey: "title", header: "Title" },
@@ -85,20 +97,49 @@ export default function TableFoundationExample() {
   const [state, setState] = useState("ready");
   const [sorting, setSorting] = useState([]);
   const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 2 });
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState("");
+  const [draftStatus, setDraftStatus] = useState("");
+  const [filterOpen, setFilterOpen] = useState(false);
   const isServerControlled = mode === "server";
-  const pageCount = Math.ceil(temporaryRecords.length / pagination.pageSize);
+  const filteredRecords = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    return temporaryRecords.filter((record) => (
+      (!normalizedQuery || record.title.toLocaleLowerCase().includes(normalizedQuery))
+      && (!status || record.status === status)
+    ));
+  }, [query, status]);
+  const pageCount = Math.max(1, Math.ceil(filteredRecords.length / pagination.pageSize));
   const serverRows = useMemo(() => {
-    const sorted = sortRecords(temporaryRecords, sorting);
+    const sorted = sortRecords(filteredRecords, sorting);
     const start = pagination.pageIndex * pagination.pageSize;
     return sorted.slice(start, start + pagination.pageSize);
-  }, [pagination, sorting]);
+  }, [filteredRecords, pagination, sorting]);
   const data =
-    state === "empty" ? [] : isServerControlled ? serverRows : temporaryRecords;
+    state === "empty" ? [] : isServerControlled ? serverRows : filteredRecords;
 
   function handleSortingChange(updater) {
     setSorting(updater);
     setPagination((current) => ({ ...current, pageIndex: 0 }));
   }
+
+  function resetPagination() {
+    setPagination((current) => ({ ...current, pageIndex: 0 }));
+  }
+
+  function handleFilterOpenChange(nextOpen) {
+    if (nextOpen) setDraftStatus(status);
+    setFilterOpen(nextOpen);
+  }
+
+  function clearFilters() {
+    setQuery("");
+    setStatus("");
+    setDraftStatus("");
+    resetPagination();
+  }
+
+  const activeFilterCount = Number(Boolean(query)) + Number(Boolean(status));
 
   return (
     <section
@@ -133,10 +174,57 @@ export default function TableFoundationExample() {
           Reset state
         </Button>
       </div>
+      <FilterBar
+        activeFilterCount={activeFilterCount}
+        activeFiltersLabel="active"
+        clearLabel="Clear all"
+        label="Temporary table filters"
+        onClear={clearFilters}
+      >
+        <SearchField
+          className="min-w-0 flex-1"
+          clearLabel="Clear search"
+          label="Search temporary records"
+          onChange={(event) => {
+            setQuery(event.target.value);
+            resetPagination();
+          }}
+          onClear={() => {
+            setQuery("");
+            resetPagination();
+          }}
+          placeholder="Search temporary records"
+          value={query}
+        />
+        <FilterPopover
+          activeFilterCount={Number(Boolean(status))}
+          activeFiltersLabel="active"
+          applyLabel="Apply filters"
+          clearLabel="Clear status"
+          onApply={() => {
+            setStatus(draftStatus);
+            resetPagination();
+          }}
+          onClear={() => setDraftStatus("")}
+          onOpenChange={handleFilterOpenChange}
+          open={filterOpen}
+          title="Filter temporary records"
+          trigger={<Button aria-label="Filter temporary records" className="px-2.5 sm:px-3" startIcon={<SlidersHorizontal aria-hidden="true" className="size-4" />} variant="outline"><span className="hidden sm:inline">Filters</span></Button>}
+        >
+          <Field label="Status">
+            <DropdownSelect
+              onValueChange={setDraftStatus}
+              options={statusOptions}
+              placeholder="All statuses"
+              value={draftStatus}
+            />
+          </Field>
+        </FilterPopover>
+      </FilterBar>
       <DataTable
         columns={columns}
         data={data}
-        emptyMessage="The temporary fixture has no records."
+        emptyMessage="No temporary records match the current search or filter."
         error={state === "error"}
         errorMessage="The temporary fixture could not load its records."
         getRowId={(row) => row.id}

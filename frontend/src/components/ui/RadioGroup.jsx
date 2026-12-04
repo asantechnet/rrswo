@@ -43,7 +43,10 @@ const RadioGroup = forwardRef(function RadioGroup(
             >
               <RadioGroupPrimitive.Indicator className="size-2.5 rounded-full bg-current" />
             </RadioGroupPrimitive.Item>
-            <label className={`text-sm text-ink ${optionDisabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"}`} htmlFor={optionId}>
+            <label
+              className={`text-sm text-ink ${optionDisabled ? "cursor-not-allowed opacity-55" : "cursor-pointer"}`}
+              htmlFor={optionId}
+            >
               {option.label}
             </label>
           </div>
