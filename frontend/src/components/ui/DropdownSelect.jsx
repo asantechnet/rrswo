@@ -1,10 +1,7 @@
 import { forwardRef, useId } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";
-
-function joinClasses(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
+import { fieldControlClassName } from "./fieldStyles";
 
 /**
  * A styled, controlled single-value select for dashboard fields.
@@ -43,13 +40,11 @@ const DropdownSelect = forwardRef(function DropdownSelect(
         ref={ref}
         aria-invalid={hasError || undefined}
         aria-required={required || undefined}
-        className={joinClasses(
-          "inline-flex min-h-10 w-full items-center justify-between gap-3 rounded-md border bg-white px-3 py-2 text-start !text-base text-ink shadow-[0_1px_2px_rgb(14_35_102_/_0.035)] outline-none transition-[border-color,box-shadow,background-color] duration-200 hover:border-brand-secondary/55 focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/12 sm:!text-sm",
-          "data-[placeholder]:text-muted/75 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted",
-          hasError && "border-red-500 hover:border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/12",
-          !hasError && "border-border",
+        className={fieldControlClassName({
           className,
-        )}
+          error: hasError,
+          extra: "inline-flex min-h-10 w-full items-center justify-between gap-3 px-3 py-2 text-start !text-base data-[placeholder]:text-muted/75 sm:!text-sm",
+        })}
         dir={dir}
         id={triggerId}
       >

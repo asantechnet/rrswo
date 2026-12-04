@@ -3,6 +3,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Clock3 } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import Button from "./Button";
 import DropdownSelect from "./DropdownSelect";
+import { fieldControlClassName } from "./fieldStyles";
 import {
   calendarForLocale,
   calendarPartsToValue,
@@ -127,13 +128,11 @@ const DatePicker = forwardRef(function DatePicker(
           ref={ref}
           aria-invalid={hasError || undefined}
           aria-required={required || undefined}
-          className={joinClasses(
-            "inline-flex min-h-10 w-full flex-nowrap items-center justify-between gap-2 rounded-md border bg-white px-3 py-2 text-start !text-sm font-normal shadow-[0_1px_2px_rgb(14_35_102_/_0.035)] outline-none transition-[border-color,box-shadow,background-color] duration-200 hover:border-brand-secondary/55 focus:border-brand-secondary focus:ring-2 focus:ring-brand-secondary/12 focus-visible:outline-none sm:!text-base",
-            "disabled:bg-surface-muted disabled:text-muted",
-            hasError && "border-red-500 hover:border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/12",
-            !hasError && "border-border",
+          className={fieldControlClassName({
             className,
-          )}
+            error: hasError,
+            extra: "inline-flex min-h-10 w-full flex-nowrap items-center justify-between gap-2 px-3 py-2 text-start !text-sm font-normal focus-visible:outline-none sm:!text-base",
+          })}
           disabled={disabled}
           dir={dir}
           id={triggerId}

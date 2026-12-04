@@ -54,9 +54,9 @@ export default function QuickContact({ light = false }) {
           <ul className="mt-2.5 grid grid-cols-4 gap-1.5">
             {socialLinks.map(({ label, iconUrl, href }) => (
               <li key={label}>
-                <a aria-label={label} className="flex items-center justify-center rounded-md py-1 transition hover:bg-brand-secondary/10" href={href} onClick={(event) => href === "#" && event.preventDefault()}>
-                  <span className="grid size-8 place-items-center rounded-full bg-brand-primary transition-colors duration-200 hover:bg-brand-secondary">
-                    <img alt="" className="size-4" src={iconUrl} />
+                <a aria-label={label} className="group flex items-center justify-center py-1" href={href} onClick={(event) => href === "#" && event.preventDefault()}>
+                  <span className="grid size-8 place-items-center rounded-full bg-brand-primary transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:bg-brand-secondary">
+                    <img alt="" className="size-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" src={iconUrl} />
                   </span>
                 </a>
               </li>

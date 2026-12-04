@@ -1,0 +1,108 @@
+import { useId, useState } from "react";
+import { editorLocales } from "./editorLocales";
+
+/**
+ * Renders every locale panel once and hides inactive panels instead of
+ * unmounting them. This preserves native and React Hook Form field values when
+ * the editor changes language, even when a module has custom field controls.
+ */
+export default function LocalizedEditorFields({
+  children,
+  className = "",
+  defaultLocale = "en",
+  description = "Choose a language to edit its translated fields.",
+  locales = editorLocales,
+  tabLabel = "Editing language",
+}) {
+  const [activeLocale, setActiveLocale] = useState(defaultLocale);
+  const instanceId = useId().replace(/:/g, "");
+
+  return (
+    <section
+      className={`w-full min-w-0 max-w-full rounded-lg border border-border bg-white p-4 shadow-card sm:p-6 ${className}`}
+    >
+      <div className="border-b border-border pb-4">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-heading text-base font-extrabold text-ink">
+              {tabLabel}
+            </h2>
+            {description && (
+              <p className="mt-1 text-sm text-muted">{description}</p>
+            )}
+          </div>
+          <span className="text-xs font-bold uppercase tracking-wide text-brand-primary">
+            {locales.find((locale) => locale.code === activeLocale)?.label}
+          </span>
+        </div>
+        <div
+          aria-label={tabLabel}
+          className="mt-4 grid w-full max-w-full grid-cols-3 rounded-md border border-border bg-surface-muted p-1"
+          role="tablist"
+        >
+          {locales.map((locale) => {
+            const isActive = activeLocale === locale.code;
+            const tabId = `${instanceId}-${locale.code}-tab`;
+            const panelId = `${instanceId}-${locale.code}-panel`;
+            return (
+              <button
+                aria-controls={panelId}
+                aria-selected={isActive}
+                className={`min-h-10 rounded-sm px-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 ${isActive ? "bg-brand-primary text-white shadow-sm" : "text-muted hover:bg-white hover:text-ink"}`}
+                id={tabId}
+                key={locale.code}
+                onClick={() => setActiveLocale(locale.code)}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
+                    return;
+                  event.preventDefault();
+                  const currentIndex = locales.findIndex(
+                    (item) => item.code === locale.code,
+                  );
+                  const offset = event.key === "ArrowRight" ? 1 : -1;
+                  const nextIndex =
+                    (currentIndex + offset + locales.length) % locales.length;
+                  setActiveLocale(locales[nextIndex].code);
+                  document
+                    .getElementById(
+                      `${instanceId}-${locales[nextIndex].code}-tab`,
+                    )
+                    ?.focus();
+                }}
+                role="tab"
+                tabIndex={isActive ? 0 : -1}
+                type="button"
+              >
+                {locale.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {locales.map((locale) => {
+        const isActive = activeLocale === locale.code;
+        const tabId = `${instanceId}-${locale.code}-tab`;
+        const panelId = `${instanceId}-${locale.code}-panel`;
+        return (
+          <div
+            aria-labelledby={tabId}
+            className="w-full min-w-0 max-w-full pt-5"
+            dir={locale.direction}
+            hidden={!isActive}
+            id={panelId}
+            key={locale.code}
+            lang={locale.language ?? locale.code}
+            role="tabpanel"
+          >
+            {children({
+              direction: locale.direction,
+              isActive,
+              locale: locale.code,
+            })}
+          </div>
+        );
+      })}
+    </section>
+  );
+}

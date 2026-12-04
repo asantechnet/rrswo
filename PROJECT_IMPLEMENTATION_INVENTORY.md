@@ -1,22 +1,22 @@
 # RRSWO Implementation Inventory
 
-**Purpose:** a factual map of the current codebase before the public website is connected to a Laravel/MySQL backend and an editorial dashboard.  This describes the implementation currently present in the repository; it is not a statement that all displayed content, forms, or links are live.
+**Purpose:** a factual map of the current codebase before the public website is connected to a Laravel/MySQL backend and an editorial dashboard. This describes the implementation currently present in the repository; it is not a statement that all displayed content, forms, or links are live.
 
 **Reviewed:** 3 December 2026 (Asia/Kabul)
 
 ## 1. Current architecture
 
-| Area | Current implementation | Status |
-| --- | --- | --- |
-| Public website | Separate React 19 + Vite frontend in `frontend/` | Implemented |
-| Styling | Tailwind CSS 4 and custom global styles | Implemented |
-| Routing | React Router with a locale-aware path parser | Implemented |
-| Languages | English (`en`), Dari (`fa`), Pashto (`ps`); Dari and Pashto render RTL | Implemented with local text/data |
-| Content data | JavaScript content modules in `frontend/src/content/` | Local preview data only |
-| Backend | Separate Laravel 13 application in `backend/` | Framework baseline only |
-| Database | Laravel baseline migrations for users, cache, queue jobs, and Sanctum tokens | No RRSWO content tables yet |
-| Public API | Default authenticated `/api/user` endpoint only | No RRSWO API yet |
-| Dashboard | None | Not implemented |
+| Area           | Current implementation                                                       | Status                           |
+| -------------- | ---------------------------------------------------------------------------- | -------------------------------- |
+| Public website | Separate React 19 + Vite frontend in `frontend/`                             | Implemented                      |
+| Styling        | Tailwind CSS 4 and custom global styles                                      | Implemented                      |
+| Routing        | React Router with a locale-aware path parser                                 | Implemented                      |
+| Languages      | English (`en`), Dari (`fa`), Pashto (`ps`); Dari and Pashto render RTL       | Implemented with local text/data |
+| Content data   | JavaScript content modules in `frontend/src/content/`                        | Local preview data only          |
+| Backend        | Separate Laravel 13 application in `backend/`                                | Framework baseline only          |
+| Database       | Laravel baseline migrations for users, cache, queue jobs, and Sanctum tokens | No RRSWO content tables yet      |
+| Public API     | Default authenticated `/api/user` endpoint only                              | No RRSWO API yet                 |
+| Dashboard      | None                                                                         | Not implemented                  |
 
 The frontend includes `VITE_API_BASE_URL` in `.env.example`, set to `http://localhost:8000/api`, but no frontend API client uses it yet. `blogRepository.js` is the current adapter boundary: it reads local blog data and is the most direct starting point for replacing preview data with API requests.
 
@@ -24,16 +24,16 @@ The frontend includes `VITE_API_BASE_URL` in `.env.example`, set to `http://loca
 
 English uses the root path. Dari and Pashto add a locale prefix. For example, `/jobs` is English, `/fa/jobs` is Dari, and `/ps/jobs` is Pashto.
 
-| Route pattern | Page | Detail routes |
-| --- | --- | --- |
-| `/` | Home | — |
-| `/about-us` | About Us | — |
-| `/services` | Services | — |
-| `/activities` | Activities archive | `/activities/:activityId` |
-| `/blog` | Blog archive | `/blog/:slug` |
-| `/jobs` | Jobs archive | `/jobs/:jobId` |
-| `/contact-us` | Contact Us | — |
-| any unrecognized path | 404 page | — |
+| Route pattern         | Page               | Detail routes             |
+| --------------------- | ------------------ | ------------------------- |
+| `/`                   | Home               | —                         |
+| `/about-us`           | About Us           | —                         |
+| `/services`           | Services           | —                         |
+| `/activities`         | Activities archive | `/activities/:activityId` |
+| `/blog`               | Blog archive       | `/blog/:slug`             |
+| `/jobs`               | Jobs archive       | `/jobs/:jobId`            |
+| `/contact-us`         | Contact Us         | —                         |
+| any unrecognized path | 404 page           | —                         |
 
 The app does not use a route declaration per page. `App.jsx` reads the browser path with `parseLocalizedPath`, determines the locale and content item, then chooses the page component. A valid activity, blog, or job detail URL is therefore limited to IDs/slugs in its local content module.
 
@@ -148,35 +148,35 @@ All home text is currently loaded from i18n messages or local content modules. T
 
 ## 5. Reusable UI and interaction components
 
-| Component | Used for | Current behavior |
-| --- | --- | --- |
-| `ActivityCard` | Activity archive and home carousel | Detail link, image hover, date/location/category metadata |
-| `BlogCard` | Blog archive, home carousel, related blog carousel | Detail link, date/reading-time metadata |
-| `JobCard` | Jobs archive | Detail link, job metadata |
-| `ActivitiesCarousel` | Home | Swiper autoplay, arrows, dots, RTL direction, reduced-motion support |
-| `BlogsCarousel` | Home and blog detail | Same carousel behavior; accepts an optional list/title/compact variant |
-| `CommunityBanner` | Home and Jobs | Reusable two-column content banner |
-| `ContactForm` | Contact | Validates and starts WhatsApp message; no backend request |
-| `LanguageSwitcher` | Header | Changes locale path; no translation-availability handling |
-| `QuickContact` | Header | Opens/ closes popover; social URLs are placeholders |
+| Component            | Used for                                           | Current behavior                                                       |
+| -------------------- | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `ActivityCard`       | Activity archive and home carousel                 | Detail link, image hover, date/location/category metadata              |
+| `BlogCard`           | Blog archive, home carousel, related blog carousel | Detail link, date/reading-time metadata                                |
+| `JobCard`            | Jobs archive                                       | Detail link, job metadata                                              |
+| `ActivitiesCarousel` | Home                                               | Swiper autoplay, arrows, dots, RTL direction, reduced-motion support   |
+| `BlogsCarousel`      | Home and blog detail                               | Same carousel behavior; accepts an optional list/title/compact variant |
+| `CommunityBanner`    | Home and Jobs                                      | Reusable two-column content banner                                     |
+| `ContactForm`        | Contact                                            | Validates and starts WhatsApp message; no backend request              |
+| `LanguageSwitcher`   | Header                                             | Changes locale path; no translation-availability handling              |
+| `QuickContact`       | Header                                             | Opens/ closes popover; social URLs are placeholders                    |
 
 ## 6. Content, translations, and assets
 
 ### Local content files
 
-| File | Content it provides |
-| --- | --- |
-| `aboutPageContent.js` | About page’s two sections |
-| `activitiesContent.js` | Activity archive labels, 6 activity records, dates, and closing content |
-| `blogsContent.js` | Blog labels and 4 post records |
-| `blogRepository.js` | Local abstraction for listing/finding blogs |
-| `jobsContent.js` | Jobs labels and 3 sample job records |
-| `servicesContent.js` | Home and services-page text and six services |
-| `testimonialContent.js` | One testimonial per locale |
-| `homeActivitiesContent.js` | Home activities-carousel labels |
-| `homeBannerContent.js` | Community banner |
-| `footerContent.js` | Footer text |
-| `i18n/messages.js` | Shared UI labels, navigation, hero, contact, and other interface strings |
+| File                       | Content it provides                                                      |
+| -------------------------- | ------------------------------------------------------------------------ |
+| `aboutPageContent.js`      | About page’s two sections                                                |
+| `activitiesContent.js`     | Activity archive labels, 6 activity records, dates, and closing content  |
+| `blogsContent.js`          | Blog labels and 4 post records                                           |
+| `blogRepository.js`        | Local abstraction for listing/finding blogs                              |
+| `jobsContent.js`           | Jobs labels and 3 sample job records                                     |
+| `servicesContent.js`       | Home and services-page text and six services                             |
+| `testimonialContent.js`    | One testimonial per locale                                               |
+| `homeActivitiesContent.js` | Home activities-carousel labels                                          |
+| `homeBannerContent.js`     | Community banner                                                         |
+| `footerContent.js`         | Footer text                                                              |
+| `i18n/messages.js`         | Shared UI labels, navigation, hero, contact, and other interface strings |
 
 Every repeatable record currently contains locale-specific content in an object keyed by `en`, `fa`, and `ps`, with English used as a fallback in components. This gives a useful shape for a future translation-aware API, but it does not yet distinguish approved translations from fallback text.
 
@@ -200,16 +200,16 @@ Every repeatable record currently contains locale-specific content in an object 
 
 The following is a data map, not a commitment to make every item dynamic.
 
-| Public area | Minimum dynamic records | Dashboard actions needed |
-| --- | --- | --- |
-| Blog | Post, category, locale content, author/display attribution, image, publication status/date | Create/edit, draft/publish, unpublish, archive, choose feature image, manage translations |
-| Activities | Activity, category, locale content, image, date, location, status | Create/edit, draft/publish, archive, manage translations |
-| Jobs | Vacancy, department, employment type, location, deadline, locale content, status | Create/edit, publish, close/archive, filter/search fields, manage translations |
-| Homepage | Selected/featured blog and activity records; optional editable hero/banner/testimonial | Curate featured items; edit only approved structured sections |
-| Static pages/services | Localized structured page sections and service areas | Edit approved fields; avoid an unrestricted page builder initially |
-| Contact | Contact details and, if approved, contact messages | Edit details; review/export messages only if form storage is required |
-| Media | File, alt text, attribution/rights, locale relevance, usage | Upload, select, replace, delete/archive with access control |
-| Accounts | Admin/editor user and role | Invite/manage staff and permissions |
+| Public area           | Minimum dynamic records                                                                    | Dashboard actions needed                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Blog                  | Post, category, locale content, author/display attribution, image, publication status/date | Create/edit, draft/publish, unpublish, archive, choose feature image, manage translations |
+| Activities            | Activity, category, locale content, image, date, location, status                          | Create/edit, draft/publish, archive, manage translations                                  |
+| Jobs                  | Vacancy, department, employment type, location, deadline, locale content, status           | Create/edit, publish, close/archive, filter/search fields, manage translations            |
+| Homepage              | Selected/featured blog and activity records; optional editable hero/banner/testimonial     | Curate featured items; edit only approved structured sections                             |
+| Static pages/services | Localized structured page sections and service areas                                       | Edit approved fields; avoid an unrestricted page builder initially                        |
+| Contact               | Contact details and, if approved, contact messages                                         | Edit details; review/export messages only if form storage is required                     |
+| Media                 | File, alt text, attribution/rights, locale relevance, usage                                | Upload, select, replace, delete/archive with access control                               |
+| Accounts              | Admin/editor user and role                                                                 | Invite/manage staff and permissions                                                       |
 
 ## 9. Known boundaries before backend work begins
 

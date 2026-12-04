@@ -1,4 +1,3 @@
-import { lazy, Suspense } from "react";
 import { BrowserRouter, useLocation } from "react-router-dom";
 import "./i18n";
 import AboutSection from "./components/home/AboutSection";
@@ -25,10 +24,6 @@ import JobsPage from "./pages/JobsPage";
 import { getActivityBySlug } from "./content/activitiesContent";
 import { blogRepository } from "./content/blogRepository";
 import { getJobBySlug } from "./content/jobsContent";
-
-const ComponentPreview = import.meta.env.DEV
-  ? lazy(() => import("./dev/ComponentPreview.jsx"))
-  : null;
 
 function LocalizedSite() {
   const { pathname } = useLocation();
@@ -121,21 +116,5 @@ export default function App() {
 }
 
 function AppRoute() {
-  const { pathname } = useLocation();
-
-  if (ComponentPreview && pathname === "/__ui-preview") {
-    return (
-      <Suspense
-        fallback={
-          <main className="p-8 text-sm text-muted">
-            Loading component preview…
-          </main>
-        }
-      >
-        <ComponentPreview />
-      </Suspense>
-    );
-  }
-
   return <LocalizedSite />;
 }
