@@ -34,6 +34,7 @@ function FooterLinks({ items, locale }) {
 
 export default function Footer({ locale }) {
   const content = footerContent[locale] ?? footerContent.en;
+  const { t } = useTranslation();
   const { settings, status } = useFooterSettings();
   const { register, handleSubmit, formState: { errors } } = useForm();
   const whatsappNumber = phoneDigits(settings?.phone);
@@ -61,7 +62,7 @@ export default function Footer({ locale }) {
               {content.newsletterPlaceholder}
             </label>
             <Input
-              className="w-full rounded-lg border border-transparent bg-white px-3 py-2 pe-24 text-sm text-ink outline-none ring-brand-secondary transition-shadow duration-200 hover:ring-2 focus:ring-2"
+              className={`w-full rounded-lg border border-transparent bg-white py-2 text-left text-sm text-ink outline-none ring-brand-secondary transition-shadow duration-200 hover:ring-2 focus:ring-2 ${locale === "en" ? "pl-3 pr-24 placeholder:text-left" : "pl-24 pr-3 placeholder:text-right"}`}
               id={`footer-phone-${locale}`}
               autoComplete="tel"
               dir="ltr"
@@ -107,6 +108,16 @@ export default function Footer({ locale }) {
           <p className="max-w-md text-base text-ink lg:text-center lg:text-xl">
             {status === "loading" ? <Skeleton className="inline-block h-6 w-64 max-w-full" /> : status === "error" && !settings ? <span role="status">{locale === "en" ? "Footer information could not be loaded." : locale === "fa" ? "اطلاعات پاورقی بارگذاری نشد." : "د پاورقۍ معلومات پورته نه شول."}</span> : settings?.translations?.[locale]?.description}
           </p>
+          {(settings?.phone || settings?.email) && (
+            <div className="flex flex-col gap-1 text-sm text-ink lg:items-center">
+              {settings.phone && (
+                <p>{t("contact.ways.phoneTitle")}: {" "}<a className="text-brand-primary hover:underline" dir="ltr" href={`tel:+${phoneDigits(settings.phone)}`}>{settings.phone}</a></p>
+              )}
+              {settings.email && (
+                <p>{t("contact.ways.emailTitle")}: {" "}<a className="break-all text-brand-primary hover:underline" dir="ltr" href={`mailto:${settings.email}`}>{settings.email}</a></p>
+              )}
+            </div>
+          )}
           <ul aria-busy={status === "loading"} className="flex min-h-8 items-center gap-2 text-white lg:text-lg">
             {status === "loading" && <li><Skeleton className="h-8 w-32" /></li>}
             {socialNetworks.filter(({ key }) => settings?.[key]).map(({ key, label, iconUrl }) => (
