@@ -90,6 +90,7 @@ export const mediaMessages = {
     pickerTitle: "انتخاب تصویر",
     pickerDescription: "یک تصویر انتخاب یا بارگذاری کنید.",
     usage: {
+      "banner.image": "بنر - تصویر",
       "branding.dark_logo": "نشان تیرهٔ هویت بصری",
       "branding.white_logo": "نشان سفید هویت بصری",
       "branding.favicon": "فاوآیکن هویت بصری",
@@ -139,6 +140,7 @@ export const mediaMessages = {
     pickerTitle: "انځور وټاکئ",
     pickerDescription: "انځور وټاکئ یا نوی پورته کړئ.",
     usage: {
+      "banner.image": "بنر - انځور",
       "branding.dark_logo": "د برانډ تیاره لوګو",
       "branding.white_logo": "د برانډ سپینه لوګو",
       "branding.favicon": "د برانډ فاوآیکن",

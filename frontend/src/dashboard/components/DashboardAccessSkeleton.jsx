@@ -7,6 +7,7 @@ import { localeMetadata } from "../../config/site";
 import DashboardBreadcrumb from "./DashboardBreadcrumb";
 import { DashboardOverviewLoading } from "../pages/DashboardOverviewPage";
 import { AdministratorProfileLoading } from "../pages/AdministratorProfilePage";
+import { EmailConfigurationLoading } from "../pages/EmailConfigurationPage";
 import { BrandingSettingsLoading } from "../pages/BrandingSettingsPage";
 import { BlogEditorSkeleton } from "../pages/BlogEditorPage";
 import { JobEditorSkeleton } from "../pages/JobEditorPage";
@@ -25,6 +26,7 @@ function DashboardPageLoading({ locale, path }) {
   const blog = blogMessages[locale] ?? blogMessages.en;
   if (path === "") return <DashboardOverviewLoading />;
   if (path === "profile") return <AdministratorProfileLoading />;
+  if (path === "email-configuration") return <EmailConfigurationLoading locale={locale} />;
   if (path === "branding") return <BrandingSettingsLoading messages={brandingMessages[locale] ?? brandingMessages.en} />;
   if (path === "footer") return <FooterSettingsLoading locale={locale} />;
   if (path === "about") return <AboutSettingsLoading locale={locale} />;
@@ -88,4 +90,3 @@ export default function DashboardAccessSkeleton({ locale, path }) {
     </div>
   );
 }
-

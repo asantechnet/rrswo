@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Mail\DatabaseSmtpTransport;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -23,6 +25,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Mail::extend('database-smtp', fn () => new DatabaseSmtpTransport);
+
+        RateLimiter::for('email-test', fn (Request $request): Limit => Limit::perHour(5)->by('email-test:'.$request->user()?->id));
+
         RateLimiter::for('auth-login', function (Request $request): Limit {
             return Limit::perMinute(5)
                 ->by($this->throttleKey('login', $request))

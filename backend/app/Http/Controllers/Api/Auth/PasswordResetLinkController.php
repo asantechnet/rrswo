@@ -14,13 +14,13 @@ class PasswordResetLinkController extends Controller
     {
         try {
             Password::sendResetLink($request->safe()->only('email'));
-        } catch (Throwable $exception) {
-            report($exception);
+        } catch (Throwable) {
+            // Preserve the neutral response and avoid logging transport details.
         }
 
         return response()->json([
             'code' => 'PASSWORD_RESET_LINK_SENT',
-            'message' => 'If an administrator account matches this address, reset instructions have been sent.',
+            'message' => 'If an account matches, a reset email may be sent if email delivery is available.',
         ]);
     }
 }

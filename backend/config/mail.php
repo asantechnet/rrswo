@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+    'default' => 'dashboard',
 
     /*
     |--------------------------------------------------------------------------
@@ -36,6 +36,7 @@ return [
     */
 
     'mailers' => [
+        'dashboard' => ['transport' => 'database-smtp'],
 
         'smtp' => [
             'transport' => 'smtp',
@@ -82,6 +83,7 @@ return [
         'failover' => [
             'transport' => 'failover',
             'mailers' => [
+                'dashboard' => ['transport' => 'database-smtp'],
                 'smtp',
                 'log',
             ],
@@ -91,6 +93,7 @@ return [
         'roundrobin' => [
             'transport' => 'roundrobin',
             'mailers' => [
+                'dashboard' => ['transport' => 'database-smtp'],
                 'ses',
                 'postmark',
             ],
@@ -111,8 +114,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+        'address' => 'unconfigured@example.invalid',
+        'name' => 'RRSWO',
     ],
 
 ];

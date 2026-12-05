@@ -31,8 +31,8 @@ const messages = {
     },
     PASSWORD_RESET_LINK_SENT: {
       description:
-        "If an administrator account matches this address, reset instructions have been sent.",
-      title: "Check your inbox",
+        "If an account matches, reset instructions may be sent when email delivery is available.",
+      title: "Request received",
       variant: "info",
     },
     PASSWORD_RESET_THROTTLED: {
@@ -86,8 +86,8 @@ const messages = {
     },
     PASSWORD_RESET_LINK_SENT: {
       description:
-        "اگر حساب مدیر با این نشانی مطابقت داشته باشد، دستورالعمل بازنشانی ارسال شده است.",
-      title: "صندوق ایمیل خود را بررسی کنید",
+        "اگر حسابی با این نشانی مطابقت داشته باشد و ارسال ایمیل در دسترس باشد، ممکن است دستورالعمل بازنشانی ارسال شود.",
+      title: "درخواست دریافت شد",
       variant: "info",
     },
     PASSWORD_RESET_THROTTLED: {
@@ -140,8 +140,8 @@ const messages = {
     },
     PASSWORD_RESET_LINK_SENT: {
       description:
-        "که د مدیر حساب له دې برېښنالیک سره برابر وي، د بیاټاکلو لارښوونې لېږل شوې دي.",
-      title: "خپل برېښنالیک وګورئ",
+        "که حساب له دې برېښنالیک سره برابر وي او د برېښنالیک لېږل فعال وي، کېدای شي د بیاټاکلو لارښوونې ولېږل شي.",
+      title: "غوښتنه ترلاسه شوه",
       variant: "info",
     },
     PASSWORD_RESET_THROTTLED: {

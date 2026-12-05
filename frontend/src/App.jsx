@@ -37,6 +37,7 @@ import BlogEditorPage from "./dashboard/pages/BlogEditorPage";
 import JobListPage from "./dashboard/pages/JobListPage";
 import JobEditorPage from "./dashboard/pages/JobEditorPage";
 import SectionSettingsPage from "./dashboard/pages/SectionSettingsPage";
+import EmailConfigurationPage from "./dashboard/pages/EmailConfigurationPage";
 import AboutSettingsPage from "./dashboard/pages/AboutSettingsPage";
 import HomeHeroSettingsPage from "./dashboard/pages/HomeHeroSettingsPage";
 import { getAuthRoute } from "./auth/authRoutes";
@@ -79,6 +80,8 @@ function LocalizedSite() {
             <AdministratorProfilePage locale={locale} />
           ) : dashboardPath === "footer" ? (
             <FooterSettingsPage locale={locale} />
+          ) : dashboardPath === "email-configuration" ? (
+            <EmailConfigurationPage locale={locale} />
           ) : dashboardPath === "branding" ? (
             <BrandingSettingsPage locale={locale} />
           ) : dashboardPath === "media" ? (
@@ -180,7 +183,7 @@ export default function App() {
     <BrandingProvider>
       <FooterSettingsProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <NavigationProgress>
             <AppRoute />
           </NavigationProgress>

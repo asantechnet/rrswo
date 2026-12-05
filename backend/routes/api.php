@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\BlogCategoryController;
 use App\Http\Controllers\Api\BlogPostController;
 use App\Http\Controllers\Api\BrandingController;
 use App\Http\Controllers\Api\EmailChangeVerificationController;
+use App\Http\Controllers\Api\EmailConfigurationController;
 use App\Http\Controllers\Api\FooterSettingsController;
 use App\Http\Controllers\Api\HomeHeroController;
 use App\Http\Controllers\Api\MediaController;
@@ -75,4 +76,11 @@ Route::middleware('auth:sanctum')->prefix('profile')->group(function (): void {
     Route::put('/password', [ProfileController::class, 'updatePassword']);
     Route::post('/email-change', [ProfileController::class, 'requestEmailChange'])
         ->middleware('throttle:email-change');
+});
+
+Route::middleware('auth:sanctum')->prefix('email-configuration')->group(function (): void {
+    Route::get('/', [EmailConfigurationController::class, 'show']);
+    Route::put('/', [EmailConfigurationController::class, 'update']);
+    Route::post('/undo', [EmailConfigurationController::class, 'undo']);
+    Route::post('/test', [EmailConfigurationController::class, 'test'])->middleware('throttle:email-test');
 });

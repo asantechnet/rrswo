@@ -19,22 +19,24 @@ SESSION_DOMAIN=null
 SESSION_SECURE_COOKIE=false
 SESSION_SAME_SITE=lax
 
-MAIL_MAILER=smtp
-MAIL_SCHEME=smtps
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=465
-MAIL_USERNAME=
-MAIL_PASSWORD=
-MAIL_FROM_ADDRESS=
-MAIL_FROM_NAME="RRSWO"
 
 AUTH_PASSWORD_RESET_EXPIRE=60
 AUTH_PASSWORD_RESET_THROTTLE=60
 ```
 
-Laravel 13 reads the `MAIL_*` names above. Map the supplied SMTP details to `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, and `MAIL_FROM_NAME`; do not add SMTP credentials to source files, examples, logs, or shell history.
+SMTP is configured in the authenticated dashboard as described below; environment mail credentials are not used by the application mailer.
 
 For production, use HTTPS URLs, set `SESSION_DOMAIN=.rrswo.org`, `SESSION_SECURE_COOKIE=true`, and list every frontend origin (without a scheme) in `SANCTUM_STATEFUL_DOMAINS`, including its port when applicable. List the corresponding full origins in `CORS_ALLOWED_ORIGINS`. Run the scheduler so `auth:clear-resets` removes expired password-reset tokens.
+
+## Email configuration
+
+Run `php artisan migrate` from the backend directory after reviewing and backing up the target database. Sign in and open `/dashboard/email-configuration` (or `/fa/dashboard/email-configuration` or `/ps/dashboard/email-configuration`). Set the SMTP host, port, SSL/TLS or STARTTLS, optional username and password, and sender address and name. A username requires a password; leave both blank for a server without authentication. For Gmail use the provider's required app password where applicable. Never put credentials in documentation or logs.
+
+Each successful save atomically replaces the current settings and moves the old current settings to the sole previous snapshot. Undo restores that snapshot, including its encrypted password, and clears the snapshot; another Undo is unavailable until a new save. A blank password preserves the current saved password. The Laravel application key encrypts passwords; retain the key securely when moving or restoring a database. The API never returns the password.
+
+The default application transport reads saved settings for every send, including in long-running queue workers, and does not use environment SMTP credentials as a fallback. A missing or failed configuration prevents email delivery. Password-reset requests remain neutral and do not promise delivery; email-change requests report delivery failure without changing the login address. The test action uses only the saved configuration, sends only on request, and reports transport acceptance rather than inbox delivery. Test attempts are limited to five per administrator per hour. SMTP errors are suppressed and replaced with a generic message.
+
+After deploying this code, clear or rebuild any Laravel configuration cache, then restart existing queue workers (`php artisan queue:restart`) so they load the new transport. Subsequent configuration changes are read on each send and do not require worker restarts. Restart other long-lived application processes when deploying code or changing the application key. Do not run a real test until the administrator explicitly chooses to do so.
 
 ## Administrator profile
 
@@ -54,7 +56,7 @@ An email change creates a pending record and emails a temporary Laravel-signed v
 AUTH_EMAIL_CHANGE_EXPIRE=60
 ```
 
-The profile page uses the existing `MAIL_*` configuration. To test real delivery after deployment, sign in, request an email change from the profile page, then open the received link before it expires. Automated tests use Laravel's array mailer/notification fake and do not send email.
+The profile page uses the saved dashboard email configuration. Automated tests use a fake transport and do not send email.
 
 Changing a password requires the current password. The current browser session remains signed in and Laravel invalidates all other authenticated sessions.
 
@@ -119,7 +121,7 @@ The command asks for the password through a hidden prompt when `INITIAL_ADMIN_PA
 
 ## Password reset
 
-`POST /api/auth/forgot-password` always returns the same neutral success response for known and unknown email addresses. For a known account, Laravel's password broker creates a hashed, expiring token and sends the RRSWO-branded notification. The email links to:
+`POST /api/auth/forgot-password` always returns the same neutral success response for known and unknown email addresses. For a known account, Laravel's password broker creates a hashed, expiring token and attempts to send the RRSWO-branded notification. The neutral response does not promise delivery. The email links to:
 
 ```text
 {FRONTEND_URL}/{locale}/dashboard/reset-password/{token}?email={email}
@@ -129,21 +131,21 @@ English omits the locale prefix. If `FRONTEND_URL` is not configured, the email 
 
 ## Endpoints
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/auth/login` | Creates an authenticated Laravel session; rate limited. |
-| `GET` | `/api/auth/me` | Returns the current authenticated administrator. |
-| `POST` | `/api/auth/logout` | Logs out, invalidates the session, and regenerates the CSRF token. |
-| `POST` | `/api/auth/forgot-password` | Requests a neutral password-reset response; rate limited. |
-| `POST` | `/api/auth/reset-password` | Resets a password with a valid unused reset token; rate limited. |
-| `GET` | `/api/branding` | Returns public colors and branding asset URLs, with defaults when no settings exist. |
-| `POST` | `/api/branding` | Saves all branding values and optional multipart assets; requires Sanctum authentication. |
-| `GET` | `/api/media` | Lists authenticated Media Library images with search and pagination. |
-| `POST` | `/api/media` | Uploads a verified image to the authenticated Media Library. |
-| `DELETE` | `/api/media/{medium}` | Deletes an unused Media Library image; requires Sanctum authentication. |
-| `POST` | `/api/profile` | Updates the current administrator's name and optional profile photo. Send `multipart/form-data`. |
-| `POST` | `/api/profile/email-change` | Sends a verification link for a pending email change; rate limited. |
-| `PUT` | `/api/profile/password` | Changes the current administrator's password and invalidates other sessions. |
-| `GET` | `/api/profile/email-change/verify/{pendingEmailChange}` | Consumes a valid temporary signed email-change link and redirects to the profile page. |
+| Method   | Endpoint                                                | Purpose                                                                                          |
+| -------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `POST`   | `/api/auth/login`                                       | Creates an authenticated Laravel session; rate limited.                                          |
+| `GET`    | `/api/auth/me`                                          | Returns the current authenticated administrator.                                                 |
+| `POST`   | `/api/auth/logout`                                      | Logs out, invalidates the session, and regenerates the CSRF token.                               |
+| `POST`   | `/api/auth/forgot-password`                             | Requests a neutral password-reset response; rate limited.                                        |
+| `POST`   | `/api/auth/reset-password`                              | Resets a password with a valid unused reset token; rate limited.                                 |
+| `GET`    | `/api/branding`                                         | Returns public colors and branding asset URLs, with defaults when no settings exist.             |
+| `POST`   | `/api/branding`                                         | Saves all branding values and optional multipart assets; requires Sanctum authentication.        |
+| `GET`    | `/api/media`                                            | Lists authenticated Media Library images with search and pagination.                             |
+| `POST`   | `/api/media`                                            | Uploads a verified image to the authenticated Media Library.                                     |
+| `DELETE` | `/api/media/{medium}`                                   | Deletes an unused Media Library image; requires Sanctum authentication.                          |
+| `POST`   | `/api/profile`                                          | Updates the current administrator's name and optional profile photo. Send `multipart/form-data`. |
+| `POST`   | `/api/profile/email-change`                             | Sends a verification link for a pending email change; rate limited.                              |
+| `PUT`    | `/api/profile/password`                                 | Changes the current administrator's password and invalidates other sessions.                     |
+| `GET`    | `/api/profile/email-change/verify/{pendingEmailChange}` | Consumes a valid temporary signed email-change link and redirects to the profile page.           |
 
 Dashboard content APIs should use `auth:sanctum` independently of React route guards. There are no roles or permission APIs in the single-administrator model.
