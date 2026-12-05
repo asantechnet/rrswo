@@ -20,7 +20,7 @@ function HeroLoading({ label }) {
       <Skeleton className="h-6 w-full" />
       <Skeleton className="h-6 w-3/4" />
     </div>
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+    <div className="mt-10 flex flex-row items-center justify-center gap-2 sm:gap-4">
       <Skeleton className="h-11 w-36 sm:w-40" />
       <Skeleton className="h-11 w-36 sm:w-40" />
     </div>
@@ -57,10 +57,10 @@ export default function Hero({ locale }) {
         <div className="mx-auto flex max-w-5xl flex-col items-center text-center text-white">
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-white/90 sm:text-base">{content.subtitle}</p>
           <h1 id="hero-title" className="max-w-[750px] font-heading text-3xl font-extrabold leading-[1.16] tracking-tight text-white sm:text-4xl md:text-5xl">{content.title}</h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-white/90 sm:text-lg">{content.description}</p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Link to={localizedPath(locale, "services")} className="cursor-pointer rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.primaryAction")}</Link>
-            <Link to={localizedPath(locale, "contact-us")} className="cursor-pointer rounded-md border border-white/80 px-6 py-3 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.secondaryAction")}</Link>
+          <p className="mt-6 max-w-2xl text-base leading-6 text-white/90 sm:text-lg sm:leading-8">{content.description}</p>
+          <div className="mt-10 flex flex-row items-center justify-center gap-2 sm:gap-4">
+            <Link to={localizedPath(locale, "services")} className="cursor-pointer rounded-md bg-brand-secondary px-3 py-3 sm:px-6 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.primaryAction")}</Link>
+            <Link to={localizedPath(locale, "contact-us")} className="cursor-pointer rounded-md border border-white/80 px-3 py-3 sm:px-6 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.secondaryAction")}</Link>
           </div>
           {(!image || imageFailed) && <p role="status" className="mt-5 text-sm text-white">{m.missingImage}</p>}
         </div>

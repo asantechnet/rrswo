@@ -23,7 +23,7 @@ export default function Testimonial({ locale }) {
 
         <figure className="relative">
           <Quote aria-hidden="true" className="absolute -top-6 start-5 z-10 size-10 fill-[#d98935]/25 text-[#d98935] sm:start-8 md:-top-10 md:size-16 lg:start-14 xl:-top-14 xl:size-24" strokeWidth={1.25} />
-          <blockquote className="relative z-0 space-y-6 rounded-tl-[1.5rem] rounded-br-[1.5rem] border-4 border-brand-secondary bg-white/80 p-5 shadow-card backdrop-blur-sm sm:p-7 lg:space-y-7 lg:rounded-tl-[4rem] lg:rounded-br-[4rem] lg:p-10">
+          <blockquote className="relative z-0 space-y-6 rounded-tl-[1.5rem] rounded-br-[1.5rem] border-4 border-brand-secondary bg-white/80 p-[22px] shadow-card backdrop-blur-sm sm:p-7 lg:space-y-7 lg:rounded-tl-[4rem] lg:rounded-br-[4rem] lg:p-10">
             <p className="text-start text-base leading-8 text-ink sm:text-lg md:text-xl md:leading-9 lg:text-center">“{content.quote}”</p>
             <footer className="flex items-center justify-between gap-5">
               <div className="border-s-4 border-brand-secondary ps-3 text-start">

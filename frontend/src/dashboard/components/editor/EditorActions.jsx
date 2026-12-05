@@ -15,19 +15,15 @@ export default function EditorActions({
   publishAction,
   saveLabel = "Save",
   savingLabel = "Saving",
-  status,
   submitDisabled = false,
 }) {
   const actionDisabled = disabled || isSaving;
 
   return (
     <div
-      className={`flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between ${className}`}
+      className={`flex justify-end ${className}`}
     >
-      <div aria-live="polite" className="min-h-5 text-sm text-muted">
-        {status}
-      </div>
-      <div className="flex flex-row flex-wrap items-center gap-2">
+      <div className="flex flex-row flex-wrap items-center justify-end gap-2">
         {onCancel && (
           <Button
             disabled={actionDisabled}

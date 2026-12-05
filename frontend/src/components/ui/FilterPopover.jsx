@@ -35,8 +35,8 @@ export default function FilterPopover({
         <PopoverPrimitive.Content
           align={align}
           aria-labelledby={titleId}
-          className="ui-floating-content ui-popover-scroll z-50 grid max-h-[var(--radix-popover-content-available-height)] w-[min(22rem,calc(100vw-2rem))] gap-5 overflow-y-auto overscroll-contain rounded-md border border-border bg-white p-4 text-start shadow-card outline-none sm:p-5"
-          collisionPadding={8}
+          className="ui-floating-content ui-popover-scroll z-50 grid max-h-[var(--radix-popover-content-available-height)] w-[calc(100vw-2rem)] sm:w-[min(22rem,calc(100vw-2rem))] gap-5 overflow-y-auto overscroll-contain rounded-md border border-border bg-white p-4 text-start shadow-card outline-none sm:p-5"
+          collisionPadding={16}
           dir={dir}
           side={side}
           sideOffset={8}

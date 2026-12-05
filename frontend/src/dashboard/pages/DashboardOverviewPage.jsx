@@ -289,7 +289,7 @@ function PublishingChart({ data, direction }) {
         >
           {t("dashboard.overviewPage.publishingTitle")}
         </h2>
-        <p className="text-sm leading-6 text-muted">
+        <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
           {t("dashboard.overviewPage.publishingDescription")}
         </p>
       </div>
@@ -402,12 +402,12 @@ function NeedsAttention({ items, locale }) {
       className="rounded-md border border-border bg-white p-4 sm:p-5 lg:p-6"
     >
       <h2
-        className="font-heading text-lg font-extrabold tracking-tight text-brand-primary"
+        className="font-heading text-base font-extrabold tracking-tight text-slate-500 sm:text-lg"
         id="needs-attention-title"
       >
         {t("dashboard.overviewPage.needsAttention")}
       </h2>
-      <p className="mt-1 text-sm leading-6 text-muted">
+      <p className="mt-1 text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
         {t("dashboard.overviewPage.needsAttentionDescription")}
       </p>
       <ul className="mt-4 divide-y divide-border border-y border-border">
@@ -426,7 +426,7 @@ function NeedsAttention({ items, locale }) {
                   <span className="block text-sm font-bold text-ink transition-colors group-hover:text-brand-primary">
                     {t(`dashboard.overviewPage.${item.id}Title`)}
                   </span>
-                  <span className="mt-0.5 block text-xs leading-5 text-muted">
+                  <span className="mt-0.5 block text-xs leading-5 text-slate-400">
                     {t(`dashboard.overviewPage.${item.id}Context`, {
                       count: item.count,
                     })}
@@ -463,7 +463,7 @@ function RecentContent({ items, locale }) {
         >
           {t("dashboard.overviewPage.recentContent")}
         </h2>
-        <p className="text-sm leading-6 text-muted">
+        <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
           {t("dashboard.overviewPage.recentContentDescription")}
         </p>
       </div>

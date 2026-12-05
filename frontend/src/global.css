@@ -397,3 +397,15 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .ui-skeleton::after, .ui-floating-content, .ui-dialog-overlay, .ui-dialog-content, .ui-dashboard-drawer, .ui-dashboard-drawer-overlay { animation: none !important; }
 }
+
+@media (max-width: 600px) {
+  [data-sonner-toaster][data-x-position="right"] {
+    left: auto !important;
+    right: var(--mobile-offset-right) !important;
+    width: 80vw !important;
+  }
+  [data-sonner-toaster][data-x-position="right"] [data-sonner-toast] {
+    left: auto;
+    right: 0;
+  }
+}

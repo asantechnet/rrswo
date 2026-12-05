@@ -60,7 +60,7 @@ export default function FooterSettingsPage({ locale }) {
  useEffect(() => { if (settings && !initialized.current) { reset(settings); initialized.current = true; } }, [settings, reset]);
  async function save(values) {
    setServerErrors({}); setMessage("");
-   try { const data = await saveFooterSettings(values); update(data); reset(data); setMessage(m.saved); toast.success(m.saved); }
+   try { const data = await saveFooterSettings(values); update(data); reset(data); toast.success(m.saved); }
    catch (error) { const result = getApiError(error); setServerErrors(result.errors); setMessage(m.failed); toast.error(m.failed); }
  }
  if (status === "loading" || (status === "ready" && !settings)) return <FooterSettingsLoading locale={locale} />;

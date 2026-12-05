@@ -143,7 +143,7 @@ export default function Footer({ locale }) {
 
       <hr className="border-ink/15" />
 
-      <div className="flex items-center justify-between gap-2 text-xs text-ink sm:text-sm md:text-base">
+      <div className="flex flex-col items-start justify-between gap-2 text-xs text-ink sm:text-sm md:flex-row md:items-center md:text-base">
         <p>
           © {new Date().getFullYear()} {content.rrswo}. {content.copyright}
         </p>

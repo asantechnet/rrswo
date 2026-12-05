@@ -73,7 +73,7 @@ export default function EditorPage({
                 </p>
               )}
             </div>
-            {actions && <div className="shrink-0">{actions}</div>}
+            {actions && <div className="shrink-0 self-end sm:self-auto">{actions}</div>}
           </header>
         )}
 

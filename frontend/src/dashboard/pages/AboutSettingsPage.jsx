@@ -108,7 +108,6 @@ export default function AboutSettingsPage({ locale }) {
       reset(values);
       setImages(data.images ?? {});
       setRemovedImages({});
-      setMessage(m.saved);
       toast.success(m.saved);
     } catch (error) {
       const apiError = getApiError(error);

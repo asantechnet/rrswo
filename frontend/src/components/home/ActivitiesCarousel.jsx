@@ -55,7 +55,7 @@ export default function ActivitiesCarousel({ locale }) {
           }}
           autoplay={prefersReducedMotion ? false : { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
           modules={[A11y, Autoplay, Navigation, Pagination]}
-          navigation
+          navigation={{ prevEl: ".home-activities__previous", nextEl: ".home-activities__next" }}
           onBeforeInit={(swiper) => {
             swiper.params.navigation.prevEl = previousButtonRef.current;
             swiper.params.navigation.nextEl = nextButtonRef.current;

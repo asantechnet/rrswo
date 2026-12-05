@@ -42,7 +42,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
   }, []);
 
   return (
-    <section aria-labelledby="home-blogs-title" className={`home-blogs overflow-hidden bg-surface-muted px-5 sm:px-8 ${compact ? "py-8 sm:py-10 lg:py-12" : "mb-12 py-12 sm:mb-16 sm:py-16 lg:mb-20 lg:py-20"}`} dir={direction}>
+    <section aria-labelledby="home-blogs-title" className={`home-blogs overflow-hidden bg-surface-muted px-5 sm:px-8 ${compact ? "py-8 sm:py-10 lg:py-12" : "mb-[72px] py-12 sm:mb-[88px] sm:py-16 lg:mb-20 lg:py-20"}`} dir={direction}>
       <div className="mx-auto max-w-7xl">
         <div className="flex items-center justify-between gap-4">
           <h2 id="home-blogs-title" className={`font-heading font-extrabold leading-[1.2] tracking-tight text-brand-primary ${compact ? "text-h4" : "text-h3"}`}>{sectionTitle}</h2>
@@ -59,7 +59,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
             autoplay={prefersReducedMotion ? false : { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
             breakpoints={{ 640: { slidesPerView: 2, spaceBetween: 16 }, 1024: { slidesPerView: 3, spaceBetween: compact ? 20 : 24 } }}
             modules={[A11y, Autoplay, Navigation, Pagination]}
-            navigation
+            navigation={{ prevEl: ".home-blogs__previous", nextEl: ".home-blogs__next" }}
             onBeforeInit={(swiper) => { swiper.params.navigation.prevEl = previousButtonRef.current; swiper.params.navigation.nextEl = nextButtonRef.current; }}
             pagination={{ clickable: true, dynamicBullets: true }}
             rewind

@@ -29,7 +29,7 @@ export const authMessages = {
       eyebrow: "Administrator access",
       title: "Welcome back",
       description: "Sign in to manage approved RRSWO website content.",
-      remember: "Remember this device",
+      remember: "Remember Me",
       rememberHelp:
         "This option will be connected when administrator sessions are implemented.",
       forgot: "Forgot password?",
@@ -101,7 +101,7 @@ export const authMessages = {
       eyebrow: "دسترسی مدیر",
       title: "خوش آمدید",
       description: "برای مدیریت محتوای تأییدشده وب‌سایت RRSWO وارد شوید.",
-      remember: "این دستگاه را به یاد بسپار",
+      remember: "مرا به خاطر بسپار",
       rememberHelp: "این گزینه پس از پیاده‌سازی نشست مدیر وصل خواهد شد.",
       forgot: "رمز عبور را فراموش کرده‌اید؟",
       success: "شما وارد شدید.",
@@ -174,7 +174,7 @@ export const authMessages = {
       title: "بیا ښه راغلاست",
       description:
         "د RRSWO د وېب‌پاڼې د تایید شوې منځپانګې د اداره کولو لپاره ننوځئ.",
-      remember: "دا وسیله په یاد وساتئ",
+      remember: "ما په یاد وساتئ",
       rememberHelp: "دا اختیار به د مدیر د ناستې له پلي کېدو وروسته ونښلول شي.",
       forgot: "پټنوم مو هېر کړی؟",
       success: "تاسو ننوتلي یاست.",

@@ -60,9 +60,11 @@ export default function DashboardTopBar({ collapsed, locale, onOpenMenu, onToggl
             <span className="h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out group-hover:w-3" />
           </span>
         </IconButton>
-        <IconButton aria-label={t(`dashboard.${collapsed ? "expandSidebar" : "collapseSidebar"}`)} className="hidden text-brand-primary hover:bg-brand-secondary/10 lg:grid" onClick={onToggleSidebar} variant="outline">
-          <SidebarToggleIcon aria-hidden="true" className="size-5 rtl:-scale-x-100" />
-        </IconButton>
+        <div className="hidden lg:block">
+          <IconButton aria-label={t(`dashboard.${collapsed ? "expandSidebar" : "collapseSidebar"}`)} className="text-brand-primary hover:bg-brand-secondary/10" onClick={onToggleSidebar} variant="outline">
+            <SidebarToggleIcon aria-hidden="true" className="size-5 rtl:-scale-x-100" />
+          </IconButton>
+        </div>
       </div>
       <div className="flex items-center gap-2">
         <Link

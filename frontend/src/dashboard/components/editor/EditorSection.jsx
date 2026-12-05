@@ -16,7 +16,7 @@ export default function EditorSection({
             </h2>
           )}
           {description && (
-            <p className="mt-1 text-sm leading-6 text-slate-400">{description}</p>
+            <p className="mt-1 text-xs leading-5 text-slate-400">{description}</p>
           )}
         </div>
       )}

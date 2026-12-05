@@ -65,9 +65,9 @@ export default function MediaPickerDialog({
       title={messages.pickerTitle}
     >
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-row items-center gap-3">
           <SearchField
-            className="flex-1"
+            className="min-w-0 flex-1"
             clearLabel={messages.clearSearch}
             dir={dir}
             label={messages.search}
@@ -84,6 +84,8 @@ export default function MediaPickerDialog({
             type="file"
           />
           <Button
+            aria-label={messages.upload}
+            className="shrink-0"
             disabled={library.isUploading}
             isLoading={library.isUploading}
             loadingLabel={messages.uploading}
@@ -91,7 +93,7 @@ export default function MediaPickerDialog({
             startIcon={<Upload className="size-4" />}
             type="button"
           >
-            {messages.upload}
+            <span className="hidden md:inline">{messages.upload}</span>
           </Button>
         </div>
         {error && (

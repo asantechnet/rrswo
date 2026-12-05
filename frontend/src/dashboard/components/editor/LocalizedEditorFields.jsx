@@ -37,7 +37,7 @@ export default function LocalizedEditorFields({
               <h2 className="font-heading text-base font-extrabold text-ink">{tabLabel}</h2>
             ))}
             {description && (
-              <p className="mt-1 text-sm text-muted">{description}</p>
+              <p className="mt-1 text-xs leading-5 text-slate-400">{description}</p>
             )}
           </div>
           <span className="text-xs font-bold uppercase tracking-wide text-brand-primary">

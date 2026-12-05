@@ -92,7 +92,7 @@ export default function SectionSettingsPage({ locale, section }) {
     try {
       const data = await saveSectionSettings(section, values);
       reset(values); setImage(data.image ?? assetUrl(homeBannerContent.image)); setRemoved(null);
-      setMessage(m.saved); toast.success(m.saved);
+      toast.success(m.saved);
     } catch (error) {
       const apiError = getApiError(error);
       setServerErrors(apiError.errors ?? {}); setMessage(apiError.message || m.failed); toast.error(apiError.message || m.failed);

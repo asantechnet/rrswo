@@ -8,7 +8,7 @@ export default function ServicesPage({ locale }) {
   return (
     <main>
       <section className="bg-white px-5 py-16 pb-20 sm:px-8 sm:py-20 sm:pb-24 lg:py-24 lg:pb-28 xl:pb-24">
-        <div className="mx-auto max-w-7xl space-y-5 lg:space-y-7">
+        <div className="mx-auto max-w-7xl space-y-[26px] sm:space-y-5 lg:space-y-7">
           {content.services.map((service, index) => {
             const Icon = serviceIcons[service.icon];
             const reverse = index % 2 === 1;

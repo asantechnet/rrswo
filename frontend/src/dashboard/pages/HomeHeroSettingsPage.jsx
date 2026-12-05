@@ -65,7 +65,7 @@ export default function HomeHeroSettingsPage({ locale }) {
 
   async function save(data) {
     setServerErrors({}); setMessage("");
-    try { const saved = await saveHomeHero(data); applyData(saved); setMessage(m.saved); toast.success(m.saved); }
+    try { const saved = await saveHomeHero(data); applyData(saved); toast.success(m.saved); }
     catch (error) { setServerErrors(getApiError(error).errors); setMessage(m.failed); toast.error(m.failed); }
   }
   if (status === "loading") return <HomeHeroLoading locale={locale} />;

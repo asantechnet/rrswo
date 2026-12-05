@@ -577,7 +577,6 @@ export default function BlogEditorPage({ locale, id }) {
             if (confirmDiscard())
               navigate(localizedPath(locale, "dashboard/blog"));
           }}
-          status={isDirty ? m.unsaved : m.savedState}
           isSaving={saving}
           saveLabel={savedStatus === "published" ? m.saveChanges : m.saveDraft}
           savingLabel={m.saving}
