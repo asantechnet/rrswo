@@ -23,11 +23,13 @@ export default function Dialog({
   onOpenChange,
   open,
   showClose = true,
+  size = "default",
   title,
   trigger,
 }) {
   const rootProps = open === undefined ? { defaultOpen } : { open };
   const contentAriaProps = description ? {} : { "aria-describedby": undefined };
+  const sizeClass = size === "wide" ? "max-w-6xl" : "max-w-lg";
 
   return (
     <DialogPrimitive.Root {...rootProps} onOpenChange={onOpenChange}>
@@ -39,7 +41,7 @@ export default function Dialog({
         <DialogPrimitive.Content
           {...contentAriaProps}
           className={joinClasses(
-            "ui-dialog-content fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 rounded-md border border-border bg-white p-4 text-start shadow-2xl outline-none sm:w-full sm:p-6",
+            `ui-dialog-content fixed left-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] ${sizeClass} -translate-x-1/2 -translate-y-1/2 gap-5 rounded-md border border-border bg-white p-4 text-start shadow-2xl outline-none sm:w-full sm:p-6`,
             "max-h-[calc(100dvh-2rem)] overflow-y-auto",
             className,
           )}

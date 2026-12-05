@@ -1,9 +1,23 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { messages } from "./messages";
+import { dashboardMessages } from "../dashboard/dashboardMessages";
+import { administratorProfileMessages } from "../dashboard/administratorProfileMessages";
+import { authMessages } from "../auth/authMessages";
+
+const localizedMessages = Object.fromEntries(
+  Object.entries(messages).map(([locale, translation]) => [locale, {
+    ...translation,
+    dashboard: {
+      ...dashboardMessages[locale],
+      profile: administratorProfileMessages[locale],
+    },
+    auth: authMessages[locale],
+  }]),
+);
 
 const resources = Object.fromEntries(
-  Object.entries(messages).map(([locale, translation]) => [locale, { translation }]),
+  Object.entries(localizedMessages).map(([locale, translation]) => [locale, { translation }]),
 );
 
 if (!i18n.isInitialized) {
@@ -15,7 +29,7 @@ if (!i18n.isInitialized) {
     react: { useSuspense: false },
   });
 } else {
-  Object.entries(messages).forEach(([locale, translation]) => {
+  Object.entries(localizedMessages).forEach(([locale, translation]) => {
     i18n.addResourceBundle(locale, "translation", translation, true, true);
   });
 }

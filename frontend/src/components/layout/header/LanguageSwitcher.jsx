@@ -6,7 +6,7 @@ import { localeMetadata, supportedLocales } from "../../../config/site";
 import { localizedPath } from "../../../lib/localizedPath";
 import Button from "../../ui/Button";
 
-export default function LanguageSwitcher({ locale, slug, onNavigate, light = false }) {
+export default function LanguageSwitcher({ compact = false, locale, slug, onNavigate, light = false }) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
@@ -44,7 +44,7 @@ export default function LanguageSwitcher({ locale, slug, onNavigate, light = fal
         aria-haspopup="menu"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className={`flex min-h-11 items-center gap-1.5 rounded-md border px-2 text-sm font-bold transition lg:min-h-10 lg:gap-2 lg:px-2.5 lg:text-base ${triggerColor}`}
+        className={`flex min-h-11 items-center gap-1.5 rounded-md border px-2 text-sm font-bold transition lg:min-h-10 lg:gap-2 lg:px-2.5 ${compact ? "lg:text-sm" : "lg:text-base"} ${triggerColor}`}
         size="none"
         variant="unstyled"
       >

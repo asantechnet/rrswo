@@ -1,10 +1,14 @@
 import { useTranslation } from "react-i18next";
+import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { footerContent } from "../../content/footerContent";
-import { assetUrl, navigationItems } from "../../config/site";
+import { navigationItems } from "../../config/site";
 import { localizedPath } from "../../lib/localizedPath";
-import { socialLinks } from "../../config/socialLinks";
+import { phoneDigits, socialNetworks, useFooterSettings } from "../../content/footerSettingsContext";
+import Skeleton from "../ui/Skeleton";
 import Button from "../ui/Button";
+import Input from "../ui/Input";
+import RrswoLogo from "../brand/RrswoLogo";
 
 const exploreLinks = navigationItems.slice(0, 3);
 const quickLinks = navigationItems.slice(3);
@@ -30,36 +34,60 @@ function FooterLinks({ items, locale }) {
 
 export default function Footer({ locale }) {
   const content = footerContent[locale] ?? footerContent.en;
+  const { settings, status } = useFooterSettings();
+  const { register, handleSubmit, formState: { errors } } = useForm();
+  const whatsappNumber = phoneDigits(settings?.phone);
+
+  function requestUpdates({ phone }) {
+    if (status !== "ready" || !whatsappNumber) return;
+    const message = `${content.newsletterMessage} ${phone.trim()}`;
+    window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  }
 
   return (
     <footer className="relative space-y-6 bg-surface-muted px-4 pb-6 pt-20 sm:px-6 md:space-y-8 md:px-8 md:pb-8 md:pt-12 lg:px-16 lg:pb-10 lg:pt-20 xl:px-20 xl:pt-24">
       <div className="absolute -top-12 left-1/2 flex w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center text-white sm:w-auto md:-top-9 lg:-top-8">
         <form
           className="flex w-full flex-col items-center gap-3 rounded-2xl bg-brand-primary p-4 shadow-lg shadow-brand-primary/15 sm:w-auto lg:flex-row lg:gap-10"
-          onSubmit={(event) => event.preventDefault()}
+          noValidate
+          onSubmit={handleSubmit(requestUpdates)}
         >
           <p className="shrink-0 text-center text-sm font-medium sm:text-base">
             {content.newsletterTitle}
           </p>
-          <div className="relative w-full min-w-0 sm:w-72 lg:flex-none">
-            <label className="sr-only" htmlFor={`footer-email-${locale}`}>
+          <div className="w-full min-w-0 sm:w-72 lg:flex-none">
+            <div className="relative">
+            <label className="sr-only" htmlFor={`footer-phone-${locale}`}>
               {content.newsletterPlaceholder}
             </label>
-            <input
+            <Input
               className="w-full rounded-lg border border-transparent bg-white px-3 py-2 pe-24 text-sm text-ink outline-none ring-brand-secondary transition-shadow duration-200 hover:ring-2 focus:ring-2"
-              id={`footer-email-${locale}`}
-              name="email"
+              id={`footer-phone-${locale}`}
+              autoComplete="tel"
+              dir="ltr"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? `footer-phone-error-${locale}` : undefined}
+              required
               placeholder={content.newsletterPlaceholder}
-              type="email"
+              type="tel"
+              {...register("phone", { validate: (value) => {
+                const digits = phoneDigits(value);
+                return /^\+?[0-9 ()-]+$/.test(value ?? "") && digits.length >= 8 && digits.length <= 15 || content.newsletterPhoneError;
+              } })}
             />
             <Button
-              className="absolute end-1 top-1/2 -translate-y-1/2 rounded-md bg-brand-secondary px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#5579e8] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-primary"
+              className="absolute end-1 top-1/2 -translate-y-1/2 rounded-md bg-brand-secondary px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-secondary-hover)] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-primary disabled:cursor-not-allowed disabled:opacity-60"
               type="submit"
+              disabled={status !== "ready" || !whatsappNumber}
+              aria-label={content.newsletterAction}
               size="none"
               variant="unstyled"
             >
               {content.newsletterButton}
             </Button>
+            </div>
+            {errors.phone && <p id={`footer-phone-error-${locale}`} role="alert" className="mt-1 text-xs text-white">{errors.phone.message}</p>}
+            {status === "error" && <p role="status" className="mt-1 text-xs text-white">{content.newsletterUnavailable}</p>}
           </div>
         </form>
       </div>
@@ -74,17 +102,14 @@ export default function Footer({ locale }) {
 
         <div className="flex flex-col space-y-2 lg:items-center lg:justify-center lg:space-y-5">
           <Link aria-label="RRSWO home" to={localizedPath(locale)}>
-            <img
-              alt="RRSWO"
-              className="w-32 xl:w-36"
-              src={assetUrl("media/logo.png")}
-            />
+            <RrswoLogo className="w-32 xl:w-36" />
           </Link>
           <p className="max-w-md text-base text-ink lg:text-center lg:text-xl">
-            {content.tagline}
+            {status === "loading" ? <Skeleton className="inline-block h-6 w-64 max-w-full" /> : status === "error" && !settings ? <span role="status">{locale === "en" ? "Footer information could not be loaded." : locale === "fa" ? "اطلاعات پاورقی بارگذاری نشد." : "د پاورقۍ معلومات پورته نه شول."}</span> : settings?.translations?.[locale]?.description}
           </p>
-          <ul className="flex items-center gap-2 text-white lg:text-lg">
-            {socialLinks.map(({ label, iconUrl, href }) => (
+          <ul aria-busy={status === "loading"} className="flex min-h-8 items-center gap-2 text-white lg:text-lg">
+            {status === "loading" && <li><Skeleton className="h-8 w-32" /></li>}
+            {socialNetworks.filter(({ key }) => settings?.[key]).map(({ key, label, iconUrl }) => (
               <li
                 className="group rounded-full bg-brand-primary p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:bg-brand-secondary hover:shadow-md hover:shadow-brand-secondary/30"
                 key={label}
@@ -92,8 +117,8 @@ export default function Footer({ locale }) {
                 <a
                   aria-label={label}
                   className="block rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2"
-                  href={href}
-                  onClick={(event) => event.preventDefault()}
+                  href={settings[key]}
+                  target="_blank" rel="noopener noreferrer"
                 >
                   <img
                     alt=""

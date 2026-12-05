@@ -1,6 +1,8 @@
 # RRSWO Reusability Plan
 
-**Status:** The public frontend foundation and reusable dashboard editor-page foundation are implemented. No dashboard route, API, database schema, authentication, or feature editor has been created. This plan is based on the existing public frontend, Laravel baseline, [PROJECT_PLAN.md](PROJECT_PLAN.md), and [PROJECT_IMPLEMENTATION_INVENTORY.md](PROJECT_IMPLEMENTATION_INVENTORY.md).
+> **December 2026 implementation:** The Blog dashboard uses the shared table, filter popover, localized editor, date picker and media picker. Blog slug generation and legacy content preservation are feature-specific; the date picker remains caller-controlled. See [BLOG_MODULE.md](BLOG_MODULE.md).
+
+**Status:** The public frontend foundation, reusable dashboard editor-page foundation, dashboard shell, overview UI, and single-administrator authentication flow are implemented. Authentication uses a shared Axios/Sanctum cookie-session boundary, Laravel password broker, localized reset mail, and React dashboard guards; it has no registration or roles/permissions feature. This plan is based on the existing public frontend, Laravel baseline, [PROJECT_PLAN.md](PROJECT_PLAN.md), and [PROJECT_IMPLEMENTATION_INVENTORY.md](PROJECT_IMPLEMENTATION_INVENTORY.md).
 
 ## 1. Purpose and principles
 
@@ -11,6 +13,8 @@ Shared components and backend patterns should make repeated work consistent, acc
 - Prefer well-maintained packages for complex accessibility and data behavior over hand-built replacements.
 - Do not create a large generic component system before the dashboard modules prove which variants are needed.
 - Public-site and dashboard UI may share low-level primitives, validation, locale behavior, and API clients, but they should not be forced into the same visual components.
+
+**Shared logo and authentication UI:** `components/brand/RrswoLogo.jsx` supplies responsive dark/inverse logo variants, an accessible text fallback for a broken image, and an optional future settings-provided URL. It does not fetch settings; one shared settings loader/cache boundary will be selected when the API is connected. `auth/AuthLayout.jsx`, `AuthProvider`, `authApi`, and their small form/status components serve login, forgot-password, reset-password, session lookup, and logout. `api/httpClient.js` owns credentialed Axios, CSRF-cookie initialization, and error normalization so feature pages do not duplicate session logic.
 
 ## 2. Current reusable code
 
@@ -30,7 +34,9 @@ Shared components and backend patterns should make repeated work consistent, acc
 | Laravel/Sanctum baseline   | `backend/`                                                                        | No RRSWO feature uses it yet                                          | Keep Laravel conventions; add modules incrementally                                                   |
 | Dashboard editor foundation | `frontend/src/dashboard/components/editor/`                                      | Future dedicated create/edit pages                                    | Implemented; route-free composition for editor frames, sections, locale fields, actions, rich text, file selection, and unload warnings |
 
-No dashboard layout or dashboard pages exist today. The Laravel `jobs` migration is for the queue system, not vacancy postings.
+The dashboard shell is available at `/dashboard` (and `/fa/dashboard` or `/ps/dashboard`). It is not authenticated or production-ready. Its single navigation configuration supplies both desktop and mobile links: Overview; Home; About Us; Services; Activities; Blog; Jobs; Contact Us; Media Library; and an expandable Settings group with Branding and Footer. Every destination currently renders a labelled placeholder instead of suggesting that management functionality exists. The dashboard uses English LTR and Dari/Pashto RTL interface locales; content-language fields remain a separate editor concern. No roles/permissions, notifications, theme controls, fullscreen control, or administrator identity/actions are included. The Laravel `jobs` migration is for the queue system, not vacancy postings.
+
+**Dashboard overview:** `dashboard/overview/overviewMockData.js` supplies one clearly marked frontend-only snapshot for the Overview presentation. `DashboardOverviewPage` receives that normalized state and includes ready, loading, empty, and error branches that a future Laravel repository can use without rewriting the layout. Its Recharts bar chart is limited to mock blog/activity publishing volume and has a textual summary plus an available data table; it does not represent visitors, analytics, or impact.
 
 **Editor-page behavior:** `frontend/src/dashboard/components/editor/` supplies route-free create/edit building blocks. `LocalizedEditorFields` keeps every language panel mounted while hiding inactive panels, so registered English, Dari, and Pashto values persist during tab switches. `useUnsavedChangesWarning` protects refresh/close with the browser prompt and returns a `confirmDiscard` callback for feature-owned cancel controls. The current `BrowserRouter` is not a data router, so it cannot safely intercept arbitrary in-app navigation yet; add that only when dashboard routing is introduced or migrated deliberately.
 

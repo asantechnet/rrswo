@@ -20,7 +20,7 @@ export default function FilterBar({
   return (
     <section
       aria-label={label}
-      className={`flex flex-col gap-3 rounded-lg border border-border bg-surface-muted p-3 sm:flex-row sm:flex-wrap sm:items-center ${className ?? ""}`}
+      className={`flex flex-col gap-3 rounded-lg border border-slate-300 bg-surface-muted p-3 sm:flex-row sm:flex-wrap sm:items-center ${className ?? ""}`}
       dir={dir}
     >
       <div className="flex min-w-0 flex-1 flex-row flex-wrap items-center gap-3">

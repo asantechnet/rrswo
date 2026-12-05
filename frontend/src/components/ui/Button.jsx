@@ -1,8 +1,8 @@
 import { forwardRef } from "react";
 
 const variants = {
-  primary: "bg-brand-primary text-white shadow-sm hover:bg-[#0a1a50]",
-  secondary: "bg-brand-secondary text-white shadow-sm hover:bg-[#5579e8]",
+  primary: "bg-brand-primary text-white shadow-sm hover:bg-[var(--brand-primary-hover)]",
+  secondary: "bg-brand-secondary text-white shadow-sm hover:bg-[var(--brand-secondary-hover)]",
   outline:
     "border border-border bg-white text-brand-primary hover:border-brand-secondary hover:bg-brand-secondary/10",
   destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",

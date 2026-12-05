@@ -27,7 +27,7 @@ export default function EditorActions({
       <div aria-live="polite" className="min-h-5 text-sm text-muted">
         {status}
       </div>
-      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
+      <div className="flex flex-row flex-wrap items-center gap-2">
         {onCancel && (
           <Button
             disabled={actionDisabled}

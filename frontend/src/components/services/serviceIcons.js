@@ -1,4 +1,11 @@
-import { GraduationCap, HeartPulse, Scale, ShieldCheck, Sprout, UsersRound } from "lucide-react";
+import {
+  GraduationCap,
+  HeartPulse,
+  Scale,
+  ShieldCheck,
+  Sprout,
+  UsersRound,
+} from "lucide-react";
 
 export const serviceIcons = {
   education: GraduationCap,

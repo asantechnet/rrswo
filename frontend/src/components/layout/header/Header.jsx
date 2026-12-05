@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { assetUrl, navigationItems } from "../../../config/site";
+import { navigationItems } from "../../../config/site";
 import { localizedPath } from "../../../lib/localizedPath";
 import LanguageSwitcher from "./LanguageSwitcher";
 import QuickContact from "./QuickContact";
 import IconButton from "../../ui/IconButton";
+import RrswoLogo from "../../brand/RrswoLogo";
 
 export default function Header({ locale, slug }) {
   const { t } = useTranslation();
@@ -43,7 +44,7 @@ export default function Header({ locale, slug }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
-        hasSolidHeader ? "bg-white shadow-[0_0.5rem_1.5rem_rgb(14_35_102_/_0.09)]" : "bg-transparent shadow-none"
+        hasSolidHeader ? "bg-white shadow-[0_0.5rem_1.5rem_var(--brand-primary-shadow-09)]" : "bg-transparent shadow-none"
       }`}
     >
       <div className="relative mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[5.5rem] lg:px-10 xl:px-0">
@@ -52,10 +53,9 @@ export default function Header({ locale, slug }) {
           aria-label="RRSWO home"
           className="shrink-0"
         >
-          <img
-            src={assetUrl(hasSolidHeader ? "media/logo.png" : "media/logo-white.png")}
-            alt="RRSWO"
+          <RrswoLogo
             className="h-10 w-auto transition-opacity duration-300 sm:h-11 lg:h-12"
+            variant={hasSolidHeader ? "default" : "inverse"}
           />
         </Link>
 
@@ -132,11 +132,7 @@ export default function Header({ locale, slug }) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-border pb-4">
-          <img
-            src={assetUrl("media/logo.png")}
-            alt="RRSWO"
-            className="h-10 w-auto"
-          />
+          <RrswoLogo className="h-10 w-auto" />
           <IconButton
             aria-label={t("menu.close")}
             onClick={() => setIsMenuOpen(false)}

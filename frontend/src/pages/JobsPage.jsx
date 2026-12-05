@@ -1,79 +1,80 @@
-import { useEffect, useRef, useState } from "react";
-import { BriefcaseBusiness, ChevronDown, GraduationCap, HandHeart, Search, SlidersHorizontal, WalletCards } from "lucide-react";
-import JobCard from "../components/jobs/JobCard";
+import { useEffect, useState } from "react";
+import { BriefcaseBusiness, SlidersHorizontal } from "lucide-react";
+import JobCard, { JobCardSkeleton } from "../components/jobs/JobCard";
 import CommunityBanner from "../components/home/CommunityBanner";
 import Button from "../components/ui/Button";
-import { jobs, jobsPageContent } from "../content/jobsContent";
+import { jobsPageContent } from "../content/jobsContent";
+import { listPublicVacancies, mapVacancy } from "../content/vacancyApi";
+import Pagination from "../components/ui/Pagination";
+import SearchField from "../components/ui/SearchField";
+import FilterPopover from "../components/ui/FilterPopover";
+import { blogMessages } from "../dashboard/blog/blogMessages";
 
-const jobIcons = {
-  education: GraduationCap,
-  finance: WalletCards,
-  community: HandHeart,
+const states = {
+  en: { loading: "Loading opportunities", empty: "There are no current opportunities available in this language.", error: "Could not load opportunities.", retry: "Try again", previous: "Previous page", next: "Next page", page: "Page" },
+  fa: { loading: "در حال بارگذاری فرصت‌ها", empty: "در حال حاضر فرصتی به این زبان موجود نیست.", error: "بارگذاری فرصت‌ها ممکن نشد.", retry: "تلاش دوباره", previous: "صفحه قبل", next: "صفحه بعد", page: "صفحه" },
+  ps: { loading: "د فرصتونو بارول", empty: "اوس مهال په دې ژبه کوم فرصت نشته.", error: "فرصتونه بار نه شول.", retry: "بیا هڅه وکړئ", previous: "مخکنۍ پاڼه", next: "راتلونکې پاڼه", page: "پاڼه" },
 };
 
 export default function JobsPage({ locale }) {
   const content = jobsPageContent[locale] ?? jobsPageContent.en;
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [selectedFilters, setSelectedFilters] = useState([]);
-  const filterRef = useRef(null);
+  const [selectedFilters, setSelectedFilters] = useState({});
+  const [pendingFilters, setPendingFilters] = useState({});
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const state = states[locale] ?? states.en;
+  const labels = blogMessages[locale] ?? blogMessages.en;
+  const dir = locale === "en" ? "ltr" : "rtl";
 
   useEffect(() => {
-    if (!isFilterOpen) return undefined;
-    const closeWhenClickedOutside = (event) => {
-      if (!filterRef.current?.contains(event.target)) setIsFilterOpen(false);
-    };
-    document.addEventListener("pointerdown", closeWhenClickedOutside);
-    return () => document.removeEventListener("pointerdown", closeWhenClickedOutside);
-  }, [isFilterOpen]);
+    let active = true;
+    const timer = setTimeout(() => {
+      setLoading(true); setError(false);
+      listPublicVacancies({ locale, search: search || undefined, ...selectedFilters, page, per_page: 12 })
+        .then((data) => { if (active) setResult(data); })
+        .catch(() => { if (active) setError(true); })
+        .finally(() => { if (active) setLoading(false); });
+    }, 250);
+    return () => { active = false; clearTimeout(timer); };
+  }, [locale, search, selectedFilters, page, retry]);
 
   const filterGroups = [
-    { label: content.department, values: uniqueValues("department", locale) },
-    { label: content.employmentType, values: uniqueValues("type", locale) },
-    { label: content.location, values: uniqueValues("location", locale) },
+    { key: "departments", label: content.department, values: result?.filters?.department ?? [] },
+    { key: "employment_types", label: content.employmentType, values: result?.filters?.employment_type ?? [] },
+    { key: "locations", label: content.location, values: result?.filters?.location ?? [] },
   ];
 
-  const toggleFilter = (value) => setSelectedFilters((current) => current.includes(value) ? current.filter((item) => item !== value) : [...current, value]);
+  const toggleFilter = (key, value) => { setPendingFilters((current) => { const chosen = current[key] ?? []; const next = chosen.includes(value) ? chosen.filter((item) => item !== value) : [...chosen, value]; return { ...current, [key]: next.length ? next : undefined }; }); };
 
   return (
-    <main className="bg-white px-5 pt-16 sm:px-8 sm:pt-20 lg:pt-24">
+    <main className="bg-white px-5 pb-6 pt-16 sm:px-8 sm:pt-20 lg:pt-24">
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto max-w-3xl text-center">
           <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><BriefcaseBusiness aria-hidden="true" className="size-5" />{content.eyebrow}</p>
           <h1 className="mt-4 font-heading text-h2 font-extrabold leading-tight tracking-tight text-brand-primary">{content.title}</h1>
         </header>
 
-        <div className="mt-10 flex flex-col justify-between gap-4 border-y border-border py-4 sm:mt-12 sm:flex-row sm:items-center">
-          <div className="relative w-full sm:max-w-xs">
-            <label className="sr-only" htmlFor="jobs-search">{content.search}</label>
-            <Search aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-            <input className="min-h-11 w-full rounded-md border border-border bg-white py-2 pe-3 ps-10 text-sm text-ink outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-muted hover:border-transparent hover:ring-2 hover:ring-brand-secondary/15 focus:border-transparent focus:ring-2 focus:ring-brand-secondary/20" id="jobs-search" placeholder={content.searchPlaceholder} type="search" />
-          </div>
-          <div className="relative" ref={filterRef}>
-            <Button aria-controls="jobs-filters" aria-expanded={isFilterOpen} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-white px-4 text-sm font-extrabold text-brand-primary shadow-sm transition hover:border-brand-secondary hover:bg-brand-secondary/5" onClick={() => setIsFilterOpen((value) => !value)} size="none" variant="unstyled">
-              <SlidersHorizontal aria-hidden="true" className="size-4" />{content.filters}<ChevronDown aria-hidden="true" className={`size-4 transition-transform ${isFilterOpen ? "rotate-180" : ""}`} />
-            </Button>
-            <section aria-hidden={!isFilterOpen} className={`ui-popover absolute end-0 top-[calc(100%+0.75rem)] z-10 w-[min(22rem,calc(100vw-2.5rem))] rounded-lg border border-border bg-white p-5 shadow-[0_1.25rem_3rem_rgb(14_35_102_/_0.16)] ${isFilterOpen ? "ui-popover--open" : "ui-popover--closed"}`} id="jobs-filters">
-              <div className="flex items-start justify-between gap-4">
-                <div><h2 className="font-heading text-base font-extrabold text-ink">{content.filters}</h2><p className="mt-1 text-xs leading-5 text-muted">{content.filterHint}</p></div>
-                <Button className="shrink-0 text-xs font-bold text-brand-primary underline-offset-4 hover:underline" onClick={() => setSelectedFilters([])} size="none" variant="unstyled">{content.clearFilters}</Button>
-              </div>
-              <div className="mt-5 space-y-5">
-                {filterGroups.map((group) => <fieldset key={group.label}><legend className="text-sm font-extrabold text-ink">{group.label}</legend><div className="mt-2.5 grid gap-2">{group.values.map((value) => <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm text-muted transition hover:bg-surface-muted" key={value}><input checked={selectedFilters.includes(value)} className="size-4 rounded border-border text-brand-primary focus:ring-brand-secondary" onChange={() => toggleFilter(value)} type="checkbox" />{value}</label>)}</div></fieldset>)}
-              </div>
-            </section>
-          </div>
+        <div className="mt-10 flex items-center justify-between gap-4 border-y border-border py-4 sm:mt-12">
+          <SearchField className="min-w-0 flex-1 sm:max-w-xs" id="jobs-search" label={content.search} clearLabel={labels.clearSearch} placeholder={content.searchPlaceholder} maxLength={100} value={search} dir={dir} onChange={(e) => { setSearch(e.target.value); setPage(1); }} onClear={() => { setSearch(""); setPage(1); }} />
+          <FilterPopover hideTitle dir={dir} title={content.filters} open={isFilterOpen} onOpenChange={(open) => { if (open) setPendingFilters(selectedFilters); setIsFilterOpen(open); }} activeFilterCount={Object.values(selectedFilters).reduce((count, values) => count + (values?.length || 0), 0)} activeFiltersLabel={labels.activeFilters} clearLabel={labels.resetFilters} applyLabel={labels.applyFilters} onClear={() => { setPendingFilters({}); setSelectedFilters({}); setPage(1); setIsFilterOpen(false); }} onApply={() => { setSelectedFilters(pendingFilters); setPage(1); }} trigger={<Button aria-label={content.filters} variant="outline" startIcon={<SlidersHorizontal className="size-4" />}><span className="hidden md:inline">{content.filters}</span></Button>}>
+            {filterGroups.map((group) => <fieldset key={group.key}><legend className="text-sm font-extrabold text-ink">{group.label}</legend><div className="mt-2.5 grid gap-2">{group.values.map((value) => <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm text-muted transition hover:bg-surface-muted" key={value}><input checked={pendingFilters[group.key]?.includes(value) ?? false} className="size-4 rounded border-border text-brand-primary focus:ring-brand-secondary" onChange={() => toggleFilter(group.key, value)} type="checkbox" />{value}</label>)}</div></fieldset>)}
+          </FilterPopover>
         </div>
 
-        <div className="mt-8 flex items-center gap-3"><span className="size-2 rounded-full bg-brand-secondary" /><p className="text-sm font-bold text-ink">{content.allJobs}</p><span className="text-sm text-muted">({jobs.length})</span></div>
+        <div className="mt-8 flex items-center gap-3"><span className="size-2 rounded-full bg-brand-secondary" /><p className="text-sm font-bold text-ink">{content.allJobs}</p><span className="text-sm text-muted">({result?.total ?? 0})</span></div>
+        {error && <p role="alert" className="mt-5">{state.error} <Button variant="outline" onClick={() => setRetry((n) => n + 1)}>{state.retry}</Button></p>}
+        {!loading && !error && !result?.data.length && <p className="mt-8 text-center text-muted" role="status">{search || Object.values(selectedFilters).some(Boolean) ? content.noResults : state.empty}</p>}
         <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {jobs.map((job) => <JobCard Icon={jobIcons[job.icon]} job={job} key={job.id} labels={content} locale={locale} />)}
+          {loading ? <><span className="sr-only" role="status">{state.loading}</span>{[0, 1, 2].map((n) => <JobCardSkeleton key={n} />)}</> : !error && result?.data.map((job) => <JobCard Icon={BriefcaseBusiness} job={mapVacancy(job, locale)} key={job.id} labels={content} locale={locale} />)}
         </div>
+        {!loading && !error && result?.last_page > 1 && <Pagination dir={locale === "en" ? "ltr" : "rtl"} pageIndex={page - 1} pageCount={result.last_page} onPageChange={(n) => setPage(n + 1)} previousLabel={state.previous} nextLabel={state.next} paginationLabel={state.page} summary={`${state.page} ${page} / ${result.last_page}`} />}
       </div>
       <CommunityBanner locale={locale} />
     </main>
   );
-}
-
-function uniqueValues(property, locale) {
-  return [...new Set(jobs.map((job) => (job.content[locale] ?? job.content.en)[property]))];
 }

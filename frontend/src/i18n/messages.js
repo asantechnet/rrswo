@@ -23,10 +23,7 @@ export const messages = {
     aboutSection: {
       eyebrow: "About us",
       title: "Community-centered change.",
-      paragraphOne:
-        "Founded in 2011, RRSWO is an Afghan non-profit NGO working for dignity, opportunity, and social well-being.",
-      paragraphTwo:
-        "We advance education, rights, health, social services, women’s rights, child protection, and food sovereignty through community-centered action.",
+      paragraph: "Founded in 2011, RRSWO is an Afghan non-profit NGO working for dignity, opportunity, and social well-being. We advance education, rights, health, social services, women’s rights, child protection, and food sovereignty through community-centered action.",
       benefits: [
         "Education",
         "Human rights",
@@ -113,10 +110,7 @@ export const messages = {
     aboutSection: {
       eyebrow: "درباره ما",
       title: "تغییر جامعه‌محور.",
-      paragraphOne:
-        "RRSWO که در سال ۲۰۱۱ تأسیس شد، یک نهاد غیرانتفاعی افغان است که برای کرامت، فرصت و رفاه اجتماعی کار می‌کند.",
-      paragraphTwo:
-        "ما آموزش، حقوق، صحت، خدمات اجتماعی، حقوق زنان، حمایت از کودکان و حاکمیت غذایی را از راه اقدام‌های جامعه‌محور پیش می‌بریم.",
+      paragraph: "RRSWO که در سال ۲۰۱۱ تأسیس شد، یک نهاد غیرانتفاعی افغان است که برای کرامت، فرصت و رفاه اجتماعی کار می‌کند. ما آموزش، حقوق، صحت، خدمات اجتماعی، حقوق زنان، حمایت از کودکان و حاکمیت غذایی را از راه اقدام‌های جامعه‌محور پیش می‌بریم.",
       benefits: ["آموزش", "حقوق بشر", "خدمات صحی", "حاکمیت غذایی"],
       imageAlt: "تصویری از عدالت، همبستگی و جامعه جهانی",
     },
@@ -199,10 +193,7 @@ export const messages = {
     aboutSection: {
       eyebrow: "زموږ په اړه",
       title: "ټولنه‌محور بدلون.",
-      paragraphOne:
-        "RRSWO چې په ۲۰۱۱ کال کې جوړه شوه، یوه افغانه غیرانتفاعي اداره ده چې د کرامت، فرصت او ټولنیزې هوساینې لپاره کار کوي.",
-      paragraphTwo:
-        "موږ زده کړه، حقونه، روغتیا، ټولنیز خدمتونه، د ښځو حقونه، د ماشومانو ساتنه او د خوړو حاکمیت د ټولنې-محورو فعالیتونو له لارې پیاوړی کوو.",
+      paragraph: "RRSWO چې په ۲۰۱۱ کال کې جوړه شوه، یوه افغانه غیرانتفاعي اداره ده چې د کرامت، فرصت او ټولنیزې هوساینې لپاره کار کوي. موږ زده کړه، حقونه، روغتیا، ټولنیز خدمتونه، د ښځو حقونه، د ماشومانو ساتنه او د خوړو حاکمیت د ټولنې-محورو فعالیتونو له لارې پیاوړی کوو.",
       benefits: ["زده کړه", "بشري حقونه", "روغتیايي خدمتونه", "د خوړو حاکمیت"],
       imageAlt: "د عدالت، یووالي او نړیوالې ټولنې انځور",
     },

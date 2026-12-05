@@ -10,6 +10,9 @@ import { localeMetadata } from "../../config/site";
 import { blogPageContent } from "../../content/blogsContent";
 import { blogRepository } from "../../content/blogRepository";
 import IconButton from "../ui/IconButton";
+import Button from "../ui/Button";
+import { BlogCardSkeleton } from "../blog/BlogLoading";
+import { blogPublicMessages } from "../blog/blogPublicMessages";
 
 export default function BlogsCarousel({ locale, items, title, compact = false }) {
   const content = blogPageContent[locale] ?? blogPageContent.en;
@@ -17,7 +20,17 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
   const previousButtonRef = useRef(null);
   const nextButtonRef = useRef(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const blogs = items ?? blogRepository.list();
+  const [result, setResult] = useState({ loading: true, items: [] });
+  const [attempt, setAttempt] = useState(0);
+  const m = blogPublicMessages[locale] ?? blogPublicMessages.en;
+  useEffect(() => {
+    if (items !== undefined) return;
+    let active = true;
+    queueMicrotask(() => { if (active) setResult({ loading: true, items: [] }); });
+    blogRepository.list(locale, { perPage: 6 }).then((data) => { if (active) setResult({ loading: false, items: data.items }); }).catch(() => { if (active) setResult({ loading: false, items: [], error: true }); });
+    return () => { active = false; };
+  }, [locale, items, attempt]);
+  const blogs = items ?? result.items;
   const sectionTitle = title ?? content.title;
 
   useEffect(() => {
@@ -39,7 +52,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
           </div>
         </div>
         <div className="mt-6 lg:mt-8">
-          <Swiper
+          {items === undefined && result.loading ? <div aria-label={m.loading} aria-busy="true" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map((n) => <BlogCardSkeleton key={n} />)}</div> : items === undefined && result.error ? <div role="alert"><p>{m.error}</p><Button className="mt-3" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button></div> : blogs.length === 0 ? <p className="text-muted">{m.empty}</p> : <Swiper
             dir={direction}
             key={locale}
             a11y={{ containerMessage: content.latest, nextSlideMessage: content.next, prevSlideMessage: content.previous }}
@@ -55,7 +68,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
             watchOverflow={false}
           >
             {blogs.map((blog) => <SwiperSlide className="!h-auto pb-11" key={blog.id}><div className="home-blogs__slide h-full"><BlogCard blog={blog} compact={compact} label={content.readStory} locale={locale} minutesLabel={content.minutes} /></div></SwiperSlide>)}
-          </Swiper>
+          </Swiper>}
         </div>
       </div>
     </section>

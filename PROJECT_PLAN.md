@@ -1,5 +1,9 @@
 # RRSWO Website Redesign & Rebuild Plan
 
+> **December 2026 update — public blog integration:** The Home carousel, Blog archive and shared-slug article pages now read published posts from the public Laravel Blog API. Posts dated in the future and drafts are excluded. Each language shows only its own available translation; untranslated category names are omitted. The current single administrator's profile name is used for attribution. Body documents are rendered as allowlisted React elements and card excerpts are plain text. WordPress import and historical redirects remain separate launch decisions.
+
+> **December 2026 decision — dashboard blog simplification:** Blog posts use server-generated stable slugs, a Kabul-local default publication date, a category, shared featured media, and localized title, body and reading time. Publication dates are calendar dates, and published posts become visible at the start of that day in Asia/Kabul. The current administrator profile supplies the author name. Legacy fields remain stored, with introduction and quote merged into the body by a non-destructive migration. Historical WordPress migration and redirects remain separate decisions.
+
 > **December 2026 decision — single administrator:** The dashboard will have one administrator role. A roles-and-permissions management system and permissions package are not required. Future authentication and server-side protection remain required, but are deferred until the backend implementation phase.
 
 > **December 2026 decision — dynamic production direction:** The public React/Tailwind website is now intended to become fully dynamic through a future dashboard and Laravel/MySQL integration. Earlier frontend-preview and static-content assumptions remain historical context for the completed review build, but are superseded for the intended production direction. “Fully dynamic” means approved website content will be managed through the system; it does not mean every UI label, design setting, or component must become a database record. Exact editable fields, the single-administrator workflow, editorial workflows, translation rules, contact delivery, media handling, and job-application workflow remain unconfirmed. See [REUSABILITY_PLAN.md](REUSABILITY_PLAN.md) for the agreed planning guidance before implementation begins.
@@ -7,6 +11,12 @@
 **Status:** Planning and foundation setup complete — a standalone React/Tailwind frontend and separate Laravel API/MySQL backend are configured. Laravel's baseline framework/API migrations are applied; no RRSWO page, content model, or feature implementation has been created yet.  
 **Prepared:** 2 December 2026 (Asia/Kabul)  
 **Source reviewed:** public pages, navigation, sitemap, and public WordPress REST API at [rrswo.org](https://rrswo.org/). Findings below are limited to what was publicly accessible at review time.
+
+> **December 2026 decision — dashboard navigation shell:** The frontend-only dashboard shell uses one shared navigation configuration for desktop and mobile: Overview; Home; About Us; Services; Activities; Blog; Jobs; Contact Us; Media Library; and Settings with Branding and Footer. Related sections remain grouped within their future management pages. Media Library and Site Settings are approved navigation areas, while their exact editable fields remain deferred. There is one administrator and no roles/permissions management. The shell is intentionally unprotected and all destinations are clearly labelled placeholders until authentication and feature editors are implemented.
+
+> **December 2026 decision — administrator authentication:** The React dashboard now uses Laravel Sanctum's first-party, CSRF-protected cookie/session flow for one administrator. Login, current-session lookup, logout, neutral password-reset requests, reset-token consumption, rate limits, frontend dashboard guards, and Gmail SMTP configuration are implemented. Public pages remain unprotected; all future dashboard API endpoints must use `auth:sanctum`. The deployment must place the frontend and API under one top-level domain (or use a same-origin reverse proxy) and configure the documented stateful domains, CORS origins, secure session cookies, frontend reset URL, and scheduler. No registration, roles, or permissions system is included.
+
+> **December 2026 decision — dashboard overview:** The Overview route now presents frontend-only sample content summaries, publishing volume, attention items, and recent-content records. Its mock snapshot is kept separate from presentation so a future Laravel dashboard endpoint can replace the data shape. The Recharts publishing chart represents editorial content only, never website analytics or organizational impact.
 
 ## 1. Project overview
 
@@ -327,3 +337,5 @@ After completing each implementation task:
 - Update the plan when I approve a significant decision or change in project scope.
 - Do not treat suggestions or unanswered questions in the plan as confirmed decisions.
 - Do not modify the live WordPress website or deploy anything unless I explicitly ask you to.
+
+> **December 2026 — Footer settings:** The Footer editor uses one shared public settings record. Existing footer descriptions and Contact page phone, email and addresses are defaults until the first save; social URLs begin empty because the existing links were placeholders. Descriptions are limited to 100 Unicode characters (the current English description is 70), leaving room for a few extra words. The configured international phone number also supplies both existing WhatsApp actions; the organization must use a separate WhatsApp setting if its WhatsApp number differs. The contact form continues to open a prefilled WhatsApp conversation and does not store messages.

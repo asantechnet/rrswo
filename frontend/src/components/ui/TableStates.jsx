@@ -3,8 +3,8 @@ import Skeleton from "./Skeleton";
 
 function TableStateRow({ children, columnCount }) {
   return (
-    <tr className="block sm:table-row">
-      <td className="block px-4 py-10 text-center sm:table-cell sm:px-5 sm:py-14" colSpan={columnCount}>
+    <tr className="block lg:table-row">
+      <td className="block px-4 py-14 text-center lg:table-cell lg:px-5 lg:py-14" colSpan={columnCount}>
         {children}
       </td>
     </tr>
@@ -13,14 +13,16 @@ function TableStateRow({ children, columnCount }) {
 
 export function TableLoadingState({
   columnCount,
+  columns = [],
   label = "Loading",
   rows = 5,
 }) {
   return Array.from({ length: rows }, (_, index) => (
-    <tr className="mb-3 block rounded-md border border-border bg-white p-4 last:mb-0 sm:mb-0 sm:table-row sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0" key={`loading-row-${index}`}>
+    <tr className="block min-w-0 rounded-md border border-border bg-white p-4 lg:table-row lg:rounded-none lg:border-0 lg:p-0 lg:odd:bg-white lg:even:bg-slate-50" key={`loading-row-${index}`}>
       {Array.from({ length: columnCount }, (_, columnIndex) => (
-        <td className="block py-2.5 first:pt-0 last:pb-0 sm:table-cell sm:px-5 sm:py-3.5" key={`loading-cell-${columnIndex}`}>
-          <Skeleton className={columnIndex === 0 ? "h-5 w-full max-w-48" : "h-4 w-full max-w-32"} />
+        <td className={columnIndex === 0 ? "block border-b border-border/65 pb-3 lg:table-cell lg:border-0 lg:px-5 lg:py-3.5" : "flex items-center justify-between gap-4 py-3 lg:table-cell lg:px-5 lg:py-3.5"} key={`loading-cell-${columnIndex}`}>
+          {columnIndex > 0 && <Skeleton className="h-4 w-16 lg:hidden" />}
+          {columns[columnIndex]?.columnDef.meta?.loadingVariant === "imageTitle" ? <div className="flex items-center gap-3"><Skeleton className="size-10 shrink-0 rounded" /><Skeleton className="h-5 w-36 max-w-full" /></div> : columns[columnIndex]?.columnDef.meta?.loadingVariant === "actions" ? <div className="flex justify-end gap-2"><Skeleton className="size-8 sm:size-9" /><Skeleton className="size-8 sm:size-9" /></div> : <Skeleton className="h-4 w-24 max-w-full" />}
           {index === 0 && columnIndex === 0 && (
             <span className="sr-only" role="status">
               {label}

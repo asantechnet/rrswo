@@ -16,6 +16,7 @@ export default function ConfirmationDialog({
   onConfirm,
   onOpenChange,
   open,
+  pendingLabel,
   title,
 }) {
   const contentAriaProps = description ? {} : { "aria-describedby": undefined };
@@ -61,7 +62,7 @@ export default function ConfirmationDialog({
             </DialogPrimitive.Close>
             <Button
               isLoading={isPending}
-              loadingLabel={`${confirmLabel} in progress`}
+              loadingLabel={pendingLabel ?? `${confirmLabel} in progress`}
               onClick={handleConfirm}
               variant={
                 confirmVariant === "destructive" ? "destructive" : "primary"

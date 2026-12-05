@@ -40,19 +40,19 @@ export default function Field({
   return (
     <div className="space-y-2">
       <label
-        className="block text-sm font-bold text-ink"
+        className="block text-xs font-bold text-ink"
         {...(isGroup ? { id: labelId } : { htmlFor: controlId })}
       >
         {label}
         {required && (
-          <span aria-hidden="true" className="ms-1 text-red-600">
+          <span aria-hidden="true" className="ms-1 inline-block font-sans text-[0.875em] leading-none text-red-600">
             *
           </span>
         )}
       </label>
       {control}
       {helpText && (
-        <p className="text-xs leading-5 text-muted" id={helpId}>
+        <p className="text-xs leading-5 text-slate-400" id={helpId}>
           {helpText}
         </p>
       )}

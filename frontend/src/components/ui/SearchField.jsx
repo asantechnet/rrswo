@@ -42,9 +42,11 @@ const SearchField = forwardRef(function SearchField(
         className={`ps-10 ${canClear ? "pe-12" : ""} ${props.className ?? ""}`}
         disabled={disabled}
         id={inputId}
+        inputMode="search"
         onChange={onChange}
         placeholder={placeholder}
-        type="search"
+        role="searchbox"
+        type="text"
         value={value}
       />
       {canClear && (

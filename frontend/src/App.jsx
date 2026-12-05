@@ -1,5 +1,9 @@
-import { BrowserRouter, useLocation } from "react-router-dom";
+import FooterSettingsProvider from "./content/FooterSettingsProvider";
+import FooterSettingsPage from "./dashboard/pages/FooterSettingsPage";
+import { BrowserRouter, Navigate, useLocation } from "react-router-dom";
+import { Toaster } from "sonner";
 import "./i18n";
+import NavigationProgress from "./components/layout/NavigationProgress";
 import AboutSection from "./components/home/AboutSection";
 import ActivitiesCarousel from "./components/home/ActivitiesCarousel";
 import BlogsCarousel from "./components/home/BlogsCarousel";
@@ -9,7 +13,7 @@ import Testimonial from "./components/testimonial/Testimonial";
 import Breadcrumb from "./components/layout/Breadcrumb";
 import Hero from "./components/home/Hero";
 import PublicLayout from "./layouts/PublicLayout";
-import { parseLocalizedPath } from "./lib/localizedPath";
+import { localizedPath, parseLocalizedPath } from "./lib/localizedPath";
 import AboutPage from "./pages/AboutPage";
 import ActivitiesPage from "./pages/ActivitiesPage";
 import ActivityDetailPage from "./pages/ActivityDetailPage";
@@ -22,22 +26,92 @@ import ContactPage from "./pages/ContactPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import JobsPage from "./pages/JobsPage";
 import { getActivityBySlug } from "./content/activitiesContent";
-import { blogRepository } from "./content/blogRepository";
-import { getJobBySlug } from "./content/jobsContent";
+import DashboardLayout from "./dashboard/layouts/DashboardLayout";
+import DashboardOverviewPage from "./dashboard/pages/DashboardOverviewPage";
+import DashboardPlaceholderPage from "./dashboard/pages/DashboardPlaceholderPage";
+import AdministratorProfilePage from "./dashboard/pages/AdministratorProfilePage";
+import BrandingSettingsPage from "./dashboard/pages/BrandingSettingsPage";
+import MediaLibraryPage from "./dashboard/pages/MediaLibraryPage";
+import BlogListPage from "./dashboard/pages/BlogListPage";
+import BlogEditorPage from "./dashboard/pages/BlogEditorPage";
+import JobListPage from "./dashboard/pages/JobListPage";
+import JobEditorPage from "./dashboard/pages/JobEditorPage";
+import SectionSettingsPage from "./dashboard/pages/SectionSettingsPage";
+import AboutSettingsPage from "./dashboard/pages/AboutSettingsPage";
+import HomeHeroSettingsPage from "./dashboard/pages/HomeHeroSettingsPage";
+import { getAuthRoute } from "./auth/authRoutes";
+import AuthPages from "./auth/AuthPages";
+import { AuthProvider } from "./auth/AuthProvider";
+import { DashboardAccess, LoginAccess } from "./auth/DashboardAccess";
+import BrandingProvider from "./branding/BrandingProvider";
 
 function LocalizedSite() {
-  const { pathname } = useLocation();
-  const { locale, slug, page, activitySlug, blogSlug, jobSlug } =
+  const { pathname, search } = useLocation();
+  const { locale, slug, page, activitySlug, blogSlug, jobSlug, dashboardPath } =
     parseLocalizedPath(pathname);
   const activity = activitySlug ? getActivityBySlug(activitySlug) : null;
-  const blog = blogSlug ? blogRepository.getBySlug(blogSlug) : null;
-  const job = jobSlug ? getJobBySlug(jobSlug) : null;
+  const authRoute = getAuthRoute(dashboardPath);
+
+  if (authRoute) {
+    const authPage = <AuthPages locale={locale} route={authRoute} />;
+
+    return authRoute.page === "login"
+      ? <LoginAccess locale={locale}>{authPage}</LoginAccess>
+      : authPage;
+  }
+
+  if (dashboardPath !== null) {
+    const legacyDashboardPath = {
+      "settings/branding": "branding",
+      "settings/footer": "footer",
+    }[dashboardPath];
+
+    if (legacyDashboardPath) {
+      return <Navigate replace to={`${localizedPath(locale, `dashboard/${legacyDashboardPath}`)}${search}`} />;
+    }
+
+    return (
+      <DashboardAccess locale={locale} path={dashboardPath}>
+        <DashboardLayout activePath={dashboardPath} locale={locale}>
+          {dashboardPath === "" ? (
+            <DashboardOverviewPage locale={locale} />
+          ) : dashboardPath === "profile" ? (
+            <AdministratorProfilePage locale={locale} />
+          ) : dashboardPath === "footer" ? (
+            <FooterSettingsPage locale={locale} />
+          ) : dashboardPath === "branding" ? (
+            <BrandingSettingsPage locale={locale} />
+          ) : dashboardPath === "media" ? (
+            <MediaLibraryPage locale={locale} />
+          ) : dashboardPath === "testimonial" || dashboardPath === "banner" ? (
+            <SectionSettingsPage key={dashboardPath} locale={locale} section={dashboardPath} />
+          ) : dashboardPath === "about" ? (
+            <AboutSettingsPage locale={locale} />
+          ) : dashboardPath === "home" ? (
+            <HomeHeroSettingsPage locale={locale} />
+          ) : dashboardPath === "blog" ? (
+            <BlogListPage locale={locale} />
+          ) : dashboardPath === "blog/new" ? (
+            <BlogEditorPage locale={locale} />
+          ) : /^blog\/\d+\/edit$/.test(dashboardPath) ? (
+            <BlogEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
+          ) : dashboardPath === "jobs" ? (
+            <JobListPage locale={locale} />
+          ) : dashboardPath === "jobs/new" ? (
+            <JobEditorPage locale={locale} />
+          ) : /^jobs\/\d+\/edit$/.test(dashboardPath) ? (
+            <JobEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
+          ) : (
+            <DashboardPlaceholderPage locale={locale} path={dashboardPath} />
+          )}
+        </DashboardLayout>
+      </DashboardAccess>
+    );
+  }
 
   if (
     !page ||
-    (activitySlug && !activity) ||
-    (blogSlug && !blog) ||
-    (jobSlug && !job)
+    (activitySlug && !activity)
   ) {
     return (
       <PublicLayout locale={locale} slug={slug} hideChrome>
@@ -56,36 +130,30 @@ function LocalizedSite() {
           <Testimonial locale={locale} />
           <ActivitiesCarousel locale={locale} />
           <CommunityBanner locale={locale} />
-          <BlogsCarousel locale={locale} />
+          <BlogsCarousel key={locale} locale={locale} />
         </main>
       ) : (
         <>
-          <Breadcrumb
+          {!blogSlug && !jobSlug && <Breadcrumb
             detailCategory={
               activity
                 ? (activity.content[locale] ?? activity.content.en).category
-                : blog
-                  ? (blog.content[locale] ?? blog.content.en).category
-                  : undefined
+                : undefined
             }
             detailTitle={
               activity
                 ? (activity.content[locale] ?? activity.content.en).title
-                : blog
-                  ? (blog.content[locale] ?? blog.content.en).title
-                  : job
-                    ? (job.content[locale] ?? job.content.en).title
-                    : undefined
+                : undefined
             }
             locale={locale}
             page={page}
-          />
+          />}
           {activity ? (
             <ActivityDetailPage activity={activity} locale={locale} />
-          ) : blog ? (
-            <BlogPostPage blog={blog} locale={locale} />
-          ) : job ? (
-            <JobDetailPage job={job} locale={locale} />
+          ) : blogSlug ? (
+            <BlogPostPage key={`${locale}:${blogSlug}`} slug={blogSlug} locale={locale} page={page} />
+          ) : jobSlug ? (
+            <JobDetailPage key={`${locale}:${jobSlug}`} slug={jobSlug} locale={locale} page={page} />
           ) : page.key === "about" ? (
             <AboutPage locale={locale} />
           ) : page.key === "services" ? (
@@ -93,7 +161,7 @@ function LocalizedSite() {
           ) : page.key === "activities" ? (
             <ActivitiesPage locale={locale} />
           ) : page.key === "blog" ? (
-            <BlogPage locale={locale} />
+            <BlogPage key={locale} locale={locale} />
           ) : page.key === "jobs" ? (
             <JobsPage locale={locale} />
           ) : page.key === "contact" ? (
@@ -109,9 +177,29 @@ function LocalizedSite() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppRoute />
-    </BrowserRouter>
+    <BrandingProvider>
+      <FooterSettingsProvider>
+      <AuthProvider>
+        <BrowserRouter>
+          <NavigationProgress>
+            <AppRoute />
+          </NavigationProgress>
+          <Toaster
+            closeButton
+            position="top-right"
+            richColors
+            toastOptions={{
+              classNames: {
+                toast: "!w-[80vw] !max-w-[80vw] sm:!w-[22rem] sm:!max-w-[22rem]",
+                title: "md:!text-[0.8125rem] lg:!text-sm",
+                description: "md:!text-xs lg:!text-[0.8125rem]",
+              },
+            }}
+          />
+        </BrowserRouter>
+      </AuthProvider>
+      </FooterSettingsProvider>
+    </BrandingProvider>
   );
 }
 

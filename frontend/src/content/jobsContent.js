@@ -2,7 +2,6 @@ export const jobsPageContent = {
   en: {
     eyebrow: "Work with RRSWO",
     title: "Current opportunities",
-    description: "Explore sample roles at RRSWO. These preview listings demonstrate the future jobs experience and are not accepting applications yet.",
     filters: "Filters",
     filterHint: "Refine opportunities by team, type, or location.",
     clearFilters: "Clear filters",
@@ -21,13 +20,11 @@ export const jobsPageContent = {
     responsibilities: "Key responsibilities",
     qualifications: "Qualifications and experience",
     howToApply: "How to apply",
-    applicationNotice: "Application instructions will be published with each approved opening. This preview listing does not accept applications.",
     related: "Other opportunities",
   },
   fa: {
     eyebrow: "همکاری با RRSWO",
     title: "فرصت‌های کاری فعلی",
-    description: "فرصت‌های نمونه در RRSWO را ببینید. این آگهی‌های نمایشی تجربهٔ آیندهٔ بخش کاریابی را نشان می‌دهند و هنوز درخواست نمی‌پذیرند.",
     filters: "فیلترها",
     filterHint: "فرصت‌ها را بر اساس بخش، نوع قرارداد یا موقعیت محدود کنید.",
     clearFilters: "پاک کردن فیلترها",
@@ -46,13 +43,11 @@ export const jobsPageContent = {
     responsibilities: "مسئولیت‌های اصلی",
     qualifications: "شرایط و تجربه",
     howToApply: "روش درخواست",
-    applicationNotice: "راهنمای درخواست همراه هر فرصت تأییدشده منتشر می‌شود. این آگهی نمایشی درخواست نمی‌پذیرد.",
     related: "فرصت‌های دیگر",
   },
   ps: {
     eyebrow: "له RRSWO سره کار وکړئ",
     title: "اوسنۍ کاري فرصتونه",
-    description: "په RRSWO کې د دندو بېلګې وګورئ. دا مخکتنې اعلانونه د راتلونکې دندو برخې تجربه ښيي او اوس غوښتنلیکونه نه مني.",
     filters: "فلټرونه",
     filterHint: "فرصتونه د ټیم، دندې ډول یا ځای له مخې محدود کړئ.",
     clearFilters: "فلټرونه پاک کړئ",
@@ -71,104 +66,7 @@ export const jobsPageContent = {
     responsibilities: "مهمې دندې",
     qualifications: "وړتیاوې او تجربه",
     howToApply: "د غوښتنلیک طریقه",
-    applicationNotice: "د غوښتنلیک لارښوونې به له هرې تایید شوې دندې سره خپرې شي. دا مخکتنی اعلان غوښتنلیک نه مني.",
     related: "نور فرصتونه",
   },
 };
 
-export const jobs = [
-  {
-    id: "education-programme-officer",
-    icon: "education",
-    departmentKey: "programmes",
-    typeKey: "fullTime",
-    locationKey: "kabul",
-    content: {
-      en: {
-        title: "Education Programme Officer", department: "Programmes", type: "Full-time", location: "Kabul, Afghanistan", deadline: "20 December 2026",
-        summary: "Support the delivery and coordination of inclusive education activities with communities, schools, and programme partners.",
-        overview: "This sample role supports education programming through thoughtful coordination, routine follow-up, and clear communication with colleagues and community stakeholders.",
-        responsibilities: ["Coordinate assigned education activities and maintain timely programme records.", "Work with field colleagues to follow up on implementation priorities.", "Contribute to concise internal updates and partner communications."],
-        qualifications: ["Bachelor’s degree in education, social sciences, or a related field.", "At least three years of relevant programme coordination experience.", "Strong written and spoken Dari and Pashto; English is an advantage."],
-      },
-      fa: {
-        title: "مسئول برنامهٔ آموزش", department: "برنامه‌ها", type: "تمام‌وقت", location: "کابل، افغانستان", deadline: "۲۰ دسمبر ۲۰۲۶",
-        summary: "از اجرا و هماهنگی فعالیت‌های آموزش فراگیر با جوامع، مکاتب و همکاران برنامه پشتیبانی کنید.",
-        overview: "این وظیفهٔ نمونه از برنامه‌های آموزشی از راه هماهنگی سنجیده، پیگیری منظم و ارتباط روشن با همکاران و نمایندگان جامعه پشتیبانی می‌کند.",
-        responsibilities: ["فعالیت‌های آموزشی تعیین‌شده را هماهنگ کرده و اسناد برنامه را به‌موقع نگهداری کنید.", "با همکاران ساحوی برای پیگیری اولویت‌های اجرایی همکاری کنید.", "در تهیهٔ گزارش‌های داخلی کوتاه و ارتباطات با همکاران سهم بگیرید."],
-        qualifications: ["مدرک لیسانس در آموزش، علوم اجتماعی یا رشتهٔ مرتبط.", "حداقل سه سال تجربهٔ مرتبط در هماهنگی برنامه.", "توانایی عالی نوشتاری و گفتاری به دری و پشتو؛ انگلیسی امتیاز است."],
-      },
-      ps: {
-        title: "د زده‌کړو د پروګرام مسؤل", department: "پروګرامونه", type: "بشپړ وخت", location: "کابل، افغانستان", deadline: "۲۰ دسمبر ۲۰۲۶",
-        summary: "له ټولنو، ښوونځیو او د پروګرام له همکارانو سره د ټول‌شموله زده‌کړو د فعالیتونو د پلي کېدو او همغږۍ ملاتړ وکړئ.",
-        overview: "دا بېلګه دنده د فکرمندې همغږۍ، منظمې تعقیب او له همکارانو او د ټولنې له استازو سره د روښانه اړیکو له لارې د زده‌کړو پروګرامونو ملاتړ کوي.",
-        responsibilities: ["سپارل شوي زده‌کړیز فعالیتونه همغږي او د پروګرام اسناد پر وخت وساتئ.", "له ساحوي همکارانو سره د پلي کېدو د لومړیتوبونو په تعقیب کې کار وکړئ.", "په لنډو داخلي معلوماتو او د همکارانو په اړیکو کې ونډه واخلئ."],
-        qualifications: ["په زده‌کړه، ټولنیزو علومو یا اړونده برخه کې د لېسانس سند.", "لږ تر لږه درې کاله اړونده د پروګرام همغږۍ تجربه.", "په دري او پښتو کې قوي لیکلې او شفاهي وړتیا؛ انګلیسي امتیاز دی."],
-      },
-    },
-  },
-  {
-    id: "finance-and-grants-assistant",
-    icon: "finance",
-    departmentKey: "operations",
-    typeKey: "fullTime",
-    locationKey: "kabul",
-    content: {
-      en: {
-        title: "Finance & Grants Assistant", department: "Operations", type: "Full-time", location: "Kabul, Afghanistan", deadline: "27 December 2026",
-        summary: "Help maintain accurate financial records and organised grant documentation that supports responsible programme delivery.",
-        overview: "This sample position assists the operations team with careful document management, routine reconciliations, and practical coordination across programme and finance colleagues.",
-        responsibilities: ["Organise supporting documents for routine financial transactions.", "Assist with reconciliations and the preparation of basic finance trackers.", "Maintain orderly grant files in line with internal procedures."],
-        qualifications: ["Bachelor’s degree in accounting, finance, business administration, or a related field.", "At least two years of relevant finance or administration experience.", "Comfort working accurately with spreadsheets and confidential documents."],
-      },
-      fa: {
-        title: "دستیار مالی و کمک‌هزینه‌ها", department: "عملیات", type: "تمام‌وقت", location: "کابل، افغانستان", deadline: "۲۷ دسمبر ۲۰۲۶",
-        summary: "در نگهداری اسناد دقیق مالی و پرونده‌های منظم کمک‌هزینه‌ها برای پشتیبانی از اجرای مسئولانهٔ برنامه‌ها همکاری کنید.",
-        overview: "این بست نمونه با مدیریت دقیق اسناد، تطبیق‌های منظم و هماهنگی عملی میان همکاران برنامه و مالی از تیم عملیات پشتیبانی می‌کند.",
-        responsibilities: ["اسناد پشتیبان معاملات عادی مالی را منظم کنید.", "در تطبیق حساب‌ها و تهیهٔ جدول‌های سادهٔ مالی کمک کنید.", "پرونده‌های کمک‌هزینه‌ها را مطابق روش‌های داخلی منظم نگهدارید."],
-        qualifications: ["مدرک لیسانس در حسابداری، مالی، ادارهٔ تجارت یا رشتهٔ مرتبط.", "حداقل دو سال تجربهٔ مرتبط در امور مالی یا اداری.", "توانایی کار دقیق با صفحه‌های گسترده و اسناد محرمانه."],
-      },
-      ps: {
-        title: "د مالي او مرستو مرستیال", department: "عملیات", type: "بشپړ وخت", location: "کابل، افغانستان", deadline: "۲۷ دسمبر ۲۰۲۶",
-        summary: "د دقیقو مالي اسنادو او منظم مرستندویه دوسیو په ساتلو کې مرسته وکړئ چې د پروګرامونو مسؤلانه پلي کېدل پیاوړي کوي.",
-        overview: "دا بېلګه بست د اسنادو په دقیق مدیریت، منظم پخلا کولو او د پروګرام او مالي همکارانو ترمنځ په عملي همغږۍ کې د عملیاتو له ټیم سره مرسته کوي.",
-        responsibilities: ["د عادي مالي معاملو ملاتړي اسناد منظم کړئ.", "په پخلا کولو او د بنسټیزو مالي جدولونو په برابرولو کې مرسته وکړئ.", "د داخلي تګلارو له مخې د مرستو دوسیې منظمې وساتئ."],
-        qualifications: ["په محاسبې، مالیه، سوداګریزې ادارې یا اړونده برخه کې د لېسانس سند.", "لږ تر لږه دوه کاله د مالي یا اداري چارو اړونده تجربه.", "له سپرېډشیټونو او محرم اسنادو سره د دقیق کار وړتیا."],
-      },
-    },
-  },
-  {
-    id: "community-mobilizer-ghor",
-    icon: "community",
-    departmentKey: "programmes",
-    typeKey: "contract",
-    locationKey: "ghor",
-    content: {
-      en: {
-        title: "Community Mobilizer", department: "Programmes", type: "Fixed-term contract", location: "Ghor Province", deadline: "10 January 2027",
-        summary: "Build respectful connections with communities and support inclusive participation in local programme activities.",
-        overview: "This sample field-based role helps create clear, two-way communication between programme teams and community members while supporting safe and inclusive participation.",
-        responsibilities: ["Support community meetings and communicate activities in accessible language.", "Listen to community feedback and share relevant themes with the programme team.", "Help maintain inclusive participation records and follow-up actions."],
-        qualifications: ["Relevant experience in community mobilisation, social work, or local development.", "Strong knowledge of the local context and experience engaging respectfully with communities.", "Fluency in local languages and willingness to travel within the assigned area."],
-      },
-      fa: {
-        title: "تسهیل‌گر جامعه", department: "برنامه‌ها", type: "قرارداد مدت‌دار", location: "ولایت غور", deadline: "۱۰ جنوری ۲۰۲۷",
-        summary: "با جوامع ارتباط محترمانه ایجاد کرده و از مشارکت فراگیر در فعالیت‌های محلی برنامه پشتیبانی کنید.",
-        overview: "این وظیفهٔ نمونهٔ ساحوی به ایجاد ارتباط روشن و دوسویه میان تیم‌های برنامه و اعضای جامعه کمک می‌کند و از مشارکت امن و فراگیر پشتیبانی می‌نماید.",
-        responsibilities: ["از نشست‌های جامعه پشتیبانی کرده و فعالیت‌ها را با زبان قابل فهم توضیح دهید.", "بازخورد جامعه را بشنوید و موضوعات مرتبط را با تیم برنامه شریک سازید.", "در ثبت مشارکت فراگیر و اقدامات پیگیری کمک کنید."],
-        qualifications: ["تجربهٔ مرتبط در بسیج جامعه، کار اجتماعی یا توسعهٔ محلی.", "آشنایی خوب با زمینهٔ محلی و تجربهٔ ارتباط محترمانه با جوامع.", "تسلط به زبان‌های محلی و آمادگی برای سفر در ساحهٔ تعیین‌شده."],
-      },
-      ps: {
-        title: "د ټولنې هڅوونکی", department: "پروګرامونه", type: "لنډمهاله قرارداد", location: "غور ولایت", deadline: "۱۰ جنوري ۲۰۲۷",
-        summary: "له ټولنو سره درناوی‌ناکې اړیکې جوړې او په سیمه‌ییزو پروګرامي فعالیتونو کې د ټول‌شموله ګډون ملاتړ وکړئ.",
-        overview: "دا بېلګه ساحوي دنده د پروګرام ټیمونو او د ټولنې د غړو ترمنځ د روښانه، دوه اړخیزو اړیکو په جوړولو کې مرسته کوي او د خوندي او ټول‌شموله ګډون ملاتړ کوي.",
-        responsibilities: ["د ټولنې د غونډو ملاتړ وکړئ او فعالیتونه په د پوهېدو وړ ژبه تشریح کړئ.", "د ټولنې نظرونه واورئ او اړوند موضوعات له پروګرام ټیم سره شریک کړئ.", "د ټول‌شموله ګډون د ثبت او تعقیبي کړنو په ساتلو کې مرسته وکړئ."],
-        qualifications: ["د ټولنې په هڅونه، ټولنیز کار یا سیمه‌ییزه پراختیا کې اړونده تجربه.", "له سیمه‌ییز چاپېریال سره ښه بلدتیا او له ټولنو سره د درناوي‌ناکې اړیکې تجربه.", "په سیمه‌ییزو ژبو رواني او په ټاکل شوې سیمه کې د سفر چمتووالی."],
-      },
-    },
-  },
-];
-
-export function getJobBySlug(slug) {
-  return jobs.find((job) => job.id === slug);
-}

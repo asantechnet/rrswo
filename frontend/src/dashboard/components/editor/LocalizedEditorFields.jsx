@@ -13,6 +13,11 @@ export default function LocalizedEditorFields({
   description = "Choose a language to edit its translated fields.",
   locales = editorLocales,
   tabLabel = "Editing language",
+  errorLocales = [],
+  errorLabel = "This language has errors",
+  dir,
+  title,
+  showTabLabel = true,
 }) {
   const [activeLocale, setActiveLocale] = useState(defaultLocale);
   const instanceId = useId().replace(/:/g, "");
@@ -20,13 +25,17 @@ export default function LocalizedEditorFields({
   return (
     <section
       className={`w-full min-w-0 max-w-full rounded-lg border border-border bg-white p-4 shadow-card sm:p-6 ${className}`}
+      dir={dir}
     >
       <div className="border-b border-border pb-4">
+        {title && <h2 className={`${showTabLabel ? "mb-4" : ""} font-heading text-base font-extrabold text-ink`}>{title}</h2>}
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-heading text-base font-extrabold text-ink">
-              {tabLabel}
-            </h2>
+            {showTabLabel && (title ? (
+              <p className="font-heading text-base font-extrabold text-ink">{tabLabel}</p>
+            ) : (
+              <h2 className="font-heading text-base font-extrabold text-ink">{tabLabel}</h2>
+            ))}
             {description && (
               <p className="mt-1 text-sm text-muted">{description}</p>
             )}
@@ -59,7 +68,7 @@ export default function LocalizedEditorFields({
                   const currentIndex = locales.findIndex(
                     (item) => item.code === locale.code,
                   );
-                  const offset = event.key === "ArrowRight" ? 1 : -1;
+                  const offset = (event.key === "ArrowRight" ? 1 : -1) * (dir === "rtl" ? -1 : 1);
                   const nextIndex =
                     (currentIndex + offset + locales.length) % locales.length;
                   setActiveLocale(locales[nextIndex].code);
@@ -74,6 +83,7 @@ export default function LocalizedEditorFields({
                 type="button"
               >
                 {locale.label}
+                {errorLocales.includes(locale.code) && <span className="ms-1" aria-label={errorLabel} title={errorLabel}>!</span>}
               </button>
             );
           })}

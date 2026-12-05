@@ -1,8 +1,78 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AboutSettingsController;
+use App\Http\Controllers\Api\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Api\Auth\NewPasswordController;
+use App\Http\Controllers\Api\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Api\BlogCategoryController;
+use App\Http\Controllers\Api\BlogPostController;
+use App\Http\Controllers\Api\BrandingController;
+use App\Http\Controllers\Api\EmailChangeVerificationController;
+use App\Http\Controllers\Api\FooterSettingsController;
+use App\Http\Controllers\Api\HomeHeroController;
+use App\Http\Controllers\Api\MediaController;
+use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\PublicBlogController;
+use App\Http\Controllers\Api\PublicVacancyController;
+use App\Http\Controllers\Api\SectionSettingsController;
+use App\Http\Controllers\Api\VacancyController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+Route::get('/profile/email-change/verify/{pendingEmailChange}', EmailChangeVerificationController::class)
+    ->middleware('signed')
+    ->name('profile.email-change.verify');
+
+Route::get('/footer-settings', [FooterSettingsController::class, 'show']);
+Route::middleware('auth:sanctum')->put('/footer-settings', [FooterSettingsController::class, 'update']);
+
+Route::get('/section-settings/{section}', [SectionSettingsController::class, 'show'])->whereIn('section', ['testimonial', 'banner']);
+Route::middleware('auth:sanctum')->group(function (): void {
+    Route::get('/section-settings/{section}/edit', [SectionSettingsController::class, 'edit'])->whereIn('section', ['testimonial', 'banner']);
+    Route::put('/section-settings/{section}', [SectionSettingsController::class, 'update'])->whereIn('section', ['testimonial', 'banner']);
+});
+
+Route::get('/branding', [BrandingController::class, 'show']);
+Route::get('/home-hero', [HomeHeroController::class, 'show']);
+Route::middleware('auth:sanctum')->get('/home-hero/edit', [HomeHeroController::class, 'edit']);
+Route::middleware('auth:sanctum')->put('/home-hero', [HomeHeroController::class, 'update']);
+Route::get('/about-settings', [AboutSettingsController::class, 'show']);
+Route::middleware('auth:sanctum')->get('/about-settings/edit', [AboutSettingsController::class, 'edit']);
+Route::middleware('auth:sanctum')->put('/about-settings', [AboutSettingsController::class, 'update']);
+Route::get('/public/blog-posts', [PublicBlogController::class, 'index']);
+Route::get('/public/vacancies', [PublicVacancyController::class, 'index']);
+Route::get('/public/vacancies/{slug}', [PublicVacancyController::class, 'show']);
+Route::get('/public/blog-posts/{slug}', [PublicBlogController::class, 'show']);
+
+// POST is intentional: PHP reliably populates multipart file uploads for POST
+// requests, while PUT multipart handling varies by server/runtime.
+Route::middleware('auth:sanctum')->post('/branding', [BrandingController::class, 'update']);
+
+Route::middleware('auth:sanctum')->apiResource('media', MediaController::class)
+    ->only(['index', 'store', 'destroy']);
+
+Route::middleware('auth:sanctum')->group(function (): void {
+    Route::apiResource('vacancies', VacancyController::class);
+    Route::apiResource('blog-posts', BlogPostController::class)->parameters(['blog-posts' => 'blogPost']);
+    Route::apiResource('blog-categories', BlogCategoryController::class)->parameters(['blog-categories' => 'blogCategory'])->only(['index', 'store', 'update']);
+});
+
+Route::prefix('auth')->group(function (): void {
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:auth-login');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware('throttle:password-reset');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])
+        ->middleware('throttle:password-reset');
+
+    Route::middleware('auth:sanctum')->group(function (): void {
+        Route::get('/me', [AuthenticatedSessionController::class, 'show']);
+        Route::post('/logout', [AuthenticatedSessionController::class, 'destroy']);
+    });
+});
+
+Route::middleware('auth:sanctum')->prefix('profile')->group(function (): void {
+    Route::post('/', [ProfileController::class, 'update']);
+    Route::put('/password', [ProfileController::class, 'updatePassword']);
+    Route::post('/email-change', [ProfileController::class, 'requestEmailChange'])
+        ->middleware('throttle:email-change');
+});

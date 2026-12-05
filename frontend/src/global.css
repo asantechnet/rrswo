@@ -11,6 +11,38 @@
 @import "@fontsource/vazirmatn/600.css";
 @import "@fontsource/vazirmatn/700.css";
 
+/* Keep scrollbars unobtrusive throughout the site, including nested panels. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #aeb8cc transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #aeb8cc;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Popovers remain scrollable by touch, wheel and keyboard on short screens. */
+.ui-popover-scroll,
+.ui-table-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ui-popover-scroll::-webkit-scrollbar,
+.ui-table-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 @font-face {
   font-family: "Peyda";
   src: url("../public/assets/fonts/peyda/Peyda-Regular.woff2") format("woff2");
@@ -54,6 +86,18 @@
 :root {
   --brand-primary: #0e2366;
   --brand-secondary: #6688ee;
+  --brand-primary-hover: #0a1a50;
+  --brand-secondary-hover: #5579e8;
+  --brand-primary-shadow-035: color-mix(in srgb, var(--brand-primary) 3.5%, transparent);
+  --brand-primary-shadow-08: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+  --brand-primary-shadow-09: color-mix(in srgb, var(--brand-primary) 9%, transparent);
+  --brand-primary-shadow-13: color-mix(in srgb, var(--brand-primary) 13%, transparent);
+  --brand-primary-shadow-14: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+  --brand-primary-shadow-16: color-mix(in srgb, var(--brand-primary) 16%, transparent);
+  --brand-primary-shadow-18: color-mix(in srgb, var(--brand-primary) 18%, transparent);
+  --brand-primary-60: color-mix(in srgb, var(--brand-primary) 60%, transparent);
+  --brand-primary-84: color-mix(in srgb, var(--brand-primary) 84%, transparent);
+  --brand-secondary-28: color-mix(in srgb, var(--brand-secondary) 28%, transparent);
   --ink: #131313;
   --surface: #ffffff;
   --surface-muted: #f6f8fd;
@@ -88,7 +132,7 @@
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
-  --shadow-card: 0 0.25rem 1.25rem rgb(14 35 102 / 0.08);
+  --shadow-card: 0 0.25rem 1.25rem var(--brand-primary-shadow-08);
 }
 
 html {
@@ -141,7 +185,7 @@ button:not(:disabled),
 }
 
 ::selection {
-  background: rgb(102 136 238 / 0.28);
+  background: var(--brand-secondary-28);
   color: var(--brand-primary);
 }
 
@@ -193,7 +237,20 @@ a:focus-visible {
 
 .blog-card:hover {
   transform: translateY(-0.375rem);
-  box-shadow: 0 1.25rem 2.5rem rgb(14 35 102 / 0.14);
+  box-shadow: 0 1.25rem 2.5rem var(--brand-primary-shadow-14);
+}
+
+.brand-hero-overlay {
+  background: linear-gradient(180deg, var(--brand-primary-60) 0%, var(--brand-primary-84) 100%);
+}
+
+.dashboard-sidebar-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.dashboard-sidebar-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .home-blogs .blog-card {
@@ -308,6 +365,12 @@ a:focus-visible {
      and transform animation can briefly paint a modal away from its center. */
   .ui-dialog-content[data-state="open"] { animation: ui-fade-in 140ms ease-out; }
   .ui-dialog-content[data-state="closed"] { animation: ui-fade-out 120ms ease-in; }
+  .ui-dashboard-drawer-overlay[data-state="open"] { animation: ui-fade-in 180ms ease-out; }
+  .ui-dashboard-drawer-overlay[data-state="closed"] { animation: ui-fade-out 140ms ease-in; }
+  .ui-dashboard-drawer[data-state="open"] { animation: dashboard-drawer-in-ltr 200ms ease-out; }
+  .ui-dashboard-drawer[data-state="closed"] { animation: dashboard-drawer-out-ltr 160ms ease-in; }
+  :dir(rtl) .ui-dashboard-drawer[data-state="open"] { animation-name: dashboard-drawer-in-rtl; }
+  :dir(rtl) .ui-dashboard-drawer[data-state="closed"] { animation-name: dashboard-drawer-out-rtl; }
 
   .h1 { @apply font-heading text-h1 font-bold tracking-tight text-ink; }
   .h2 { @apply font-heading text-h2 font-bold tracking-tight text-ink; }
@@ -326,7 +389,11 @@ a:focus-visible {
 @keyframes ui-exit { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-0.125rem) scale(0.98); } }
 @keyframes ui-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ui-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dashboard-drawer-in-ltr { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes dashboard-drawer-out-ltr { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes dashboard-drawer-in-rtl { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes dashboard-drawer-out-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .ui-skeleton::after, .ui-floating-content, .ui-dialog-overlay, .ui-dialog-content { animation: none !important; }
+  .ui-skeleton::after, .ui-floating-content, .ui-dialog-overlay, .ui-dialog-content, .ui-dashboard-drawer, .ui-dashboard-drawer-overlay { animation: none !important; }
 }

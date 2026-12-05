@@ -23,6 +23,7 @@ export default function FilterPopover({
   side = "bottom",
   title,
   trigger,
+  hideTitle = false,
 }) {
   const titleId = useId();
   const rootProps = open === undefined ? { defaultOpen } : { open };
@@ -34,14 +35,15 @@ export default function FilterPopover({
         <PopoverPrimitive.Content
           align={align}
           aria-labelledby={titleId}
-          className="ui-floating-content z-50 grid w-[min(22rem,calc(100vw-2rem))] gap-5 rounded-md border border-border bg-white p-4 text-start shadow-card outline-none sm:p-5"
+          className="ui-floating-content ui-popover-scroll z-50 grid max-h-[var(--radix-popover-content-available-height)] w-[min(22rem,calc(100vw-2rem))] gap-5 overflow-y-auto overscroll-contain rounded-md border border-border bg-white p-4 text-start shadow-card outline-none sm:p-5"
+          collisionPadding={8}
           dir={dir}
           side={side}
           sideOffset={8}
         >
-          <div className="flex items-start justify-between gap-4">
+          <div className={hideTitle && !(activeFilterCount > 0 && activeFiltersLabel) ? "sr-only" : "flex items-start justify-between gap-4"}>
             <h2
-              className="font-heading text-sm font-extrabold text-ink sm:text-base"
+              className={hideTitle ? "sr-only" : "font-heading text-sm font-extrabold text-ink sm:text-base"}
               id={titleId}
             >
               {title}

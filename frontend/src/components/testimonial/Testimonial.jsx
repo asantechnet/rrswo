@@ -1,8 +1,12 @@
 import { MessageCircleHeart, Quote, Star } from "lucide-react";
+import Skeleton from "../ui/Skeleton";
+import useSectionSettings from "../../content/useSectionSettings";
 import { testimonialContent } from "../../content/testimonialContent";
 
 export default function Testimonial({ locale }) {
-  const content = testimonialContent[locale] ?? testimonialContent.en;
+  const { status, data } = useSectionSettings("testimonial");
+  const content = { ...(testimonialContent[locale] ?? testimonialContent.en), ...(data?.translations?.[locale] ?? {}) };
+  if (status === "loading") return <section aria-busy="true" aria-label={{ en: "Loading", fa: "?? ??? ????????", ps: "????? ????" }[locale] ?? "Loading"} className="px-5 py-18 sm:px-8 sm:py-24 lg:py-30"><div className="mx-auto max-w-7xl space-y-8"><Skeleton className="mx-auto h-14 w-64 max-w-full" /><Skeleton className="h-64 w-full rounded-3xl" /></div></section>;
 
   return (
     <section aria-labelledby="testimonial-title" className="relative isolate overflow-hidden px-5 py-18 sm:px-8 sm:py-24 lg:py-30">

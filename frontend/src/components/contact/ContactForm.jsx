@@ -1,20 +1,24 @@
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { MessageCircle, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { assetUrl } from "../../config/site";
 import Button from "../ui/Button";
 import Field from "../ui/Field";
+import DropdownSelect from "../ui/DropdownSelect";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
+import { phoneDigits, useFooterSettings } from "../../content/footerSettingsContext";
 
-const whatsappNumber = "93794330304";
 
 export default function ContactForm() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { settings, status, refresh } = useFooterSettings();
+  const whatsappNumber = phoneDigits(settings?.phone);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
     reset,
@@ -27,6 +31,7 @@ export default function ContactForm() {
   }, [isSubmitted]);
 
   function onSubmit(data) {
+    if (status !== "ready" || !whatsappNumber) return;
     const message = [
       t("contact.whatsappGreeting"),
       "",
@@ -42,7 +47,6 @@ export default function ContactForm() {
     reset();
   }
 
-  const inputClass = (hasError) => `w-full rounded-md border bg-white px-4 py-3 text-sm text-ink shadow-sm outline-none transition-[box-shadow,border-color] duration-200 placeholder:text-muted/75 sm:text-base ${hasError ? "border-red-500 hover:border-red-500 hover:ring-2 hover:ring-red-500/15 focus:border-red-500 focus:ring-4 focus:ring-red-500/15" : "border-border hover:border-transparent hover:ring-2 hover:ring-brand-secondary/15 focus:border-transparent focus:ring-4 focus:ring-brand-secondary/15"}`;
 
   return (
     <section className="bg-surface-muted px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
@@ -65,29 +69,42 @@ export default function ContactForm() {
           <div className="rounded-lg border border-brand-primary/10 bg-white p-6 shadow-card sm:p-8 lg:col-span-7 lg:p-10">
             <form className="space-y-5" noValidate onSubmit={handleSubmit(onSubmit)}>
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field label={t("contact.fullName")} error={errors.fullName?.message}>
-                  <Input autoComplete="name" className={inputClass(errors.fullName)} error={Boolean(errors.fullName)} placeholder={t("contact.fullNamePlaceholder")} {...register("fullName", { required: t("contact.nameError") })} />
+                <Field label={t("contact.fullName")} required error={errors.fullName?.message}>
+                  <Input autoComplete="name" error={Boolean(errors.fullName)} placeholder={t("contact.fullNamePlaceholder")} {...register("fullName", { required: t("contact.nameError") })} />
                 </Field>
-                <Field label={t("contact.phone")} error={errors.phone?.message}>
-                  <Input type="tel" autoComplete="tel" className={inputClass(errors.phone)} dir="ltr" error={Boolean(errors.phone)} placeholder="+93 79 433 0304" {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
+                <Field label={t("contact.phone")} required error={errors.phone?.message}>
+                  <Input type="tel" autoComplete="tel" dir="ltr" error={Boolean(errors.phone)} placeholder="+93 79 433 0304" {...register("phone", { required: t("contact.phoneError"), minLength: { value: 9, message: t("contact.phoneInvalid") } })} />
                 </Field>
-                <Field label={t("contact.email")} error={errors.email?.message}>
-                  <Input type="email" autoComplete="email" className={inputClass(errors.email)} dir="ltr" error={Boolean(errors.email)} placeholder="name@example.com" {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />
+                <Field label={t("contact.email")} required error={errors.email?.message}>
+                  <Input type="email" autoComplete="email" dir="ltr" error={Boolean(errors.email)} placeholder="name@example.com" {...register("email", { required: t("contact.emailError"), pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: t("contact.emailInvalid") } })} />
                 </Field>
-                <Field label={t("contact.subject")} error={errors.subject?.message}>
-                  <select className={inputClass(errors.subject)} {...register("subject", { required: t("contact.subjectError") })}>
-                    {Object.keys(t("contact.subjectOptions", { returnObjects: true })).map((subject) => <option key={subject} value={subject}>{t(`contact.subjectOptions.${subject}`)}</option>)}
-                  </select>
-                </Field>
+                <Controller
+                  name="subject"
+                  control={control}
+                  rules={{ required: t("contact.subjectError") }}
+                  render={({ field }) => (
+                    <Field label={t("contact.subject")} required error={errors.subject?.message}>
+                      <DropdownSelect
+                        dir={i18n.dir()}
+                        ref={field.ref}
+                        onBlur={field.onBlur}
+                        onValueChange={field.onChange}
+                        value={field.value}
+                        options={Object.keys(t("contact.subjectOptions", { returnObjects: true })).map((subject) => ({ value: subject, label: t(`contact.subjectOptions.${subject}`) }))}
+                      />
+                    </Field>
+                  )}
+                />
               </div>
               <Field label={<>{t("contact.message")}<span className="ms-1 font-normal text-muted">({t("contact.optional")})</span></>} error={errors.message?.message}>
-                <Textarea rows="5" className={inputClass(errors.message)} error={Boolean(errors.message)} placeholder={t("contact.messagePlaceholder")} {...register("message")} />
+                <Textarea rows="5" error={Boolean(errors.message)} placeholder={t("contact.messagePlaceholder")} {...register("message")} />
               </Field>
               <div className="pt-1">
-                <Button type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:w-auto sm:px-7">
+                <Button disabled={status !== "ready" || !whatsappNumber} type="submit" variant="unstyled" size="none" className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand-secondary px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto sm:px-7">
                   <span>{t("contact.submit")}</span><Send className="size-4 rtl:-scale-x-100" aria-hidden="true" />
                 </Button>
               </div>
+              {status === "error" && <p role="alert" className="text-sm text-red-700">{i18n.resolvedLanguage === "fa" ? "شماره تماس بارگذاری نشد." : i18n.resolvedLanguage === "ps" ? "د اړیکې شمېره پورته نه شوه." : "The contact number could not be loaded."} <button type="button" className="underline focus-visible:outline" onClick={() => void refresh()}>{i18n.resolvedLanguage === "fa" ? "تلاش دوباره" : i18n.resolvedLanguage === "ps" ? "بیا هڅه" : "Retry"}</button></p>}
               {isSubmitted && <p className="rounded-md bg-green-50 px-4 py-3 text-sm font-medium text-green-800" role="status">{t("contact.successMessage")}</p>}
             </form>
           </div>

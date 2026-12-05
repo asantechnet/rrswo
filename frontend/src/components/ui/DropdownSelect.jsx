@@ -31,6 +31,7 @@ const DropdownSelect = forwardRef(function DropdownSelect(
 
   return (
     <SelectPrimitive.Root
+      dir={dir}
       disabled={disabled}
       onValueChange={onValueChange}
       value={value}
@@ -55,12 +56,13 @@ const DropdownSelect = forwardRef(function DropdownSelect(
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
-          className="ui-floating-content z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border bg-white p-1.5 text-start shadow-card"
+          className="ui-floating-content z-50 max-h-[min(18rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-md border border-border bg-white p-1.5 text-start shadow-card"
+          collisionPadding={8}
           dir={dir}
           position="popper"
           sideOffset={6}
         >
-          <SelectPrimitive.Viewport className="p-0.5">
+          <SelectPrimitive.Viewport className="ui-popover-scroll p-0.5">
             {options.map((option) => (
               <SelectPrimitive.Item
                 className="relative flex min-h-9 cursor-default select-none items-center rounded-[0.25rem] py-2 ps-8 pe-3 text-sm text-ink outline-none transition data-[highlighted]:bg-brand-secondary/10 data-[highlighted]:text-brand-primary data-[disabled]:pointer-events-none data-[disabled]:opacity-45"

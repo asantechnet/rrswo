@@ -1,0 +1,32 @@
+export const dashboardSessionMessages = {
+  en: {
+    cancel: "Cancel",
+    confirmSignOut: "Sign out",
+    logoutDescription: "You will need to sign in again to manage the dashboard.",
+    logoutError: "We could not sign you out. Please try again.",
+    logoutSuccess: "You have signed out.",
+    logoutTitle: "Sign out of the dashboard?",
+    signOut: "Sign out",
+    signingOut: "Signing out",
+  },
+  fa: {
+    cancel: "لغو",
+    confirmSignOut: "خروج",
+    logoutDescription: "برای مدیریت داشبورد باید دوباره وارد شوید.",
+    logoutError: "خروج انجام نشد. لطفاً دوباره تلاش کنید.",
+    logoutSuccess: "شما خارج شدید.",
+    logoutTitle: "از داشبورد خارج می‌شوید؟",
+    signOut: "خروج",
+    signingOut: "در حال خروج",
+  },
+  ps: {
+    cancel: "لغوه",
+    confirmSignOut: "وتل",
+    logoutDescription: "د ډشبورډ د اداره کولو لپاره به بیا ننوتل اړین وي.",
+    logoutError: "وتل ترسره نه شول. مهرباني وکړئ بیا هڅه وکړئ.",
+    logoutSuccess: "تاسو ووتلئ.",
+    logoutTitle: "له ډشبورډه وځئ؟",
+    signOut: "وتل",
+    signingOut: "وتل کېږي",
+  },
+};

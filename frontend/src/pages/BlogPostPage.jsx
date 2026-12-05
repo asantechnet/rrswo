@@ -1,17 +1,31 @@
 import { CalendarDays, Clock3, UserRound } from "lucide-react";
-import { assetUrl } from "../config/site";
+import { useEffect, useState } from "react";
 import { blogPageContent, formatBlogDate } from "../content/blogsContent";
 import { blogRepository } from "../content/blogRepository";
 import BlogsCarousel from "../components/home/BlogsCarousel";
+import BlogBody from "../components/blog/BlogBody";
+import { BlogDetailSkeleton } from "../components/blog/BlogLoading";
+import { blogPublicMessages } from "../components/blog/blogPublicMessages";
+import Button from "../components/ui/Button";
+import Breadcrumb from "../components/layout/Breadcrumb";
 
-export default function BlogPostPage({ blog, locale }) {
+export default function BlogPostPage({ slug, locale, page: routePage }) {
   const page = blogPageContent[locale] ?? blogPageContent.en;
-  const content = blog.content[locale] ?? blog.content.en;
-  const related = blogRepository.list().filter((item) => item.id !== blog.id).slice(0, 3);
+  const m = blogPublicMessages[locale] ?? blogPublicMessages.en;
+  const [state, setState] = useState({ loading: true });
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => { let active = true; queueMicrotask(() => { if (active) setState({ loading: true }); }); blogRepository.getBySlug(slug, locale).then(async (blog) => {
+    const related = await blogRepository.list(locale, { perPage: 3, exclude: blog.id }).then((data) => data.items).catch(() => null);
+    if (active) setState({ blog, related });
+  }).catch((error) => { if (active) setState({ error: error.response?.status === 404 ? "missing" : "error" }); }); return () => { active = false; }; }, [slug, locale, attempt]);
+  if (state.loading) return <><Breadcrumb locale={locale} page={routePage} /><BlogDetailSkeleton label={m.loading} /></>;
+  if (state.error) return <><Breadcrumb locale={locale} page={routePage} /><main className="bg-white px-5 py-24 text-center" role={state.error === "error" ? "alert" : "status"}><p>{m[state.error]}</p>{state.error === "error" && <Button className="mt-4" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button>}</main></>;
+  const { blog, related } = state;
+  const content = blog.content[locale];
   return (
-    <main className="bg-white pb-24 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
+    <><Breadcrumb locale={locale} page={routePage} detailTitle={content.title} detailCategory={content.category || undefined} /><main className="bg-white pb-24 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
       <article className="mx-auto max-w-7xl px-5 sm:px-8">
-        <figure className="relative overflow-hidden rounded-xl"><img alt={content.imageAlt} className="aspect-[16/9] w-full object-cover lg:aspect-[2.35]" src={assetUrl(blog.image)} />
+        <figure className="relative overflow-hidden rounded-xl">{blog.image && <img alt={content.imageAlt} className="aspect-[16/9] w-full object-cover lg:aspect-[2.35]" src={blog.image} />}
           <figcaption className="relative mx-4 -mt-10 rounded-lg border border-brand-primary/15 bg-white px-5 py-6 text-center sm:-mt-16 sm:mx-auto sm:max-w-5xl sm:px-8">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary">{content.category}</p>
             <h2 className="mt-3 font-heading text-h3 font-extrabold leading-[1.18] tracking-tight text-brand-primary">{content.title}</h2>
@@ -23,16 +37,13 @@ export default function BlogPostPage({ blog, locale }) {
           </figcaption>
         </figure>
 
-        <p className="mx-auto mt-10 max-w-7xl text-center text-body-lg leading-8 text-muted sm:mt-12">{content.introduction}</p>
-
         <div className="mx-auto mt-10 max-w-7xl text-justify text-base leading-8 text-ink sm:mt-12 sm:text-body-lg sm:leading-9">
-            {content.body.slice(0, 2).map((paragraph) => <p className="mb-6" key={paragraph}>{paragraph}</p>)}
-            <blockquote className="my-9 border-s-4 border-brand-secondary bg-surface-muted px-6 py-6 font-heading text-h4 font-bold leading-relaxed text-brand-primary sm:px-8">“{content.pullQuote}”</blockquote>
-            {content.body.slice(2).map((paragraph) => <p className="mb-6" key={paragraph}>{paragraph}</p>)}
+            <BlogBody document={content.body} />
         </div>
       </article>
 
-      <div className="mt-12 sm:mt-14"><BlogsCarousel compact items={related} locale={locale} title={page.related} /></div>
-    </main>
+      {related?.length > 0 && <div className="mt-12 sm:mt-14"><BlogsCarousel compact items={related} locale={locale} title={page.related} /></div>}
+      {related === null && <div role="alert" className="mt-12 text-center"><p>{m.error}</p><Button className="mt-4" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button></div>}
+    </main></>
   );
 }

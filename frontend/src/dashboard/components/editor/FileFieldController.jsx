@@ -2,7 +2,12 @@ import { Controller } from "react-hook-form";
 import FileField from "./FileField";
 
 /** React Hook Form adapter for FileField's parent-owned File value contract. */
-export default function FileFieldController({ control, name, rules, ...fieldProps }) {
+export default function FileFieldController({
+  control,
+  name,
+  rules,
+  ...fieldProps
+}) {
   return (
     <Controller
       control={control}

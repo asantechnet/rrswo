@@ -32,7 +32,7 @@ export default function NotFoundPage({ locale }) {
           <div className="absolute inset-[8%] rounded-full border border-brand-primary/10" />
           <div className="absolute inset-[17%] rounded-full border border-brand-secondary/20 border-dashed" />
           <div className="absolute inset-[28%] rounded-full bg-brand-secondary/10" />
-          <div className="relative grid size-24 place-items-center rounded-[1.75rem] bg-white text-brand-primary shadow-[0_1.5rem_3.5rem_rgb(14_35_102_/_0.14)] sm:size-36 sm:rounded-[2.5rem]">
+          <div className="relative grid size-24 place-items-center rounded-[1.75rem] bg-white text-brand-primary shadow-[0_1.5rem_3.5rem_var(--brand-primary-shadow-14)] sm:size-36 sm:rounded-[2.5rem]">
             <Compass className="size-11 sm:size-16" strokeWidth={1.5} />
             <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-brand-secondary text-xs font-extrabold text-white shadow-lg sm:size-10">?</span>
           </div>
@@ -49,7 +49,7 @@ export default function NotFoundPage({ locale }) {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <Link
               to={localizedPath(locale)}
-              className="inline-flex items-center gap-2 rounded-md bg-brand-primary px-5 py-3 text-sm font-bold text-white shadow-[0_0.75rem_1.5rem_rgb(14_35_102_/_0.18)] transition hover:-translate-y-0.5 hover:bg-brand-secondary"
+              className="inline-flex items-center gap-2 rounded-md bg-brand-primary px-5 py-3 text-sm font-bold text-white shadow-[0_0.75rem_1.5rem_var(--brand-primary-shadow-18)] transition hover:-translate-y-0.5 hover:bg-brand-secondary"
             >
               <Home className="size-4" />
               {t("navigation.home")}

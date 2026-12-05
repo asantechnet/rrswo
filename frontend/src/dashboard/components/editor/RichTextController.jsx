@@ -2,7 +2,12 @@ import { Controller } from "react-hook-form";
 import RichTextField from "./RichTextField";
 
 /** React Hook Form adapter for a JSON-valued RichTextField. */
-export default function RichTextController({ control, name, rules, ...fieldProps }) {
+export default function RichTextController({
+  control,
+  name,
+  rules,
+  ...fieldProps
+}) {
   return (
     <Controller
       control={control}

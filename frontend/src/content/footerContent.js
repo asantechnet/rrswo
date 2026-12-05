@@ -1,7 +1,11 @@
 export const footerContent = {
   en: {
     newsletterTitle: "Stay connected with RRSWO",
-    newsletterPlaceholder: "Email address",
+    newsletterPlaceholder: "Phone number",
+    newsletterPhoneError: "Enter a valid phone number with 8 to 15 digits.",
+    newsletterMessage: "Hello RRSWO, I would like to subscribe for updates. My phone number is:",
+    newsletterAction: "Open WhatsApp to request updates",
+    newsletterUnavailable: "WhatsApp is currently unavailable.",
     newsletterButton: "Subscribe",
     exploreTitle: "Explore",
     quickLinksTitle: "Quick links",
@@ -12,7 +16,11 @@ export const footerContent = {
   },
   fa: {
     newsletterTitle: "با RRSWO در ارتباط بمانید",
-    newsletterPlaceholder: "آدرس ایمیل",
+    newsletterPlaceholder: "شماره تلفن",
+    newsletterPhoneError: "شماره تلفن معتبر با ۸ تا ۱۵ رقم وارد کنید.",
+    newsletterMessage: "سلام RRSWO، می‌خواهم برای دریافت خبرها عضو شوم. شماره تلفن من:",
+    newsletterAction: "باز کردن واتساپ برای درخواست خبرها",
+    newsletterUnavailable: "واتساپ در حال حاضر در دسترس نیست.",
     newsletterButton: "عضویت",
     exploreTitle: "بخش‌های",
     quickLinksTitle: "پیوندهای",
@@ -23,7 +31,11 @@ export const footerContent = {
   },
   ps: {
     newsletterTitle: "له RRSWO سره په اړیکه کې اوسئ",
-    newsletterPlaceholder: "بریښنالیک پته",
+    newsletterPlaceholder: "د ټیلیفون شمېره",
+    newsletterPhoneError: "له ۸ تر ۱۵ شمېرو سره د ټیلیفون باوري شمېره ولیکئ.",
+    newsletterMessage: "سلام RRSWO، غواړم د خبرونو لپاره ګډون وکړم. زما د ټیلیفون شمېره:",
+    newsletterAction: "د خبرونو غوښتنې لپاره واټساپ پرانیزئ",
+    newsletterUnavailable: "واټساپ اوس شتون نه لري.",
     newsletterButton: "ګډون",
     exploreTitle: "سپړنه",
     quickLinksTitle: "مهمې اړیکې",

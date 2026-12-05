@@ -7,6 +7,7 @@ backend/storage/logs/
 
 # Frontend
 frontend/node_modules/
+frontend/.codex-full-verify/
 frontend/dist/
 frontend/.env
 
@@ -14,5 +15,6 @@ frontend/.env
 .laravel-scaffold/
 vendor/
 
-asantech-web
-asantech-web/
+# Local reference project
+/asantech-web/
+

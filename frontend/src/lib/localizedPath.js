@@ -4,6 +4,7 @@ export function parseLocalizedPath(pathname) {
   const segments = pathname.split("/").filter(Boolean);
   const locale = supportedLocales.includes(segments[0]) ? segments.shift() : "en";
   const slug = segments.join("/");
+  const dashboardPath = segments[0] === "dashboard" ? segments.slice(1).join("/") : null;
   const activitySegments = slug.split("/");
   const blogSegments = slug.split("/");
   const jobSegments = slug.split("/");
@@ -20,6 +21,7 @@ export function parseLocalizedPath(pathname) {
   return {
     locale,
     slug,
+    dashboardPath,
     page: activitySlug ? pageBySlug.activities : blogSlug ? pageBySlug.blog : jobSlug ? pageBySlug.jobs : pageBySlug[slug] ?? null,
     activitySlug,
     blogSlug,

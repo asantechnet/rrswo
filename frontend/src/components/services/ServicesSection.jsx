@@ -21,7 +21,7 @@ export default function ServicesSection({ locale }) {
 
             return (
               <article
-                className="group relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-secondary/40 hover:shadow-[0_1rem_2.5rem_rgb(14_35_102_/_0.13)] sm:p-7"
+                className="group relative overflow-hidden rounded-xl border border-border bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-secondary/40 hover:shadow-[0_1rem_2.5rem_var(--brand-primary-shadow-13)] sm:p-7"
                 key={service.icon}
               >
                 <span className="absolute end-5 top-4 font-heading text-5xl font-extrabold leading-none text-brand-primary/[0.055] sm:end-6 sm:top-5">0{index + 1}</span>

@@ -47,9 +47,7 @@ export default function Pagination({
           size="sm"
           startIcon={<ChevronLeft className="size-4 rtl:rotate-180" />}
           variant="outline"
-        >
-          <span className="hidden sm:inline">{previousLabel}</span>
-        </Button>
+        />
         <Button
           aria-label={nextLabel}
           disabled={nextDisabled}
@@ -57,9 +55,7 @@ export default function Pagination({
           onClick={goToNextPage}
           size="sm"
           variant="outline"
-        >
-          <span className="hidden sm:inline">{nextLabel}</span>
-        </Button>
+        />
       </div>
     </nav>
   );

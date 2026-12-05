@@ -18,9 +18,9 @@ import {
 } from "./dateUtils";
 
 const copy = {
-  en: { clear: "Clear", next: "Next", previous: "Previous", selectDate: "Select date", today: "Today" },
-  fa: { clear: "پاک کردن", next: "ماه بعد", previous: "ماه قبل", selectDate: "انتخاب تاریخ", today: "امروز" },
-  ps: { clear: "پاکول", next: "راتلونکې میاشت", previous: "مخکنۍ میاشت", selectDate: "نېټه وټاکئ", today: "نن" },
+  en: { clear: "Clear", next: "Next", previous: "Previous", selectDate: "Select date", today: "Today", hour: "Hour", minute: "Minute" },
+  fa: { clear: "پاک کردن", next: "ماه بعد", previous: "ماه قبل", selectDate: "انتخاب تاریخ", today: "امروز", hour: "ساعت", minute: "دقیقه" },
+  ps: { clear: "پاکول", next: "راتلونکې میاشت", previous: "مخکنۍ میاشت", selectDate: "نېټه وټاکئ", today: "نن", hour: "ساعت", minute: "دقیقه" },
 };
 
 function joinClasses(...classes) {
@@ -152,7 +152,8 @@ const DatePicker = forwardRef(function DatePicker(
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
           aria-label={labels.selectDate}
-          className="ui-floating-content z-50 grid w-[min(21rem,calc(100vw-2rem))] gap-4 rounded-md border border-border bg-white p-4 text-start shadow-card sm:p-5"
+          className="ui-floating-content ui-popover-scroll z-50 grid max-h-[var(--radix-popover-content-available-height)] w-[min(21rem,calc(100vw-2rem))] gap-4 overflow-y-auto overscroll-contain rounded-md border border-border bg-white p-4 text-start shadow-card sm:p-5"
+          collisionPadding={8}
           dir={dir}
           sideOffset={8}
         >
@@ -238,16 +239,20 @@ const DatePicker = forwardRef(function DatePicker(
           {mode === "datetime" && (
             <div className="grid grid-cols-2 gap-3 border-t border-border pt-4">
               <DropdownSelect
+                aria-label={labels.hour}
+                dir={dir}
                 onValueChange={(nextValue) => setTime("hour", nextValue)}
                 options={hourOptions}
-                placeholder="Hour"
-                value={String((selected ?? initialParts).hour)}
+                placeholder={labels.hour}
+                value={String((selected ?? initialParts).hour).padStart(2, "0")}
               />
               <DropdownSelect
+                aria-label={labels.minute}
+                dir={dir}
                 onValueChange={(nextValue) => setTime("minute", nextValue)}
                 options={minuteOptions}
-                placeholder="Minute"
-                value={String((selected ?? initialParts).minute)}
+                placeholder={labels.minute}
+                value={String((selected ?? initialParts).minute).padStart(2, "0")}
               />
             </div>
           )}

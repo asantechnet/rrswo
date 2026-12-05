@@ -1,9 +1,14 @@
 import { assetUrl, localeMetadata } from "../../config/site";
+import Skeleton from "../ui/Skeleton";
+import useSectionSettings from "../../content/useSectionSettings";
 import { homeBannerContent } from "../../content/homeBannerContent";
 
 export default function CommunityBanner({ locale, banner = homeBannerContent }) {
-  const content = banner.content[locale] ?? banner.content.en;
+  const { status, data } = useSectionSettings("banner");
+  const content = { ...(banner.content[locale] ?? banner.content.en), ...(data?.translations?.[locale] ?? {}) };
   const direction = localeMetadata[locale]?.direction ?? "ltr";
+
+  if (status === "loading") return <section aria-busy="true" aria-label={{ en: "Loading", fa: "?? ??? ????????", ps: "????? ????" }[locale] ?? "Loading"} className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:py-20"><Skeleton className="mx-auto h-80 w-full max-w-7xl rounded-3xl" /></section>;
 
   return (
     <section aria-labelledby={`banner-${banner.id}-title`} className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:py-20" dir={direction}>
@@ -21,8 +26,8 @@ export default function CommunityBanner({ locale, banner = homeBannerContent }) 
 
         <div className="min-h-48 sm:min-h-64 lg:min-h-full">
           <img
-            src={assetUrl(banner.image)}
-            alt={content.imageAlt}
+            src={data?.image ?? assetUrl(banner.image)}
+            alt={data?.image ? content.title : content.imageAlt}
             className="h-full w-full object-cover"
             loading="lazy"
           />

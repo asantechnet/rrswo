@@ -4,9 +4,9 @@ function joinClasses(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export function DropdownMenu({ children, ...props }) {
+export function DropdownMenu({ children, dir, ...props }) {
   return (
-    <DropdownMenuPrimitive.Root {...props}>
+    <DropdownMenuPrimitive.Root {...props} dir={dir}>
       {children}
     </DropdownMenuPrimitive.Root>
   );
@@ -24,6 +24,7 @@ export function DropdownMenuContent({
   align = "end",
   children,
   className,
+  dir,
   side = "bottom",
   sideOffset = 8,
   ...props
@@ -34,9 +35,11 @@ export function DropdownMenuContent({
         {...props}
         align={align}
         className={joinClasses(
-          "ui-floating-content z-50 min-w-44 overflow-hidden rounded-md border border-border bg-white p-1.5 text-start shadow-card outline-none",
+          "ui-floating-content z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-44 overflow-y-auto overscroll-contain rounded-md border border-border bg-white p-1.5 text-start shadow-card outline-none",
           className,
         )}
+        dir={dir}
+        collisionPadding={8}
         side={side}
         sideOffset={sideOffset}
       >
@@ -51,7 +54,7 @@ export function DropdownMenuLabel({ children, className, ...props }) {
     <DropdownMenuPrimitive.Label
       {...props}
       className={joinClasses(
-        "px-2 py-1.5 text-xs font-bold uppercase tracking-wide text-muted",
+        "px-2 py-1.5 text-xs font-bold tracking-wide text-muted",
         className,
       )}
     >
