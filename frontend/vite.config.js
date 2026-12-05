@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ command }) => ({
     // GitHub Pages serves this project from /rrswo/, while the dev server runs at /.
-    base: command === 'build' ? '/rrswo/' : '/',
+    base: command === 'build' ? (process.env.VITE_BASE_PATH || '/rrswo/') : '/',
     plugins: [react(), tailwindcss()],
     server: { port: 5173 },
 }));
