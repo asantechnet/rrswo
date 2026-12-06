@@ -289,6 +289,12 @@ a:focus-visible {
   opacity: 1;
 }
 
+@media (width < 48rem) {
+  .dashboard-shell .field-help {
+    font-size: 0.625rem;
+  }
+}
+
 @media (max-width: 39.999rem) {
   .home-activities__image {
     aspect-ratio: 1.85;

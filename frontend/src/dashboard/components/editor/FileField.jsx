@@ -237,7 +237,7 @@ function FilePickerControl({
                     : ariaLabel}
                 </span>
                 {helpText && (
-                  <span className="mt-1 max-w-sm text-xs leading-5 text-slate-400">
+                  <span className="field-help mt-1 max-w-sm text-xs leading-5 text-slate-400">
                     {helpText}
                   </span>
                 )}
@@ -311,7 +311,7 @@ function FilePickerControl({
                 : ariaLabel}
             </span>
             {helpText && (
-              <span className="mt-1 max-w-sm text-xs leading-5 text-slate-400">
+              <span className="field-help mt-1 max-w-sm text-xs leading-5 text-slate-400">
                 {helpText}
               </span>
             )}

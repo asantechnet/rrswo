@@ -8,6 +8,7 @@ export default function Field({
   children,
   error,
   helpText,
+  helpTextSize,
   id,
   label,
   required = false,
@@ -52,7 +53,7 @@ export default function Field({
       </label>
       {control}
       {helpText && (
-        <p className="text-xs leading-5 text-slate-400" id={helpId}>
+        <p className={`field-help ${helpTextSize === "counter" ? "text-[0.6875rem] md:text-xs" : "text-xs"} leading-5 text-slate-400`} id={helpId}>
           {helpText}
         </p>
       )}

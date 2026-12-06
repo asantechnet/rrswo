@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import Tooltip from "../../../components/ui/Tooltip";
 import { editorLocales } from "./editorLocales";
 
 /**
@@ -54,12 +55,12 @@ export default function LocalizedEditorFields({
             const tabId = `${instanceId}-${locale.code}-tab`;
             const panelId = `${instanceId}-${locale.code}-panel`;
             return (
+              <Tooltip key={locale.code} content={errorLocales.includes(locale.code) ? errorLabel : null}>
               <button
                 aria-controls={panelId}
                 aria-selected={isActive}
                 className={`min-h-10 rounded-sm px-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 ${isActive ? "bg-brand-primary text-white shadow-sm" : "text-muted hover:bg-white hover:text-ink"}`}
                 id={tabId}
-                key={locale.code}
                 onClick={() => setActiveLocale(locale.code)}
                 onKeyDown={(event) => {
                   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
@@ -83,8 +84,9 @@ export default function LocalizedEditorFields({
                 type="button"
               >
                 {locale.label}
-                {errorLocales.includes(locale.code) && <span className="ms-1" aria-label={errorLabel} title={errorLabel}>!</span>}
+                {errorLocales.includes(locale.code) && <span className="ms-1" aria-label={errorLabel}>!</span>}
               </button>
+              </Tooltip>
             );
           })}
         </div>

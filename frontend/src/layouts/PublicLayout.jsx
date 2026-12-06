@@ -3,9 +3,11 @@ import Footer from "../components/layout/Footer";
 import Header from "../components/layout/header/Header";
 import { localeMetadata } from "../config/site";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 
 export default function PublicLayout({ locale, slug, children, hideChrome = false }) {
   const { i18n } = useTranslation();
+  const { hash } = useLocation();
 
   useEffect(() => {
     const metadata = localeMetadata[locale];
@@ -16,8 +18,8 @@ export default function PublicLayout({ locale, slug, children, hideChrome = fals
   }, [i18n, locale]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [locale, slug]);
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [locale, slug, hash]);
 
   return (
     <div className={`locale-${locale} min-h-screen bg-surface`} dir={localeMetadata[locale].direction}>

@@ -35,6 +35,9 @@ import BrandingSettingsPage from "./dashboard/pages/BrandingSettingsPage";
 import MediaLibraryPage from "./dashboard/pages/MediaLibraryPage";
 import BlogListPage from "./dashboard/pages/BlogListPage";
 import BlogEditorPage from "./dashboard/pages/BlogEditorPage";
+import ProjectListPage from "./dashboard/pages/ProjectListPage";
+import ProjectEditorPage from "./dashboard/pages/ProjectEditorPage";
+import ProjectsPage from "./pages/ProjectsPage";
 import ServiceListPage from "./dashboard/pages/ServiceListPage";
 import ServiceEditorPage from "./dashboard/pages/ServiceEditorPage";
 import JobListPage from "./dashboard/pages/JobListPage";
@@ -97,6 +100,12 @@ function LocalizedSite() {
             <HomeHeroSettingsPage locale={locale} />
           ) : dashboardPath === "blog" ? (
             <BlogListPage locale={locale} />
+          ) : dashboardPath === "projects" ? (
+            <ProjectListPage locale={locale} />
+          ) : dashboardPath === "projects/new" ? (
+            <ProjectEditorPage locale={locale} />
+          ) : /^projects\/\d+\/edit$/.test(dashboardPath) ? (
+            <ProjectEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
           ) : dashboardPath === "services" ? (
             <ServiceListPage locale={locale} />
           ) : dashboardPath === "services/new" ? (
@@ -170,6 +179,8 @@ function LocalizedSite() {
             <AboutPage locale={locale} />
           ) : page.key === "services" ? (
             <ServicesPage key={locale} locale={locale} />
+          ) : page.key === "ongoingProjects" || page.key === "completedProjects" ? (
+            <ProjectsPage key={`${locale}:${page.key}`} locale={locale} status={page.key === "ongoingProjects" ? "ongoing" : "completed"} />
           ) : page.key === "activities" ? (
             <ActivitiesPage locale={locale} />
           ) : page.key === "blog" ? (

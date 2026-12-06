@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { footerContent } from "../../content/footerContent";
-import { navigationItems } from "../../config/site";
+import { pageBySlug } from "../../config/site";
 import { localizedPath } from "../../lib/localizedPath";
 import { phoneDigits, socialNetworks, useFooterSettings } from "../../content/footerSettingsContext";
 import Skeleton from "../ui/Skeleton";
@@ -10,8 +10,8 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 import RrswoLogo from "../brand/RrswoLogo";
 
-const exploreLinks = navigationItems.slice(0, 3);
-const quickLinks = navigationItems.slice(3);
+const exploreLinks = [pageBySlug[""], pageBySlug["about-us"], pageBySlug.services];
+const quickLinks = [pageBySlug.activities, pageBySlug.blog, pageBySlug.jobs, pageBySlug["contact-us"]];
 
 function FooterLinks({ items, locale }) {
   const { t } = useTranslation();

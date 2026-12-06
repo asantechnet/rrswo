@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\FooterSettingsController;
 use App\Http\Controllers\Api\HomeHeroController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\PublicBlogController;
 use App\Http\Controllers\Api\PublicVacancyController;
 use App\Http\Controllers\Api\SectionSettingsController;
@@ -41,6 +42,7 @@ Route::get('/about-settings', [AboutSettingsController::class, 'show']);
 Route::middleware('auth:sanctum')->get('/about-settings/edit', [AboutSettingsController::class, 'edit']);
 Route::middleware('auth:sanctum')->put('/about-settings', [AboutSettingsController::class, 'update']);
 Route::get('/public/blog-posts', [PublicBlogController::class, 'index']);
+Route::get('/public/projects', [ProjectController::class, 'publicIndex']);
 Route::get('/public/services', [ServiceController::class, 'publicIndex']);
 Route::get('/public/vacancies', [PublicVacancyController::class, 'index']);
 Route::get('/public/vacancies/{slug}', [PublicVacancyController::class, 'show']);
@@ -54,6 +56,7 @@ Route::middleware('auth:sanctum')->apiResource('media', MediaController::class)
     ->only(['index', 'store', 'destroy']);
 
 Route::middleware('auth:sanctum')->group(function (): void {
+    Route::apiResource('projects', ProjectController::class);
     Route::apiResource('services', ServiceController::class);
     Route::apiResource('vacancies', VacancyController::class);
     Route::apiResource('blog-posts', BlogPostController::class)->parameters(['blog-posts' => 'blogPost']);

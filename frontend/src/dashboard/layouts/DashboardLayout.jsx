@@ -22,7 +22,7 @@ export default function DashboardLayout({ activePath, children, locale }) {
   }, [activePath, i18n, locale]);
 
   return (
-    <div className={`locale-${locale} min-h-screen bg-surface-muted text-ink`} dir={localeMetadata[locale].direction}>
+    <div className={`dashboard-shell locale-${locale} min-h-screen bg-surface-muted text-ink`} dir={localeMetadata[locale].direction}>
       <DashboardDrawer activePath={activePath} locale={locale} onOpenChange={setDrawerOpen} open={drawerOpen} />
       <DashboardSidebar activePath={activePath} className="fixed inset-y-0 start-0 z-30 hidden lg:flex" collapsed={sidebarCollapsed} locale={locale} />
       <div className={`flex min-h-screen flex-col transition-[margin] duration-200 motion-reduce:transition-none ${sidebarCollapsed ? "lg:ms-[4.875rem]" : "lg:ms-[12.375rem] xl:ms-[14.875rem]"}`}>

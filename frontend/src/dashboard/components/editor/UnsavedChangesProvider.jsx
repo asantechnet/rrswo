@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useBlocker } from "react-router-dom";
+import { parseLocalizedPath } from "../../../lib/localizedPath";
 import ConfirmationDialog from "../../../components/ui/ConfirmationDialog";
 import { UnsavedChangesContext } from "./unsavedChangesContext";
 
@@ -22,9 +23,12 @@ export function UnsavedChangesProvider({ children }) {
     if (!entries.current.size) return Promise.resolve(() => {});
     return new Promise((resolve) => setPendingAction(() => resolve));
   }, []);
-  const blocker = useBlocker(({ currentLocation, nextLocation }) =>
-    entries.current.size > 0 && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search || currentLocation.hash !== nextLocation.hash),
-  );
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => {
+    const current = parseLocalizedPath(currentLocation.pathname);
+    const next = parseLocalizedPath(nextLocation.pathname);
+    const sameProjectEditor = /^projects\/(new|\d+\/edit)$/.test(current.dashboardPath ?? "") && current.dashboardPath === next.dashboardPath && current.locale !== next.locale && currentLocation.search === nextLocation.search && currentLocation.hash === nextLocation.hash;
+    return !sameProjectEditor && entries.current.size > 0 && (currentLocation.pathname !== nextLocation.pathname || currentLocation.search !== nextLocation.search || currentLocation.hash !== nextLocation.hash);
+  });
 
   function cancel() {
     if (pendingAction) {

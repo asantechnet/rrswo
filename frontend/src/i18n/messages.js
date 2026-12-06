@@ -1,6 +1,8 @@
 export const messages = {
   en: {
     navigation: {
+      more: "More", ourMission: "Our Mission", ourVision: "Our Vision",
+      projects: "Projects", ongoingProjects: "Ongoing Projects", completedProjects: "Completed Projects",
       home: "Home",
       about: "About Us",
       services: "Services",
@@ -88,6 +90,8 @@ export const messages = {
   },
   fa: {
     navigation: {
+      more: "بیشتر", ourMission: "ماموریت ما", ourVision: "چشم‌انداز ما",
+      projects: "پروژه‌ها", ongoingProjects: "پروژه‌های جاری", completedProjects: "پروژه‌های تکمیل‌شده",
       home: "خانه",
       about: "درباره ما",
       services: "خدمات",
@@ -171,6 +175,8 @@ export const messages = {
   },
   ps: {
     navigation: {
+      more: "نور", ourMission: "زموږ ماموریت", ourVision: "زموږ لیدلوری",
+      projects: "پروژې", ongoingProjects: "روانې پروژې", completedProjects: "بشپړې شوې پروژې",
       home: "کور",
       about: "زموږ په اړه",
       services: "خدمتونه",

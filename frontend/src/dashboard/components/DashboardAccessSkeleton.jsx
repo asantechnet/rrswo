@@ -12,6 +12,8 @@ import { BrandingSettingsLoading } from "../pages/BrandingSettingsPage";
 import { BlogEditorSkeleton } from "../pages/BlogEditorPage";
 import { JobEditorSkeleton } from "../pages/JobEditorPage";
 import { ServiceEditorSkeleton } from "../pages/ServiceEditorPage";
+import ProjectEditorPage from "../pages/ProjectEditorPage";
+import ProjectListPage from "../pages/ProjectListPage";
 import { ServiceListSkeleton } from "../pages/ServiceListPage";
 import { serviceMessages } from "../pages/serviceMessages";
 import { jobMessages } from "../pages/jobMessages";
@@ -34,6 +36,8 @@ function DashboardPageLoading({ locale, path }) {
   if (path === "footer") return <FooterSettingsLoading locale={locale} />;
   if (path === "about") return <AboutSettingsLoading locale={locale} />;
   if (path === "home") return <HomeHeroLoading locale={locale} />;
+  if (path === "projects/new" || /^projects\/\d+\/edit$/.test(path)) return <ProjectEditorPage locale={locale} id={path === "projects/new" ? undefined : path.split("/")[1]} isSkeleton />;
+  if (path === "projects") return <ProjectListPage locale={locale} isSkeleton />;
   if (path === "services/new" || /^services\/\d+\/edit$/.test(path)) return <ServiceEditorSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} isNew={path === "services/new"} />;
   if (path === "services") return <ServiceListSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} />;
   if (path === "blog/new" || /^blog\/\d+\/edit$/.test(path)) return <BlogEditorSkeleton m={blog} dir={direction} isNew={path === "blog/new"} />;

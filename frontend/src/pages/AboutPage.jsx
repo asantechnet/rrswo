@@ -1,13 +1,15 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { aboutPageContent } from "../content/aboutPageContent";
 import { assetUrl } from "../config/site";
 import useAboutContent from "../content/useAboutContent";
 import Skeleton from "../components/ui/Skeleton";
 
-function AboutRow({ image, imageAlt, title, paragraph, imageFirst = false, headingLevel = "h2", loading = false }) {
+function AboutRow({ id, image, imageAlt, title, paragraph, imageFirst = false, headingLevel = "h2", loading = false }) {
   const Heading = headingLevel;
 
   return (
-    <section className="px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+    <section id={id} className="scroll-mt-[4.75rem] lg:scroll-mt-[5.5rem] px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
       <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div
           className={`flex items-center justify-center lg:col-span-6 ${
@@ -40,6 +42,13 @@ function AboutRow({ image, imageAlt, title, paragraph, imageFirst = false, headi
 export default function AboutPage({ locale }) {
   const content = aboutPageContent[locale];
   const { status, data } = useAboutContent();
+  const { hash, key } = useLocation();
+
+  useEffect(() => {
+    if (hash === "#our-mission" || hash === "#our-vision") {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, [hash, key, status, locale]);
   const saved = data?.translations?.[locale];
   const row = (section) => data?.translations && !saved?.[section]
     ? { ...content[section], title: "", paragraph: "" }
@@ -51,9 +60,9 @@ export default function AboutPage({ locale }) {
     <main className="bg-white pb-20 pt-4 sm:pb-24 lg:pb-28 lg:pt-10 xl:pb-16">
       {status === "error" && <p role="alert" className="mx-auto max-w-7xl px-5 text-sm text-muted">{errorNotice}</p>}
       {data?.translations && !saved && <p role="status" className="mx-auto max-w-7xl px-5 text-sm text-muted">{notice}</p>}
-      {status === "loading" ? <div role="status" aria-busy="true"><span className="sr-only">Loading</span><AboutRow loading /><AboutRow loading imageFirst /></div> : <>
-        <AboutRow image={data?.images?.overview ?? assetUrl("media/about-us-1.jpg")} {...row("overview")} />
-        <AboutRow image={data?.images?.approach ?? assetUrl("media/about-us-2.png")} imageFirst {...row("approach")} />
+      {status === "loading" ? <div role="status" aria-busy="true"><span className="sr-only">Loading</span><AboutRow id="our-mission" loading /><AboutRow id="our-vision" loading imageFirst /></div> : <>
+        <AboutRow id="our-mission" image={data?.images?.overview ?? assetUrl("media/about-us-1.jpg")} {...row("overview")} />
+        <AboutRow id="our-vision" image={data?.images?.approach ?? assetUrl("media/about-us-2.png")} imageFirst {...row("approach")} />
       </>}
     </main>
   );

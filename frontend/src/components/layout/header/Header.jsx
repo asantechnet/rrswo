@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { navigationItems } from "../../../config/site";
 import { localizedPath } from "../../../lib/localizedPath";
 import LanguageSwitcher from "./LanguageSwitcher";
+import NavigationDropdown from "./NavigationDropdown";
 import QuickContact from "./QuickContact";
 import IconButton from "../../ui/IconButton";
 import RrswoLogo from "../../brand/RrswoLogo";
@@ -31,7 +32,7 @@ export default function Header({ locale, slug }) {
   }, [isMenuOpen]);
 
   const linkClass = (active) =>
-    `relative rounded-md px-3 py-2 text-base font-bold transition duration-200 before:absolute before:inset-x-3 before:bottom-1 before:h-0.5 before:origin-left before:scale-x-0 before:rounded-full before:bg-brand-secondary before:transition-transform before:duration-200 hover:-translate-y-0.5 hover:before:scale-x-100 lg:text-[1.0625rem] ${
+    `relative rounded-md px-3 py-2 text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition duration-200 before:absolute before:inset-x-3 before:bottom-1 before:h-0.5 before:origin-left before:scale-x-0 before:rounded-full before:bg-brand-secondary before:transition-transform before:duration-200 hover:-translate-y-0.5 hover:before:scale-x-100 lg:text-[1.0625rem] ${
       active
         ? hasSolidHeader
           ? "text-brand-primary before:scale-x-100"
@@ -42,6 +43,7 @@ export default function Header({ locale, slug }) {
     }`;
 
   const isActiveSection = (item) =>
+    item.children ? item.children.some((child) => slug === child.slug || slug.startsWith(`${child.slug}/`)) :
     slug === item.slug || (item.slug !== "" && slug.startsWith(`${item.slug}/`));
 
   return (
@@ -64,21 +66,15 @@ export default function Header({ locale, slug }) {
 
         <nav
           aria-label="Primary navigation"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 xl:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
         >
-          {navigationItems.map((item) => (
-            <Link
-              key={item.key}
-              to={localizedPath(locale, item.slug)}
-              aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined}
-              className={linkClass(isActiveSection(item))}
-            >
-              {t(`navigation.${item.key}`)}
-            </Link>
-          ))}
+          {navigationItems.map((item) => item.children ? (
+            <NavigationDropdown key={item.key} item={item} locale={locale} slug={slug} active={isActiveSection(item)} triggerClassName={`${linkClass(isActiveSection(item))} inline-flex items-center gap-1`} />
+          ) : <Link key={item.key} to={localizedPath(locale, item.slug)} aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined} className={linkClass(item.key !== "home" && isActiveSection(item))}>{t(`navigation.${item.key}`)}</Link>)}
+
         </nav>
 
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <QuickContact light={hasSolidHeader} />
           <LanguageSwitcher
             locale={locale}
@@ -88,7 +84,7 @@ export default function Header({ locale, slug }) {
           />
         </div>
 
-        <div className="flex items-center gap-1.5 xl:hidden">
+        <div className="flex items-center gap-1.5 lg:hidden">
           <LanguageSwitcher
             locale={locale}
             slug={slug}
@@ -121,14 +117,15 @@ export default function Header({ locale, slug }) {
       </div>
 
       <div
-        className={`fixed inset-0 z-40 bg-brand-primary/35 backdrop-blur-sm transition-opacity xl:hidden ${
+        className={`fixed inset-0 z-40 bg-brand-primary/35 backdrop-blur-sm transition-opacity lg:hidden ${
           isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setIsMenuOpen(false)}
       />
       <aside
+        inert={!isMenuOpen}
         aria-label="Mobile navigation"
-        className={`fixed inset-y-0 end-0 z-50 flex w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl transition-transform duration-300 xl:hidden ${
+        className={`fixed inset-y-0 end-0 z-50 flex w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl transition-transform duration-300 lg:hidden ${
           isMenuOpen
             ? "translate-x-0"
             : "translate-x-full rtl:-translate-x-full"
@@ -147,24 +144,13 @@ export default function Header({ locale, slug }) {
           </IconButton>
         </div>
         <nav
-          className="mt-5 flex flex-col gap-1"
+          className="ui-popover-scroll mt-5 flex flex-col gap-1 overflow-y-auto"
           aria-label="Mobile primary navigation"
         >
-          {navigationItems.map((item) => (
-            <Link
-              key={item.key}
-              to={localizedPath(locale, item.slug)}
-              aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined}
-              onClick={() => setIsMenuOpen(false)}
-              className={`rounded-lg px-4 py-3 text-base font-bold transition ${
-                isActiveSection(item)
-                  ? "bg-brand-primary text-white"
-                  : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"
-              }`}
-            >
-              {t(`navigation.${item.key}`)}
-            </Link>
-          ))}
+          {navigationItems.map((item) => item.children ? (
+            <NavigationDropdown key={`${item.key}-${isMenuOpen}`} item={item} locale={locale} slug={slug} mobile active={isActiveSection(item)} onNavigate={() => setIsMenuOpen(false)} triggerClassName={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-start text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10"}`} />
+          ) : <Link key={item.key} to={localizedPath(locale, item.slug)} aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined} onClick={() => setIsMenuOpen(false)} className={`rounded-lg px-4 py-3 text-base font-bold transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"}`}>{t(`navigation.${item.key}`)}</Link>)}
+
         </nav>
       </aside>
     </header>
