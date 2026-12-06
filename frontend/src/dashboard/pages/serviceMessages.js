@@ -128,18 +128,21 @@ export const serviceMessages = {
 };
 
 Object.assign(serviceMessages.en, {
+  emptyDescription: "Add your first service to share it on the website.",
   editorDescription: "Changes appear on the website after saving.",
   created: "Created",
   status: "Status",
   published: "Published",
 });
 Object.assign(serviceMessages.fa, {
+  emptyDescription: "نخستین خدمت را اضافه کنید تا در وب‌سایت نمایش داده شود.",
   editorDescription: "تغییرات پس از ذخیره در وب‌سایت نمایش داده می‌شوند.",
   created: "تاریخ ایجاد",
   status: "وضعیت",
   published: "منتشرشده",
 });
 Object.assign(serviceMessages.ps, {
+  emptyDescription: "خپل لومړی خدمت زیات کړئ چې په وېبپاڼه کې ښکاره شي.",
   editorDescription: ".بدلونونه له خوندي کولو وروسته په وېبپاڼه کې ښکاري.",
   created: "د جوړېدو نېټه",
   status: "حالت",
