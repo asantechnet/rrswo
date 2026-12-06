@@ -12,7 +12,6 @@
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #dce3f0;border-radius:12px;overflow:hidden;">
                     <tr>
                         <td style="padding:28px 32px;background:#0e2366;color:#ffffff;text-align:{{ $direction === 'rtl' ? 'right' : 'left' }};">
-                            <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">RRSWO</p>
                             <h1 style="margin:8px 0 0;font-size:24px;line-height:1.35;font-weight:700;">{{ $copy['title'] }}</h1>
                         </td>
                     </tr>

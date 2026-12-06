@@ -118,7 +118,7 @@ class AuthenticationTest extends TestCase
     public function test_initial_administrator_command_hashes_a_new_password_and_preserves_an_existing_account(): void
     {
         config()->set('auth.initial_administrator', [
-            'email' => 'irfan.noorzada123@gmail.com',
+            'email' => 'administrator@example.test',
             'password' => 'Local test password!',
         ]);
 
@@ -126,7 +126,7 @@ class AuthenticationTest extends TestCase
             ->assertExitCode(0);
 
         $administrator = User::query()
-            ->where('email', 'irfan.noorzada123@gmail.com')
+            ->where('email', 'administrator@example.test')
             ->firstOrFail();
         $originalHash = $administrator->password;
 
@@ -136,6 +136,15 @@ class AuthenticationTest extends TestCase
             ->assertExitCode(0);
 
         $this->assertSame($originalHash, $administrator->fresh()->password);
+    }
+
+    public function test_initial_administrator_requires_an_explicit_email(): void
+    {
+        config()->set('auth.initial_administrator', ['email' => null, 'password' => 'Local test password!']);
+
+        $this->artisan('rrswo:admin:create')->assertExitCode(1);
+
+        $this->assertDatabaseCount('users', 0);
     }
 
     private function stateful(): static

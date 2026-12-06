@@ -115,7 +115,7 @@ return [
 
     'from' => [
         'address' => 'unconfigured@example.invalid',
-        'name' => 'RRSWO',
+        'name' => env('MAIL_FROM_NAME', 'Website'),
     ],
 
 ];

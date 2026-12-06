@@ -10,12 +10,18 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 #[Signature('rrswo:admin:create')]
-#[Description('Create the initial RRSWO administrator without modifying an existing account')]
+#[Description('Create the initial administrator without modifying an existing account')]
 class CreateInitialAdministrator extends Command
 {
     public function handle(): int
     {
         $email = config('auth.initial_administrator.email');
+        if (! is_string($email) || trim($email) === '') {
+            $this->error('Set INITIAL_ADMIN_EMAIL to the initial administrator email.');
+
+            return self::FAILURE;
+        }
+
         $password = config('auth.initial_administrator.password') ?: $this->secret(
             'Initial administrator password',
         );

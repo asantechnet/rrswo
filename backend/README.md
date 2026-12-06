@@ -111,13 +111,17 @@ The command registers existing supported public-disk paths without moving, copyi
 
 ## Initial administrator
 
-The initial administrator email defaults to `irfan.noorzada123@gmail.com`. Create it after migrations using:
+Set `INITIAL_ADMIN_EMAIL` explicitly in the new installation's environment, then create the administrator after migrations using:
 
 ```powershell
 php artisan rrswo:admin:create
 ```
 
 The command asks for the password through a hidden prompt when `INITIAL_ADMIN_PASSWORD` is empty. A deployment can provide `INITIAL_ADMIN_PASSWORD` through its secret manager instead. The command hashes the password, does not display it, and leaves an existing account with the same email unchanged. The default database seeder intentionally does not create a fake user.
+
+For a new client, use a separate database and `.env`, generate a new `APP_KEY`, and configure the frontend and API URLs, session/CORS settings, administrator credentials, branding, media, content and dashboard email configuration before launch. Set `VITE_BASE_PATH` when building the frontend for a subdirectory (for example, `/rrswo/` for the existing GitHub Pages path); the default is `/`.
+
+The application is not yet ready for a clean client installation: several public sections and branding still fall back to bundled RRSWO content. Before removing those fallbacks from the existing site, back up the database and media, compare each public section in all three languages with the saved dashboard settings, and save the missing hero, About, footer, banner, testimonial and branding through their dashboard editors. Services and activities still need a content-management or explicit import implementation before their bundled data can be removed safely. Verify the saved site on a staging copy before changing production. No import or database change is performed by these instructions.
 
 ## Password reset
 

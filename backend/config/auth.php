@@ -21,7 +21,7 @@ return [
     ],
 
     'initial_administrator' => [
-        'email' => env('INITIAL_ADMIN_EMAIL', 'irfan.noorzada123@gmail.com'),
+        'email' => env('INITIAL_ADMIN_EMAIL'),
         'password' => env('INITIAL_ADMIN_PASSWORD'),
     ],
 
