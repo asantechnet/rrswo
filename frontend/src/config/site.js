@@ -10,10 +10,11 @@ export const localeMetadata = {
 
 export const navigationItems = [
   { key: "home", slug: "" },
-  { key: "about", slug: "about-us", children: [{ key: "ourMission", slug: "about-us", hash: "#our-mission" }, { key: "ourVision", slug: "about-us", hash: "#our-vision" }] },
+  { key: "about", slug: "about-us", children: [{ key: "ourMission", slug: "about-us", hash: "#our-mission" }, { key: "ourVision", slug: "about-us", hash: "#our-vision" }, { key: "activities", slug: "activities" }, { key: "jobs", slug: "jobs" }] },
   { key: "services", slug: "services" },
   { key: "projects", slug: "projects", children: [{ key: "ongoingProjects", slug: "projects/ongoing" }, { key: "completedProjects", slug: "projects/completed" }] },
-  { key: "more", children: [{ key: "activities", slug: "activities" }, { key: "blog", slug: "blog" }, { key: "jobs", slug: "jobs" }, { key: "contact", slug: "contact-us" }] },
+  { key: "blog", slug: "blog" },
+  { key: "contact", slug: "contact-us" },
 ];
 
 export const pageBySlug = Object.fromEntries(

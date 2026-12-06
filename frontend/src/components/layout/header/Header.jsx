@@ -66,7 +66,7 @@ export default function Header({ locale, slug }) {
 
         <nav
           aria-label="Primary navigation"
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 xl:flex"
         >
           {navigationItems.map((item) => item.children ? (
             <NavigationDropdown key={item.key} item={item} locale={locale} slug={slug} active={isActiveSection(item)} triggerClassName={`${linkClass(isActiveSection(item))} inline-flex items-center gap-1`} />
@@ -74,7 +74,7 @@ export default function Header({ locale, slug }) {
 
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <QuickContact light={hasSolidHeader} />
           <LanguageSwitcher
             locale={locale}
@@ -84,7 +84,7 @@ export default function Header({ locale, slug }) {
           />
         </div>
 
-        <div className="flex items-center gap-1.5 lg:hidden">
+        <div className="flex items-center gap-1.5 xl:hidden">
           <LanguageSwitcher
             locale={locale}
             slug={slug}
@@ -117,7 +117,7 @@ export default function Header({ locale, slug }) {
       </div>
 
       <div
-        className={`fixed inset-0 z-40 bg-brand-primary/35 backdrop-blur-sm transition-opacity lg:hidden ${
+        className={`fixed inset-0 z-40 bg-brand-primary/35 backdrop-blur-sm transition-opacity xl:hidden ${
           isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={() => setIsMenuOpen(false)}
@@ -125,7 +125,7 @@ export default function Header({ locale, slug }) {
       <aside
         inert={!isMenuOpen}
         aria-label="Mobile navigation"
-        className={`fixed inset-y-0 end-0 z-50 flex w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl transition-transform duration-300 lg:hidden ${
+        className={`fixed inset-y-0 end-0 z-50 flex w-[min(22rem,88vw)] flex-col bg-white p-5 shadow-2xl transition-transform duration-300 xl:hidden ${
           isMenuOpen
             ? "translate-x-0"
             : "translate-x-full rtl:-translate-x-full"
