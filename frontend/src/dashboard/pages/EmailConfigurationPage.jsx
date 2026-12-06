@@ -58,16 +58,18 @@ export default function EmailConfigurationPage({ locale }) {
   const [undoOpen, setUndoOpen] = useState(false);
   const [undoing, setUndoing] = useState(false);
   const [recipient, setRecipient] = useState("");
+  const [recipientDirty, setRecipientDirty] = useState(false);
   const [testError, setTestError] = useState("");
   const [testing, setTesting] = useState(false);
   const { control, register, handleSubmit, reset, formState: { errors, isDirty, isSubmitting } } = useForm({ defaultValues: empty });
   useUnsavedChangesWarning({ isDirty });
+  useUnsavedChangesWarning({ isDirty: recipientDirty });
   function apply(data) { setMeta(data); reset({ ...empty, ...data.settings, username: data.settings?.username ?? "", password: "" }); setServerErrors({}); }
   async function load() { setStatus("loading"); try { const { data } = await httpClient.get("/email-configuration"); apply(data); setStatus("ready"); } catch { setStatus("error"); } }
   useEffect(() => { let active = true; httpClient.get("/email-configuration").then(({ data }) => { if (active) { setMeta(data); reset({ ...empty, ...data.settings, username: data.settings?.username ?? "", password: "" }); setStatus("ready"); } }).catch(() => { if (active) setStatus("error"); }); return () => { active = false; }; }, [reset]);
   async function save(values) { setServerErrors({}); try { const { data } = await httpClient.put("/email-configuration", values); apply(data); toast.success(m.saved); } catch (error) { setServerErrors(getApiError(error).errors); toast.error(m.failed); } }
   async function undo() { setUndoing(true); try { const { data } = await httpClient.post("/email-configuration/undo"); apply(data); setUndoOpen(false); toast.success(m.restored); } catch { toast.error(m.undoFailed); } finally { setUndoing(false); } }
-  async function sendTest(event) { event.preventDefault(); setTestError(""); setTesting(true); try { await httpClient.post("/email-configuration/test", { recipient }); toast.success(m.accepted); } catch (error) { const api = getApiError(error); setTestError(api.status === 422 ? m.invalid : api.status === 429 ? m.throttled : m.testFailed); } finally { setTesting(false); } }
+  async function sendTest(event) { event.preventDefault(); setTestError(""); setTesting(true); try { await httpClient.post("/email-configuration/test", { recipient }); setRecipientDirty(false); toast.success(m.accepted); } catch (error) { const api = getApiError(error); setTestError(api.status === 422 ? m.invalid : api.status === 429 ? m.throttled : m.testFailed); } finally { setTesting(false); } }
   if (status === "loading") return <EmailConfigurationLoading locale={locale} />;
   if (status === "error") return <EditorPage title={m.title}><div role="alert">{m.loadFailed} <Button onClick={load}>{m.retry}</Button></div></EditorPage>;
   const fieldError = (key) => errors[key]?.message || (serverErrors[key] ? m.invalid : "");
@@ -83,7 +85,7 @@ export default function EmailConfigurationPage({ locale }) {
         </div></EditorSection>
         <EditorSection title={m.sender}><div className="grid gap-5 sm:grid-cols-2"><Field label={m.email} required error={fieldError("sender_email")}><Input dir="ltr" type="email" {...register("sender_email", { required: m.required })} /></Field><Field label={m.name} required error={fieldError("sender_name")}><Input {...register("sender_name", { required: m.required })} /></Field></div></EditorSection>
       </form>
-      <EditorSection title={m.testTitle} description={m.testHelp}><form onSubmit={sendTest} className="space-y-4"><Field label={m.recipient} required error={testError}><Input dir="ltr" type="email" value={recipient} onChange={(event) => setRecipient(event.target.value)} /></Field><Button type="submit" disabled={!meta.settings} isLoading={testing} loadingLabel={m.sending}>{m.test}</Button></form></EditorSection>
+      <EditorSection title={m.testTitle} description={m.testHelp}><form onSubmit={sendTest} className="space-y-4"><Field label={m.recipient} required error={testError}><Input dir="ltr" type="email" value={recipient} onChange={(event) => { setRecipient(event.target.value); setRecipientDirty(Boolean(event.target.value.trim())); }} /></Field><Button type="submit" disabled={!meta.settings} isLoading={testing} loadingLabel={m.sending}>{m.test}</Button></form></EditorSection>
     </div>
     <Dialog open={undoOpen} onOpenChange={setUndoOpen} title={m.undoTitle} description={`${m.undoDescription}${isDirty ? ` ${m.discardEdits}` : ""}`} dir={locale === "en" ? "ltr" : "rtl"} closeLabel={m.cancel}><div className="flex flex-wrap justify-end gap-2"><Button variant="outline" onClick={() => setUndoOpen(false)} disabled={undoing}>{m.cancel}</Button><Button onClick={undo} isLoading={undoing} loadingLabel={m.restoring}>{m.restore}</Button></div></Dialog>
   </EditorPage>;

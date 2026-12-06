@@ -1,5 +1,7 @@
+import { contentLength } from "../components/editor/contentLength";
 import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { heroMessages } from "../../content/homeHeroMessages";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { Save } from "lucide-react";
 import { getApiError } from "../../api/httpClient";
@@ -41,22 +43,10 @@ export default function FooterSettingsPage({ locale }) {
  const [serverErrors, setServerErrors] = useState({});
  const [message, setMessage] = useState("");
  const initialized = useRef(false);
- const { register, handleSubmit, reset, formState: { errors, isDirty, isSubmitting } } = useForm({ shouldFocusError: false });
- const confirmDiscard = useUnsavedChangesWarning({ isDirty, message: m.discard });
- useEffect(() => {
-   if (!isDirty) return undefined;
-   const onLinkClick = (event) => {
-     const link = event.target.closest?.("a[href]");
-     if (!link || link.target === "_blank" || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-     const destination = new URL(link.href, window.location.href);
-     if (destination.origin === window.location.origin && destination.href !== window.location.href && !confirmDiscard()) {
-       event.preventDefault();
-       event.stopPropagation();
-     }
-   };
-   document.addEventListener("click", onLinkClick, true);
-   return () => document.removeEventListener("click", onLinkClick, true);
- }, [isDirty, confirmDiscard]);
+ const { register, handleSubmit, reset, control, formState: { errors, isDirty, isSubmitting } } = useForm({ shouldFocusError: false });
+ const values = useWatch({ control });
+ const lengthMessages = heroMessages[locale] ?? heroMessages.en;
+ useUnsavedChangesWarning({ isDirty, message: m.discard });
  useEffect(() => { if (settings && !initialized.current) { reset(settings); initialized.current = true; } }, [settings, reset]);
  async function save(values) {
    setServerErrors({}); setMessage("");
@@ -71,7 +61,7 @@ export default function FooterSettingsPage({ locale }) {
    {message && <div aria-live="polite" className="text-sm text-muted">{message}</div>}
    <LocalizedEditorFields title={m.localized} showTabLabel={false} tabLabel={m.language} description={m.help} dir={locale === "en" ? "ltr" : "rtl"} errorLabel={m.errors} errorLocales={languages.filter((lang) => errors.translations?.[lang] || Object.keys(serverErrors).some((key) => key.startsWith(`translations.${lang}.`)))}>
     {({ locale: lang, isActive }) => <div className="space-y-4">
-     <Field label={m.description} required error={errors.translations?.[lang]?.description?.message || fieldError(`translations.${lang}.description`)}><Textarea rows={3} {...register(`translations.${lang}.description`, { validate: (v) => !!v?.trim() && (Array.from(v).length <= 100 || m.length) || m.required })} /></Field>
+     <Field label={m.description} required helpText={`${contentLength(values?.translations?.[lang]?.description)} / 100 ${lengthMessages.count}`} error={errors.translations?.[lang]?.description?.message || (fieldError(`translations.${lang}.description`) && lengthMessages.tooLong)}><Textarea rows={3} {...register(`translations.${lang}.description`, { validate: (v) => !!v?.trim() && (contentLength(v) <= 100 || m.length) || m.required })} /></Field>
      <div className="grid gap-4 md:grid-cols-3">
       <Field label={m.address} required error={errors.translations?.[lang]?.address?.message || fieldError(`translations.${lang}.address`)}><Input {...register(`translations.${lang}.address`, { validate: (v) => !!v?.trim() && (Array.from(v).length <= 255 || m.length) || m.required })} /></Field>
       {isActive && <>

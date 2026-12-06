@@ -34,6 +34,7 @@ export const dashboardNavigation = [
 
 export function getDashboardItem(path = "") {
   if (path.startsWith("blog/")) return dashboardNavigation.find((item) => item.key === "blog");
+  if (path.startsWith("services/")) return dashboardNavigation.find((item) => item.key === "services");
   for (const item of dashboardNavigation) {
     if (item.path === path) return item;
   }

@@ -61,6 +61,12 @@ export default function NavigationProgress({ children }) {
     return () => window.clearTimeout(completionTimer);
   }, [route]);
 
+  useEffect(() => {
+    const cancel = () => { navigationStartedRef.current = false; loaderRef.current?.complete(); };
+    window.addEventListener("unsaved-navigation-cancelled", cancel);
+    return () => window.removeEventListener("unsaved-navigation-cancelled", cancel);
+  }, []);
+
   const startNavigation = (event) => {
     if (!isInternalPageNavigation(event)) return;
 

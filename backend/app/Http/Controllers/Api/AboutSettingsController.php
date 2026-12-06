@@ -34,11 +34,11 @@ class AboutSettingsController extends Controller
             foreach (['home', 'overview', 'approach'] as $section) {
                 $prefix = "translations.$locale.$section";
                 $rules[$prefix] = ['required', 'array'];
-                $rules["$prefix.title"] = ['required', 'string', 'max:255'];
-                $rules["$prefix.paragraph"] = ['required', 'string', 'max:10001'];
+                $rules["$prefix.title"] = ['required', 'string', 'max:80'];
+                $rules["$prefix.paragraph"] = ['required', 'string', $section === 'home' ? 'max:350' : 'max:500'];
             }
             $rules["translations.$locale.home.benefits"] = ['required', 'array', 'size:4'];
-            $rules["translations.$locale.home.benefits.*"] = ['required', 'string', 'max:255'];
+            $rules["translations.$locale.home.benefits.*"] = ['required', 'string', 'max:40'];
         }
         $rules['translations'] = ['required', 'array:en,fa,ps', 'required_array_keys:en,fa,ps'];
         foreach (['home_media_id', 'overview_media_id', 'approach_media_id'] as $field) {

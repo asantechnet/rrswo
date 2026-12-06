@@ -41,6 +41,9 @@ export default function Header({ locale, slug }) {
           : "text-white hover:text-white/80"
     }`;
 
+  const isActiveSection = (item) =>
+    slug === item.slug || (item.slug !== "" && slug.startsWith(`${item.slug}/`));
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
@@ -67,8 +70,8 @@ export default function Header({ locale, slug }) {
             <Link
               key={item.key}
               to={localizedPath(locale, item.slug)}
-              aria-current={slug === item.slug ? "page" : undefined}
-              className={linkClass(slug === item.slug)}
+              aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined}
+              className={linkClass(isActiveSection(item))}
             >
               {t(`navigation.${item.key}`)}
             </Link>
@@ -151,9 +154,10 @@ export default function Header({ locale, slug }) {
             <Link
               key={item.key}
               to={localizedPath(locale, item.slug)}
+              aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined}
               onClick={() => setIsMenuOpen(false)}
               className={`rounded-lg px-4 py-3 text-base font-bold transition ${
-                slug === item.slug
+                isActiveSection(item)
                   ? "bg-brand-primary text-white"
                   : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"
               }`}

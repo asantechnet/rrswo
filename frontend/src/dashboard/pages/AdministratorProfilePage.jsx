@@ -19,6 +19,7 @@ import {
 import AuthPasswordField from "../../auth/components/AuthPasswordField";
 import AdministratorAvatar from "../components/AdministratorAvatar";
 import EditorPage from "../components/editor/EditorPage";
+import useUnsavedChangesWarning from "../components/editor/useUnsavedChangesWarning";
 import EditorSection from "../components/editor/EditorSection";
 import FileFieldController from "../components/editor/FileFieldController";
 import MediaPickerDialog from "../media/MediaPickerDialog";
@@ -163,7 +164,7 @@ function ProfileInformationForm({ administrator, className, locale }) {
     reset,
     setError,
     setValue,
-    formState: { errors, isSubmitting },
+    formState: { errors, isDirty, isSubmitting },
   } = useForm({
     defaultValues: {
       name: administrator?.name ?? "",
@@ -171,6 +172,8 @@ function ProfileInformationForm({ administrator, className, locale }) {
     },
     resolver: zodResolver(profileSchema),
   });
+
+  useUnsavedChangesWarning({ isDirty });
 
   async function onSubmit(values) {
     try {
@@ -305,11 +308,13 @@ function EmailChangeForm({ className, locale }) {
     register,
     reset,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isDirty, isSubmitting },
   } = useForm({
     defaultValues: { currentPassword: "", email: "" },
     resolver: zodResolver(emailSchema),
   });
+
+  useUnsavedChangesWarning({ isDirty });
 
   async function onSubmit(values) {
     setSuccessMessage("");
@@ -412,11 +417,13 @@ function PasswordChangeForm() {
     register,
     reset,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isDirty, isSubmitting },
   } = useForm({
     defaultValues: { confirmation: "", currentPassword: "", password: "" },
     resolver: zodResolver(passwordSchema),
   });
+
+  useUnsavedChangesWarning({ isDirty });
 
   async function onSubmit(values) {
     try {

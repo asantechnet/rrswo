@@ -1,0 +1,122 @@
+[
+  {
+    "icon": "education",
+    "translations": {
+      "en": {
+        "title": "Education and skills",
+        "description": "Safe, inclusive learning opportunities that help children and young people build confidence and practical skills.",
+        "focus": "Learning that opens pathways to opportunity and independence"
+      },
+      "fa": {
+        "title": "آموزش و مهارت‌ها",
+        "description": "فرصت‌های آموزشی امن و فراگیر که به کودکان و جوانان برای ساختن اعتمادبه‌نفس و مهارت‌های عملی کمک می‌کند.",
+        "focus": "یادگیری که راه‌های تازه فرصت و خوداتکایی می‌گشاید"
+      },
+      "ps": {
+        "title": "زده‌کړه او مهارتونه",
+        "description": "خوندي او ټولشموله زده‌کړیز فرصتونه چې له ماشومانو او ځوانانو سره د باور او عملي مهارتونو په جوړولو کې مرسته کوي.",
+        "focus": "زده‌کړه چې د فرصت او خپلواکۍ لارې پرانیزي"
+      }
+    }
+  },
+  {
+    "icon": "rights",
+    "translations": {
+      "en": {
+        "title": "Human rights and protection",
+        "description": "Rights awareness, legal support, and protection services for people facing exclusion, violence, or discrimination.",
+        "focus": "Dignity, safety, equal voice, and trusted support"
+      },
+      "fa": {
+        "title": "حقوق بشر و حمایت",
+        "description": "آگاهی‌دهی حقوقی، حمایت حقوقی و خدمات حفاظتی برای افرادی که با حذف، خشونت یا تبعیض روبه‌رو اند.",
+        "focus": "کرامت، امنیت، صدای برابر و حمایت مورد اعتماد"
+      },
+      "ps": {
+        "title": "بشري حقونه او خوندیتوب",
+        "description": "د حقونو پوهاوی، حقوقي ملاتړ او حفاظتي خدمتونه د هغو خلکو لپاره چې له محرومیت، تاوتریخوالي یا تبعیض سره مخ دي.",
+        "focus": "کرامت، خوندیتوب، برابر غږ او باوري ملاتړ"
+      }
+    }
+  },
+  {
+    "icon": "women",
+    "translations": {
+      "en": {
+        "title": "Women’s empowerment",
+        "description": "Women-led spaces, training, and support that strengthen participation, agency, and economic opportunity.",
+        "focus": "Women shaping decisions, livelihoods, and future possibilities"
+      },
+      "fa": {
+        "title": "توانمندسازی زنان",
+        "description": "فضاهای زنان‌محور، آموزش و حمایتی که مشارکت، اختیار و فرصت‌های اقتصادی را تقویت می‌کند.",
+        "focus": "زنانی که تصمیم‌ها، معیشت و آینده را شکل می‌دهند"
+      },
+      "ps": {
+        "title": "د ښځو پیاوړتیا",
+        "description": "د ښځو په مشرۍ فضاوې، روزنه او ملاتړ چې ګډون، واک او اقتصادي فرصتونه پیاوړي کوي.",
+        "focus": "ښځې چې پرېکړې، معیشت او راتلونکې جوړوي"
+      }
+    }
+  },
+  {
+    "icon": "health",
+    "translations": {
+      "en": {
+        "title": "Health and social well-being",
+        "description": "Community health information, referrals, and social support that help families access care with confidence.",
+        "focus": "Healthier families, informed choices, and connected care"
+      },
+      "fa": {
+        "title": "صحت و رفاه اجتماعی",
+        "description": "اطلاعات صحی در سطح جامعه، ارجاع‌دهی و حمایت اجتماعی برای دسترسی با اطمینان به مراقبت‌ها.",
+        "focus": "خانواده‌های سالم‌تر، انتخاب‌های آگاهانه و مراقبت پیوسته"
+      },
+      "ps": {
+        "title": "روغتیا او ټولنیزه هوساینه",
+        "description": "د ټولنې روغتیايي معلومات، راجع کول او ټولنیز ملاتړ چې کورنیو ته د باور وړ پاملرنې ته لاسرسی ورکوي.",
+        "focus": "روغې کورنۍ، باخبره انتخابونه او تړلې پاملرنه"
+      }
+    }
+  },
+  {
+    "icon": "children",
+    "translations": {
+      "en": {
+        "title": "Child protection",
+        "description": "Child-friendly support, family engagement, and safeguarding measures that help every child grow up protected.",
+        "focus": "Children seen, heard, safeguarded, and supported to thrive"
+      },
+      "fa": {
+        "title": "حمایت از کودکان",
+        "description": "حمایت کودک‌دوستانه، مشارکت خانواده و اقدامات حفاظتی تا هر کودک در فضای امن رشد کند.",
+        "focus": "کودکانی دیده‌شده، شنیده‌شده، محافظت‌شده و شکوفا"
+      },
+      "ps": {
+        "title": "د ماشومانو ساتنه",
+        "description": "ماشوم-دوستانه ملاتړ، د کورنۍ ښکېلتیا او حفاظتي تدابیر ترڅو هر ماشوم په خوندي چاپېریال کې لوی شي.",
+        "focus": "ماشومان چې لیدل، اورېدل، ساتل او غوړېدلو ته هڅول کېږي"
+      }
+    }
+  },
+  {
+    "icon": "food",
+    "translations": {
+      "en": {
+        "title": "Food sovereignty and livelihoods",
+        "description": "Local food systems and livelihood support that help households build resilience and greater independence.",
+        "focus": "Resilient households with choices, skills, and stable livelihoods"
+      },
+      "fa": {
+        "title": "حاکمیت غذایی و معیشت",
+        "description": "تقویت نظام‌های غذایی محلی و معیشت‌ها تا خانواده‌ها تاب‌آوری و استقلال بیشتری به دست آورند.",
+        "focus": "خانواده‌های تاب‌آور با انتخاب، مهارت و معیشت پایدار"
+      },
+      "ps": {
+        "title": "د خوړو حاکمیت او معیشت",
+        "description": "ځايي خوړنیز نظامونه او د معیشت ملاتړ چې له کورنیو سره د زغم او لا زیاتې خپلواکۍ په جوړولو کې مرسته کوي.",
+        "focus": "زغم لرونکې کورنۍ له انتخاب، مهارت او باثباته معیشت سره"
+      }
+    }
+  }
+]

@@ -1,6 +1,7 @@
 import FooterSettingsProvider from "./content/FooterSettingsProvider";
 import FooterSettingsPage from "./dashboard/pages/FooterSettingsPage";
-import { BrowserRouter, Navigate, useLocation } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider, useLocation } from "react-router-dom";
+import { UnsavedChangesProvider } from "./dashboard/components/editor/UnsavedChangesProvider";
 import { Toaster } from "sonner";
 import "./i18n";
 import NavigationProgress from "./components/layout/NavigationProgress";
@@ -34,6 +35,8 @@ import BrandingSettingsPage from "./dashboard/pages/BrandingSettingsPage";
 import MediaLibraryPage from "./dashboard/pages/MediaLibraryPage";
 import BlogListPage from "./dashboard/pages/BlogListPage";
 import BlogEditorPage from "./dashboard/pages/BlogEditorPage";
+import ServiceListPage from "./dashboard/pages/ServiceListPage";
+import ServiceEditorPage from "./dashboard/pages/ServiceEditorPage";
 import JobListPage from "./dashboard/pages/JobListPage";
 import JobEditorPage from "./dashboard/pages/JobEditorPage";
 import SectionSettingsPage from "./dashboard/pages/SectionSettingsPage";
@@ -94,6 +97,12 @@ function LocalizedSite() {
             <HomeHeroSettingsPage locale={locale} />
           ) : dashboardPath === "blog" ? (
             <BlogListPage locale={locale} />
+          ) : dashboardPath === "services" ? (
+            <ServiceListPage locale={locale} />
+          ) : dashboardPath === "services/new" ? (
+            <ServiceEditorPage locale={locale} />
+          ) : /^services\/\d+\/edit$/.test(dashboardPath) ? (
+            <ServiceEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
           ) : dashboardPath === "blog/new" ? (
             <BlogEditorPage locale={locale} />
           ) : /^blog\/\d+\/edit$/.test(dashboardPath) ? (
@@ -129,7 +138,7 @@ function LocalizedSite() {
         <main>
           <Hero locale={locale} />
           <AboutSection locale={locale} />
-          <ServicesSection locale={locale} />
+          <ServicesSection key={locale} locale={locale} />
           <Testimonial locale={locale} />
           <ActivitiesCarousel locale={locale} />
           <CommunityBanner locale={locale} />
@@ -160,7 +169,7 @@ function LocalizedSite() {
           ) : page.key === "about" ? (
             <AboutPage locale={locale} />
           ) : page.key === "services" ? (
-            <ServicesPage locale={locale} />
+            <ServicesPage key={locale} locale={locale} />
           ) : page.key === "activities" ? (
             <ActivitiesPage locale={locale} />
           ) : page.key === "blog" ? (
@@ -178,28 +187,14 @@ function LocalizedSite() {
   );
 }
 
+const router = createBrowserRouter([{ path: "*", element: <RouteContent /> }], { basename: import.meta.env.BASE_URL });
+
 export default function App() {
   return (
     <BrandingProvider>
       <FooterSettingsProvider>
       <AuthProvider>
-        <BrowserRouter basename={import.meta.env.BASE_URL}>
-          <NavigationProgress>
-            <AppRoute />
-          </NavigationProgress>
-          <Toaster
-            closeButton
-            position="top-right"
-            richColors
-            toastOptions={{
-              classNames: {
-                toast: "!w-[80vw] !max-w-[80vw] sm:!w-[22rem] sm:!max-w-[22rem]",
-                title: "md:!text-[0.8125rem] lg:!text-sm",
-                description: "md:!text-xs lg:!text-[0.8125rem]",
-              },
-            }}
-          />
-        </BrowserRouter>
+        <RouterProvider router={router} />
       </AuthProvider>
       </FooterSettingsProvider>
     </BrandingProvider>
@@ -208,4 +203,11 @@ export default function App() {
 
 function AppRoute() {
   return <LocalizedSite />;
+}
+
+function RouteContent() {
+  return <UnsavedChangesProvider>
+    <NavigationProgress><AppRoute /></NavigationProgress>
+    <Toaster closeButton position="top-right" richColors toastOptions={{ classNames: { toast: "!w-[80vw] !max-w-[80vw] sm:!w-[22rem] sm:!max-w-[22rem]", title: "md:!text-[0.8125rem] lg:!text-sm", description: "md:!text-xs lg:!text-[0.8125rem]" } }} />
+  </UnsavedChangesProvider>;
 }

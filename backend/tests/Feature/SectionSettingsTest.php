@@ -60,6 +60,20 @@ class SectionSettingsTest extends TestCase
         $this->deleteJson("/api/media/{$media->id}")->assertOk();
     }
 
+    public function test_localized_character_limits_count_unicode_code_points(): void
+    {
+        $this->actingAs(User::factory()->create(), 'web');
+        foreach (['testimonial' => ['quote' => 350, 'name' => 60, 'role' => 80], 'banner' => ['title' => 80, 'description' => 150]] as $section => $fields) {
+            foreach ($fields as $field => $limit) {
+                $payload = $this->payload($section);
+                $payload['translations']['ps'][$field] = str_repeat('ب', $limit - 2).'👩‍';
+                $this->putJson("/api/section-settings/$section", $payload)->assertOk();
+                $payload['translations']['ps'][$field] .= '😀';
+                $this->putJson("/api/section-settings/$section", $payload)->assertUnprocessable()->assertJsonValidationErrors("translations.ps.$field");
+            }
+        }
+    }
+
     private function payload(string $section): array
     {
         $fields = $section === 'testimonial' ? ['quote', 'name', 'role'] : ['title', 'description'];

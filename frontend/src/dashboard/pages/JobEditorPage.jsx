@@ -44,7 +44,7 @@ export default function JobEditorPage({ locale, id }) {
   const [loading, setLoading] = useState(!!id); const [loadError, setLoadError] = useState(false);
   const [saving, setSaving] = useState(false); const [errors, setErrors] = useState({}); const [dirty, setDirty] = useState(false);
   const discard = { en: "Discard unsaved changes?", fa: "تغییرات ذخیره‌نشده کنار گذاشته شوند؟", ps: "ناخوندي بدلونونه پرېښودل شي؟" };
-  const confirmDiscard = useUnsavedChangesWarning({ isDirty: dirty, message: discard[locale] ?? discard.en });
+  const allowSavedNavigation = useUnsavedChangesWarning({ isDirty: dirty, message: discard[locale] ?? discard.en });
   useEffect(() => {
     if (!id) return undefined;
     let active = true;
@@ -62,7 +62,7 @@ export default function JobEditorPage({ locale, id }) {
     try {
       const job = await saveVacancy(id, { ...values, closing_date: values.closing_date || null, status: nextStatus });
       setStatus(job.status); setDirty(false); toast.success(m.saved);
-      if (!id) navigate(localizedPath(locale, `dashboard/jobs/${job.id}/edit`), { replace: true });
+      if (!id) { allowSavedNavigation(); navigate(localizedPath(locale, `dashboard/jobs/${job.id}/edit`), { replace: true }); }
     } catch (error) {
       const api = getApiError(error); setErrors(api.errors || {}); toast.error(api.status === 422 ? m.invalid : m.saveFailed);
     } finally { setSaving(false); }
@@ -80,7 +80,7 @@ export default function JobEditorPage({ locale, id }) {
           <RichTextField required id={`vacancy-description-${lang}`} label={m.body} ariaLabel={m.body} error={fieldError(`translations.${lang}.description`)} labels={blogEditorToolbar[locale]} dir={direction} value={values.translations[lang].description} onChange={(value) => setEntry(lang, "description", value)} />
         </div>}
       </LocalizedEditorFields>
-      <EditorActions cancelLabel={m.cancel} onCancel={() => { if (confirmDiscard()) navigate(localizedPath(locale, "dashboard/jobs")); }} isSaving={saving} savingLabel={m.saving} saveLabel={status === "published" ? m.saveChanges : m.saveDraft} draftAction={status === "published" ? { label: m.saveDraft, onClick: () => void submit("draft") } : null} publishAction={{ label: m.publish, onClick: () => void submit("published") }} />
+      <EditorActions cancelLabel={m.cancel} onCancel={() => navigate(localizedPath(locale, "dashboard/jobs"))} isSaving={saving} savingLabel={m.saving} saveLabel={status === "published" ? m.saveChanges : m.saveDraft} draftAction={status === "published" ? { label: m.saveDraft, onClick: () => void submit("draft") } : null} publishAction={{ label: m.publish, onClick: () => void submit("published") }} />
     </form>
   </EditorPage>;
 }

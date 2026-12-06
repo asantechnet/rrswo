@@ -1,3 +1,5 @@
+import { contentLength } from "../components/editor/contentLength";
+import { heroMessages } from "../../content/homeHeroMessages";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -66,6 +68,7 @@ export function AboutSettingsLoading({ locale }) {
 
 export default function AboutSettingsPage({ locale }) {
   const m = copy[locale] ?? copy.en;
+  const lengthMessages = heroMessages[locale] ?? heroMessages.en;
   const [status, setStatus] = useState("loading");
   const [images, setImages] = useState({});
   const [removedImages, setRemovedImages] = useState({});
@@ -74,6 +77,8 @@ export default function AboutSettingsPage({ locale }) {
   const [message, setMessage] = useState("");
   const { register, handleSubmit, reset, setValue, control, formState: { errors, isDirty, isSubmitting } } = useForm({ defaultValues: defaults() });
   const mediaIds = useWatch({ control });
+  const lengthRule = (limit) => (value) => !value?.trim() ? m.required : contentLength(value) <= limit || lengthMessages.tooLong;
+  const count = (value, limit) => `${contentLength(value)} / ${limit} ${lengthMessages.count}`;
   useUnsavedChangesWarning({ isDirty, message: m.discard });
 
   async function load() {
@@ -121,14 +126,14 @@ export default function AboutSettingsPage({ locale }) {
   if (status === "error") return <EditorPage title={m.title} description={m.description}><div role="alert">{m.loadFailed} <Button onClick={() => void load()}>{m.retry}</Button></div></EditorPage>;
 
   return <EditorPage title={m.title} description={m.description} actions={<Button form="about-settings-form" type="submit" isLoading={isSubmitting} disabled={isSubmitting} loadingLabel={m.saving} startIcon={<Save className="size-4" />}>{m.save}</Button>}>
-    <form id="about-settings-form" className="space-y-8" onSubmit={handleSubmit(save)} noValidate>
+    <form id="about-settings-form" className="space-y-8" onSubmit={handleSubmit(save, () => setMessage(lengthMessages.invalid))} noValidate>
       {message && <div aria-live="polite" className="text-sm text-muted">{message}</div>}
       {sections.map((section, sectionIndex) => <div key={section} className="grid items-start gap-4 lg:grid-cols-12">
-          <LocalizedEditorFields title={m.sections[sectionIndex]} showTabLabel={false} className="lg:col-span-8 xl:col-span-9" dir={locale === "en" ? "ltr" : "rtl"} tabLabel={m.language} description={(sectionDescriptions[locale] ?? sectionDescriptions.en)[sectionIndex]} errorLocales={languages.filter((language) => Boolean(errors.translations?.[language]?.[section]) || Object.keys(serverErrors).some((key) => key.startsWith(`translations.${language}.${section}.`)))}>
+          <LocalizedEditorFields title={m.sections[sectionIndex]} showTabLabel={false} className="lg:col-span-8 xl:col-span-9" dir={locale === "en" ? "ltr" : "rtl"} tabLabel={m.language} description={(sectionDescriptions[locale] ?? sectionDescriptions.en)[sectionIndex]} errorLabel={lengthMessages.invalid} errorLocales={languages.filter((language) => Boolean(errors.translations?.[language]?.[section]) || Object.keys(serverErrors).some((key) => key.startsWith(`translations.${language}.${section}.`)))}>
             {({ locale: language }) => <div className="space-y-4">
-              <Field label={m.titleField} required error={errors.translations?.[language]?.[section]?.title?.message || serverErrors[`translations.${language}.${section}.title`]?.[0]}><Input {...register(`translations.${language}.${section}.title`, { required: m.required })} /></Field>
-              <Field label={m.paragraph} required error={errors.translations?.[language]?.[section]?.paragraph?.message || serverErrors[`translations.${language}.${section}.paragraph`]?.[0]}><Textarea rows={6} {...register(`translations.${language}.${section}.paragraph`, { required: m.required })} /></Field>
-              {section === "home" && <div className="grid gap-4 sm:grid-cols-2">{[0, 1, 2, 3].map((index) => <Field key={index} label={`${m.item} ${index + 1}`} required error={errors.translations?.[language]?.home?.benefits?.[index]?.message || serverErrors[`translations.${language}.home.benefits.${index}`]?.[0]}><Input {...register(`translations.${language}.home.benefits.${index}`, { required: m.required })} /></Field>)}</div>}
+              <Field label={m.titleField} required helpText={count(mediaIds.translations?.[language]?.[section]?.title, 80)} error={errors.translations?.[language]?.[section]?.title?.message || (serverErrors[`translations.${language}.${section}.title`] && lengthMessages.tooLong)}><Input {...register(`translations.${language}.${section}.title`, { validate: lengthRule(80) })} /></Field>
+              <Field label={m.paragraph} required helpText={count(mediaIds.translations?.[language]?.[section]?.paragraph, section === "home" ? 350 : 500)} error={errors.translations?.[language]?.[section]?.paragraph?.message || (serverErrors[`translations.${language}.${section}.paragraph`] && lengthMessages.tooLong)}><Textarea rows={6} {...register(`translations.${language}.${section}.paragraph`, { validate: lengthRule(section === "home" ? 350 : 500) })} /></Field>
+              {section === "home" && <div className="grid gap-4 sm:grid-cols-2">{[0, 1, 2, 3].map((index) => <Field key={index} label={`${m.item} ${index + 1}`} required helpText={count(mediaIds.translations?.[language]?.home?.benefits?.[index], 40)} error={errors.translations?.[language]?.home?.benefits?.[index]?.message || (serverErrors[`translations.${language}.home.benefits.${index}`] && lengthMessages.tooLong)}><Input {...register(`translations.${language}.home.benefits.${index}`, { validate: lengthRule(40) })} /></Field>)}</div>}
             </div>}
           </LocalizedEditorFields>
           <EditorSection className="lg:col-span-4 xl:col-span-3 lg:self-start">

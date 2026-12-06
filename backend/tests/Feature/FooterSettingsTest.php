@@ -47,6 +47,16 @@ class FooterSettingsTest extends TestCase
         $this->putJson('/api/footer-settings', $invalid)->assertUnprocessable();
     }
 
+    public function test_description_counts_unicode_code_points(): void
+    {
+        $this->actingAs(User::factory()->create(), 'web');
+        $payload = $this->payload();
+        $payload['translations']['ps']['description'] = str_repeat('ب', 99).'😀';
+        $this->putJson('/api/footer-settings', $payload)->assertOk();
+        $payload['translations']['ps']['description'] .= '😀';
+        $this->putJson('/api/footer-settings', $payload)->assertUnprocessable()->assertJsonValidationErrors('translations.ps.description');
+    }
+
     private function payload(): array
     {
         return [

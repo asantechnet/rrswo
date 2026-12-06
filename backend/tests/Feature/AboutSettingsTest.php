@@ -99,6 +99,42 @@ class AboutSettingsTest extends TestCase
         }
     }
 
+    public function test_character_limits_preserve_existing_long_content_until_reviewed(): void
+    {
+        $payload = $this->payload();
+        $payload['translations']['fa']['home']['title'] = str_repeat('ب', 79).'😀';
+        $payload['translations']['ps']['home']['benefits'][0] = str_repeat('ب', 40);
+        $this->actingAs(User::factory()->create(), 'web')->putJson('/api/about-settings', $payload)->assertOk();
+        $invalid = $payload;
+        $invalid['translations']['fa']['home']['title'] .= '😀';
+        $invalid['translations']['ps']['home']['benefits'][0] .= 'پ';
+        $this->putJson('/api/about-settings', $invalid)->assertUnprocessable()->assertJsonValidationErrors(['translations.fa.home.title', 'translations.ps.home.benefits.0']);
+        $this->assertSame($payload['translations'], AboutSetting::query()->sole()->translations);
+        $legacy = str_repeat('ب', 81);
+        $saved = AboutSetting::query()->sole();
+        $translations = $saved->translations;
+        $translations['fa']['home']['title'] = $legacy;
+        $saved->update(['translations' => $translations]);
+        $this->getJson('/api/about-settings')->assertJsonPath('data.translations.fa.home.title', $legacy);
+        $payload['translations'] = $translations;
+        $this->putJson('/api/about-settings', $payload)->assertUnprocessable();
+        $this->assertSame($legacy, $saved->fresh()->translations['fa']['home']['title']);
+        $payload['translations']['fa']['home']['title'] = 'ویرایش';
+        $this->putJson('/api/about-settings', $payload)->assertOk();
+    }
+
+    public function test_about_paragraph_limits(): void
+    {
+        $this->actingAs(User::factory()->create(), 'web');
+        foreach (['home' => 350, 'overview' => 500, 'approach' => 500] as $section => $limit) {
+            $payload = $this->payload();
+            $payload['translations']['ps'][$section]['paragraph'] = str_repeat('ب', $limit);
+            $this->putJson('/api/about-settings', $payload)->assertOk();
+            $payload['translations']['ps'][$section]['paragraph'] .= 'ب';
+            $this->putJson('/api/about-settings', $payload)->assertUnprocessable()->assertJsonValidationErrors("translations.ps.$section.paragraph");
+        }
+    }
+
     private function payload(): array
     {
         $translations = [];

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useAuth } from "../../auth/authContext";
 import { localizedPath, parseLocalizedPath } from "../../lib/localizedPath";
 import AdministratorAvatar from "./AdministratorAvatar";
+import { useUnsavedChangesRegistry } from "./editor/unsavedChangesContext";
 import IconButton from "../../components/ui/IconButton";
 import Button from "../../components/ui/Button";
 import ConfirmationDialog from "../../components/ui/ConfirmationDialog";
@@ -22,6 +23,7 @@ import { dashboardSessionMessages } from "../dashboardSessionMessages";
 
 export default function DashboardTopBar({ collapsed, locale, onOpenMenu, onToggleSidebar }) {
   const { t } = useTranslation();
+  const { confirmAndSuspend } = useUnsavedChangesRegistry();
   const { administrator, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -35,6 +37,9 @@ export default function DashboardTopBar({ collapsed, locale, onOpenMenu, onToggl
 
   async function handleLogout() {
     if (isSigningOut) return;
+    setIsLogoutDialogOpen(false);
+    const restoreWarnings = await confirmAndSuspend();
+    if (!restoreWarnings) return;
 
     setIsSigningOut(true);
 
@@ -44,6 +49,7 @@ export default function DashboardTopBar({ collapsed, locale, onOpenMenu, onToggl
       toast.success(sessionMessages.logoutSuccess);
       navigate(localizedPath(locale, "dashboard/login"), { replace: true });
     } catch {
+      restoreWarnings();
       toast.error(sessionMessages.logoutError);
     } finally {
       setIsSigningOut(false);
@@ -70,6 +76,8 @@ export default function DashboardTopBar({ collapsed, locale, onOpenMenu, onToggl
         <Link
           aria-label={t("dashboard.viewWebsite")}
           className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-white px-3 text-sm font-bold text-brand-primary transition-colors duration-200 hover:border-brand-secondary hover:bg-brand-secondary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 lg:min-h-10"
+          rel="noopener noreferrer"
+          target="_blank"
           to={localizedPath(locale)}
         >
           <span className="hidden md:inline">{t("dashboard.website")}</span>

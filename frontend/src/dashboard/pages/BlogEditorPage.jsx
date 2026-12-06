@@ -207,7 +207,7 @@ export default function BlogEditorPage({ locale, id }) {
     setError,
     formState: { errors, isDirty },
   } = form;
-  const confirmDiscard = useUnsavedChangesWarning({
+  const allowSavedNavigation = useUnsavedChangesWarning({
     isDirty,
     message: m.discard,
   });
@@ -330,10 +330,12 @@ export default function BlogEditorPage({ locale, id }) {
       reset({ ...values, published_at: saved.published_at || "" });
       setSavedStatus(saved.status);
       toast.success(m.saved);
-      if (!id)
+      if (!id) {
+        allowSavedNavigation();
         navigate(localizedPath(locale, `dashboard/blog/${saved.id}/edit`), {
           replace: true,
         });
+      }
     } catch (e) {
       const api = getApiError(e);
       Object.entries(api.errors || {}).forEach(([key, messages]) =>
@@ -573,10 +575,7 @@ export default function BlogEditorPage({ locale, id }) {
         </LocalizedEditorFields>
         <EditorActions
           cancelLabel={m.cancel}
-          onCancel={() => {
-            if (confirmDiscard())
-              navigate(localizedPath(locale, "dashboard/blog"));
-          }}
+          onCancel={() => navigate(localizedPath(locale, "dashboard/blog"))}
           isSaving={saving}
           saveLabel={savedStatus === "published" ? m.saveChanges : m.saveDraft}
           savingLabel={m.saving}

@@ -1,4 +1,6 @@
-﻿import { useCallback, useEffect, useState } from "react";
+import { contentLength } from "../components/editor/contentLength";
+import { heroMessages } from "../../content/homeHeroMessages";
+import { useCallback, useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { Save } from "lucide-react";
@@ -54,6 +56,7 @@ function SectionSettingsLoading({ title, description, label, banner }) {
 
 export default function SectionSettingsPage({ locale, section }) {
   const m = copy[locale] ?? copy.en;
+  const lengthMessages = heroMessages[locale] ?? heroMessages.en;
   const banner = section === "banner";
   const [status, setStatus] = useState("loading");
   const [image, setImage] = useState(null);
@@ -62,7 +65,8 @@ export default function SectionSettingsPage({ locale, section }) {
   const [serverErrors, setServerErrors] = useState({});
   const [message, setMessage] = useState("");
   const { register, handleSubmit, reset, setValue, control, formState: { errors, isDirty, isSubmitting } } = useForm({ defaultValues: defaults(section), shouldFocusError: false });
-  const mediaId = useWatch({ control, name: "media_id" });
+  const values = useWatch({ control });
+  const mediaId = values.media_id;
   useUnsavedChangesWarning({ isDirty, message: m.discard });
   const load = useCallback(async () => {
     try {
@@ -110,8 +114,10 @@ export default function SectionSettingsPage({ locale, section }) {
           {({ locale: language }) => <div className="grid gap-4 md:grid-cols-2">{fields.map((field) => {
             const path = `translations.${language}.${field}`;
             const long = field === "quote" || field === "description";
-            const props = register(path, { required: m.required, maxLength: { value: long ? 10001 : 255, message: m.invalid } });
-            return <div key={field} className={banner || field === "quote" ? "md:col-span-2" : ""}><Field label={m[field]} required error={errors.translations?.[language]?.[field]?.message || serverErrors[path]?.[0]}>{long ? <Textarea rows={6} disabled={isSubmitting} {...props} /> : <Input disabled={isSubmitting} {...props} />}</Field></div>;
+            const limit = (banner ? { title: 80, description: 150 } : { quote: 350, name: 60, role: 80 })[field];
+            const length = contentLength(values.translations?.[language]?.[field]);
+            const props = register(path, { validate: (value) => !value?.trim() ? m.required : contentLength(value) <= limit || lengthMessages.tooLong });
+            return <div key={field} className={banner || field === "quote" ? "md:col-span-2" : ""}><Field label={m[field]} required helpText={`${length} / ${limit} ${lengthMessages.count}`} error={errors.translations?.[language]?.[field]?.message || (serverErrors[path] && lengthMessages.tooLong)}>{long ? <Textarea rows={6} disabled={isSubmitting} {...props} /> : <Input disabled={isSubmitting} {...props} />}</Field></div>;
           })}</div>}
         </LocalizedEditorFields>
         {banner && <EditorSection className="lg:col-span-4 xl:col-span-3"><FileField label={m.image} dir={locale === "en" ? "ltr" : "rtl"} messages={brandingMessages[locale]?.fileField} chooseMediaLabel={m.choose} previewAreaClassName="h-44" error={serverErrors.media_id?.[0]} onChooseMedia={() => setPicker(true)} disabled={isSubmitting} allowRemoveExisting={Boolean(mediaId)} existingImageUrl={image} value={{ file: null, media: null, removeExisting: Boolean(removed) }} onChange={(value) => { if (value.removeExisting) { setRemoved({ id: mediaId }); setValue("media_id", null, { shouldDirty: true }); } else { setValue("media_id", removed?.id ?? null, { shouldDirty: true }); setRemoved(null); } }} /></EditorSection>}

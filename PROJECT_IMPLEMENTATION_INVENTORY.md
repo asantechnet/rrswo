@@ -256,3 +256,10 @@ backend/
   app/Models/User.php                 # only current application model
   database/migrations/                # only Laravel/Sanctum baseline tables
 ```
+# Services module (December 2026)
+
+Services are shared records consumed by the Home section and Services page. Each record has an allowed Lucide icon identifier and title, description and focus text per locale. English is required; Dari and Pashto are optional as complete translations. A missing translation is identified publicly, without substituting another language. Records are displayed in creation order (ascending ID); Home displays the first six and both pages number the ordered records automatically, closing gaps after deletion. The focus text is shown only on the Services page. Saved services are immediately public, so the dashboard shows their status as Published. Creation dates use the Kabul calendar date and the dashboard's locale-aware calendar formatting.
+
+The authenticated dashboard provides `/dashboard/services`, `/dashboard/services/new` and `/dashboard/services/{id}/edit` (also under `/fa` and `/ps`). Icon choices are restricted by the backend allowlist. The one-time `ServiceSeeder` imports the six former static records and their three translations; its transaction and initialization marker make subsequent runs no-ops, including after edits or deletion. The regular `DatabaseSeeder` does not run it automatically.
+
+After reviewing the target database, run `php artisan migrate` from `backend` to create the service tables, then `php artisan db:seed --class=ServiceSeeder` to import the initial records. These commands are deliberately not run automatically by the implementation.

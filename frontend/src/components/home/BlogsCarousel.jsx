@@ -52,7 +52,7 @@ export default function BlogsCarousel({ locale, items, title, compact = false })
           </div>
         </div>
         <div className="mt-6 lg:mt-8">
-          {items === undefined && result.loading ? <div aria-label={m.loading} aria-busy="true" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map((n) => <BlogCardSkeleton key={n} />)}</div> : items === undefined && result.error ? <div role="alert"><p>{m.error}</p><Button className="mt-3" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button></div> : blogs.length === 0 ? <p className="text-muted">{m.empty}</p> : <Swiper
+          {items === undefined && result.loading ? <div aria-label={m.loading} aria-busy="true" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map((n) => <BlogCardSkeleton className="rounded-lg border border-border bg-white" key={n} />)}</div> : items === undefined && result.error ? <div role="alert"><p>{m.error}</p><Button className="mt-3" onClick={() => setAttempt((n) => n + 1)}>{m.retry}</Button></div> : blogs.length === 0 ? <p className="text-muted">{m.empty}</p> : <Swiper
             dir={direction}
             key={locale}
             a11y={{ containerMessage: content.latest, nextSlideMessage: content.next, prevSlideMessage: content.previous }}

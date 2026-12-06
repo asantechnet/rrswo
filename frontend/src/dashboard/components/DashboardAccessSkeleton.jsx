@@ -11,6 +11,9 @@ import { EmailConfigurationLoading } from "../pages/EmailConfigurationPage";
 import { BrandingSettingsLoading } from "../pages/BrandingSettingsPage";
 import { BlogEditorSkeleton } from "../pages/BlogEditorPage";
 import { JobEditorSkeleton } from "../pages/JobEditorPage";
+import { ServiceEditorSkeleton } from "../pages/ServiceEditorPage";
+import { ServiceListSkeleton } from "../pages/ServiceListPage";
+import { serviceMessages } from "../pages/serviceMessages";
 import { jobMessages } from "../pages/jobMessages";
 import { AboutSettingsLoading } from "../pages/AboutSettingsPage";
 import { HomeHeroLoading } from "../pages/HomeHeroSettingsPage";
@@ -31,6 +34,8 @@ function DashboardPageLoading({ locale, path }) {
   if (path === "footer") return <FooterSettingsLoading locale={locale} />;
   if (path === "about") return <AboutSettingsLoading locale={locale} />;
   if (path === "home") return <HomeHeroLoading locale={locale} />;
+  if (path === "services/new" || /^services\/\d+\/edit$/.test(path)) return <ServiceEditorSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} isNew={path === "services/new"} />;
+  if (path === "services") return <ServiceListSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} />;
   if (path === "blog/new" || /^blog\/\d+\/edit$/.test(path)) return <BlogEditorSkeleton m={blog} dir={direction} isNew={path === "blog/new"} />;
   if (path === "jobs/new" || /^jobs\/\d+\/edit$/.test(path)) return <JobEditorSkeleton m={jobMessages[locale] ?? jobMessages.en} dir={direction} isNew={path === "jobs/new"} />;
   if (path === "blog") return <EditorPage title={blog.title} description={blog.description} actions={<Skeleton className="h-10 w-24" />}><FilterBar dir={direction} label={blog.filters}><Skeleton className="h-10 min-w-0 flex-1" /><Skeleton className="h-10 w-10 md:w-24" /></FilterBar><DataTable columns={[{ header:blog.title, accessorKey:"title", meta:{ loadingVariant:"imageTitle" } }, { header:blog.category, accessorKey:"category" }, { header:blog.status, accessorKey:"status" }, { header:blog.date, accessorKey:"date" }, { header:blog.actions, accessorKey:"actions", meta:{ align:"end", loadingVariant:"actions" } }]} data={[]} dir={direction} isLoading loadingLabel={blog.loadingPosts} tableLabel={blog.title} /></EditorPage>;
