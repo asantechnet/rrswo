@@ -52,7 +52,7 @@ export default function HomeHeroSettingsPage({ locale }) {
   const values = useWatch({ control });
   useUnsavedChangesWarning({ isDirty, message: m.discard });
   const applyData = useCallback((data) => {
-    reset({ translations: data.translations ?? {}, media_id: data.media_id ?? null, use_initial_image: Boolean(data.initial_image) });
+    reset({ translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(fields.map((field) => [field, data.translations?.[language]?.[field] ?? ""]))])), media_id: data.media_id ?? null, use_initial_image: Boolean(data.initial_image) });
     setImage(data.initial_image ? assetUrl("media/hero-bg.jpg") : data.image);
     setRemoved(null);
   }, [reset]);

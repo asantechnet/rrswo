@@ -11,14 +11,7 @@ class PublicVacancyController extends Controller
 {
     private function eligible(string $locale)
     {
-        return Vacancy::query()->where('status', 'published')->whereDate('closing_date', '>=', now('Asia/Kabul')->toDateString())
-            ->whereHas('translations', function ($q) use ($locale) {
-                $q->where('locale', $locale);
-                foreach (['title', 'summary', 'department', 'employment_type', 'location'] as $field) {
-                    $q->whereNotNull($field)->where($field, '!=', '');
-                }
-                $q->whereNotNull('description');
-            })->with(['translations' => fn ($q) => $q->where('locale', $locale)]);
+        return Vacancy::query()->publiclyEligible($locale)->with(['translations' => fn ($q) => $q->where('locale', $locale)]);
     }
 
     private function shape(Vacancy $job): array

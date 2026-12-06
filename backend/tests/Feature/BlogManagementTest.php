@@ -79,6 +79,9 @@ class BlogManagementTest extends TestCase
         $partial = $payload;
         $partial['translations']['fa'] = ['title' => 'عنوان'];
         $this->putJson('/api/blog-posts/'.$id, $partial)->assertUnprocessable()->assertJsonValidationErrors('translations.fa.body');
+        $withImage = $payload;
+        $withImage['translations']['en']['body']['content'][] = ['type' => 'image', 'attrs' => ['src' => '/storage/media/test.jpg', 'alt' => 'Test image', 'title' => null, 'width' => 640, 'height' => null]];
+        $this->putJson('/api/blog-posts/'.$id, $withImage)->assertOk()->assertJsonPath('data.translations.en.body.content.1.attrs.width', 640);
         $invalid = $payload;
         $invalid['translations']['en']['body'] = ['type' => 'doc', 'content' => [['type' => 'image', 'attrs' => ['src' => 'javascript:alert(1)']]]];
         $this->putJson('/api/blog-posts/'.$id, $invalid)->assertUnprocessable()->assertJsonValidationErrors('translations.en.body');

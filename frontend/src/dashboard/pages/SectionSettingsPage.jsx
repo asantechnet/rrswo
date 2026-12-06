@@ -72,7 +72,7 @@ export default function SectionSettingsPage({ locale, section }) {
     try {
       const data = await getSectionSettings(section, true);
       const initial = defaults(section);
-      reset({ ...initial, translations: data.translations ?? initial.translations, ...(banner ? { media_id: data.media_id ?? null } : {}) });
+      reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(Object.keys(initial.translations[language]).map((field) => [field, data.translations?.[language]?.[field] ?? initial.translations[language][field]]))])), ...(banner ? { media_id: data.media_id ?? null } : {}) });
       setImage(data.image ?? assetUrl(homeBannerContent.image));
       setRemoved(null);
       setStatus("ready");
@@ -83,7 +83,7 @@ export default function SectionSettingsPage({ locale, section }) {
     getSectionSettings(section, true).then((data) => {
       if (!active) return;
       const initial = defaults(section);
-      reset({ ...initial, translations: data.translations ?? initial.translations, ...(banner ? { media_id: data.media_id ?? null } : {}) });
+      reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(Object.keys(initial.translations[language]).map((field) => [field, data.translations?.[language]?.[field] ?? initial.translations[language][field]]))])), ...(banner ? { media_id: data.media_id ?? null } : {}) });
       setImage(data.image ?? assetUrl(homeBannerContent.image));
       setRemoved(null);
       setStatus("ready");

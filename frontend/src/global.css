@@ -31,6 +31,21 @@
   background: transparent;
 }
 
+.dashboard-kpi-scroll,
+.dashboard-attention-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dashboard-kpi-scroll::-webkit-scrollbar,
+.dashboard-kpi-scroll::-webkit-scrollbar-button,
+.dashboard-attention-scroll::-webkit-scrollbar,
+.dashboard-attention-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 /* Popovers remain scrollable by touch, wheel and keyboard on short screens. */
 .ui-popover-scroll,
 .ui-table-scroll {

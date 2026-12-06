@@ -20,7 +20,7 @@ class SafeTipTapDocument implements ValidationRule
             return false;
         }
         $type = $node['type'];
-        $blocks = ['doc', 'paragraph', 'heading', 'blockquote', 'bulletList', 'orderedList', 'listItem', 'horizontalRule', 'hardBreak'];
+        $blocks = ['doc', 'paragraph', 'heading', 'blockquote', 'bulletList', 'orderedList', 'listItem', 'horizontalRule', 'hardBreak', 'image'];
         if (! in_array($type, [...$blocks, 'text'], true) || ($root && $type !== 'doc')) {
             return false;
         }
@@ -48,6 +48,22 @@ class SafeTipTapDocument implements ValidationRule
                 if (array_diff(array_keys($mark), ['type', 'attrs'])) {
                     return false;
                 }
+            }
+        }
+        if ($type === 'image') {
+            $allowed[] = 'attrs';
+            $attrs = $node['attrs'] ?? null;
+            $src = $attrs['src'] ?? null;
+            if (! is_array($attrs) || ! is_string($src) || strlen($src) > 2048 || (! preg_match('~^/(?!/)~', $src) && (! preg_match('~^https?://~i', $src) || ! filter_var($src, FILTER_VALIDATE_URL))) || array_diff(array_keys($attrs), ['src', 'alt', 'title', 'width', 'height']) || isset($node['content'])) {
+                return false;
+            }
+            foreach (['alt', 'title'] as $key) {
+                if (isset($attrs[$key]) && (! is_string($attrs[$key]) || mb_strlen($attrs[$key]) > 255)) {
+                    return false;
+                }
+            }
+            if ((isset($attrs['width']) && ! in_array($attrs['width'], [320, 640, 960], true)) || isset($attrs['height'])) {
+                return false;
             }
         }
         if ($type === 'heading') {

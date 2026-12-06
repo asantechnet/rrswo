@@ -15,13 +15,49 @@ function equal(actual, expected, message) {
   assert.deepEqual(actual, expected, message);
 }
 
-equal(localBlogDate(new Date("2026-01-01T19:29:59Z")), "2026-01-01", "Kabul day before midnight");
-equal(localBlogDate(new Date("2026-01-01T19:30:00Z")), "2026-01-02", "Kabul day after midnight");
-equal(formatBlogDate("2026-01-02", "en"), "2 January 2026", "Date-only blog dates are not shifted by the viewer's timezone");
-assert.match(formatBlogDate("2026-03-21", "fa"), /۱۴۰۵/, "Dari blog dates use the Solar Hijri calendar");
-assert.match(formatBlogDate("2026-03-21", "ps"), /۱۴۰۵/, "Pashto blog dates use the Solar Hijri calendar");
-equal(formatCalendarValue(valueToCalendarParts("2026-12-05", "ps", "date"), "ps", "date"), "۱۴ لیندۍ ۱۴۰۵", "Pashto table dates use the date picker's Solar Hijri calendar");
-equal(formatCalendarValue(valueToCalendarParts("2026-12-05", "fa", "date"), "fa", "date"), "۱۴ قوس ۱۴۰۵", "Dari table dates use the date picker's Solar Hijri calendar");
+equal(
+  localBlogDate(new Date("2026-01-01T19:29:59Z")),
+  "2026-01-01",
+  "Kabul day before midnight",
+);
+equal(
+  localBlogDate(new Date("2026-01-01T19:30:00Z")),
+  "2026-01-02",
+  "Kabul day after midnight",
+);
+equal(
+  formatBlogDate("2026-01-02", "en"),
+  "2 January 2026",
+  "Date-only blog dates are not shifted by the viewer's timezone",
+);
+assert.match(
+  formatBlogDate("2026-03-21", "fa"),
+  /۱۴۰۵/,
+  "Dari blog dates use the Solar Hijri calendar",
+);
+assert.match(
+  formatBlogDate("2026-03-21", "ps"),
+  /۱۴۰۵/,
+  "Pashto blog dates use the Solar Hijri calendar",
+);
+equal(
+  formatCalendarValue(
+    valueToCalendarParts("2026-12-05", "ps", "date"),
+    "ps",
+    "date",
+  ),
+  "۱۴ لیندۍ ۱۴۰۵",
+  "Pashto table dates use the date picker's Solar Hijri calendar",
+);
+equal(
+  formatCalendarValue(
+    valueToCalendarParts("2026-12-05", "fa", "date"),
+    "fa",
+    "date",
+  ),
+  "۱۴ قوس ۱۴۰۵",
+  "Dari table dates use the date picker's Solar Hijri calendar",
+);
 
 // Known Nowruz boundaries (not just conversion round-trips).
 equal(
@@ -154,7 +190,7 @@ assert.deepEqual(
     "جوزا",
     "سرطان",
     "اسد",
-    "سنبلهٔ",
+    "سنبله",
     "میزان",
     "عقرب",
     "قوس",

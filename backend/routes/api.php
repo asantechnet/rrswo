@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Api\BlogCategoryController;
 use App\Http\Controllers\Api\BlogPostController;
 use App\Http\Controllers\Api\BrandingController;
+use App\Http\Controllers\Api\DashboardOverviewController;
 use App\Http\Controllers\Api\EmailChangeVerificationController;
 use App\Http\Controllers\Api\EmailConfigurationController;
 use App\Http\Controllers\Api\FooterSettingsController;
@@ -30,6 +31,7 @@ Route::middleware('auth:sanctum')->put('/footer-settings', [FooterSettingsContro
 
 Route::get('/section-settings/{section}', [SectionSettingsController::class, 'show'])->whereIn('section', ['testimonial', 'banner']);
 Route::middleware('auth:sanctum')->group(function (): void {
+    Route::get('/dashboard/overview', DashboardOverviewController::class);
     Route::get('/section-settings/{section}/edit', [SectionSettingsController::class, 'edit'])->whereIn('section', ['testimonial', 'banner']);
     Route::put('/section-settings/{section}', [SectionSettingsController::class, 'update'])->whereIn('section', ['testimonial', 'banner']);
 });

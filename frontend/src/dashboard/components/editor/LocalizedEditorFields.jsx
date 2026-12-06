@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Tooltip from "../../../components/ui/Tooltip";
-import { editorLocales } from "./editorLocales";
+import { editorLanguageNames, editorLocales } from "./editorLocales";
 
 /**
  * Renders every locale panel once and hides inactive panels instead of
@@ -12,7 +13,7 @@ export default function LocalizedEditorFields({
   className = "",
   defaultLocale = "en",
   description = "Choose a language to edit its translated fields.",
-  locales = editorLocales,
+  locales,
   tabLabel = "Editing language",
   errorLocales = [],
   errorLabel = "This language has errors",
@@ -22,6 +23,9 @@ export default function LocalizedEditorFields({
 }) {
   const [activeLocale, setActiveLocale] = useState(defaultLocale);
   const instanceId = useId().replace(/:/g, "");
+  const { i18n } = useTranslation();
+  const names = editorLanguageNames[i18n.resolvedLanguage] ?? editorLanguageNames.en;
+  const displayedLocales = locales ?? editorLocales.map((locale, index) => ({ ...locale, label: names[index] }));
 
   return (
     <section
@@ -42,7 +46,7 @@ export default function LocalizedEditorFields({
             )}
           </div>
           <span className="text-xs font-bold uppercase tracking-wide text-brand-primary">
-            {locales.find((locale) => locale.code === activeLocale)?.label}
+            {displayedLocales.find((locale) => locale.code === activeLocale)?.label}
           </span>
         </div>
         <div
@@ -50,7 +54,7 @@ export default function LocalizedEditorFields({
           className="mt-4 grid w-full max-w-full grid-cols-3 rounded-md border border-border bg-surface-muted p-1"
           role="tablist"
         >
-          {locales.map((locale) => {
+          {displayedLocales.map((locale) => {
             const isActive = activeLocale === locale.code;
             const tabId = `${instanceId}-${locale.code}-tab`;
             const panelId = `${instanceId}-${locale.code}-panel`;
@@ -66,16 +70,16 @@ export default function LocalizedEditorFields({
                   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
                     return;
                   event.preventDefault();
-                  const currentIndex = locales.findIndex(
+                  const currentIndex = displayedLocales.findIndex(
                     (item) => item.code === locale.code,
                   );
                   const offset = (event.key === "ArrowRight" ? 1 : -1) * (dir === "rtl" ? -1 : 1);
                   const nextIndex =
-                    (currentIndex + offset + locales.length) % locales.length;
-                  setActiveLocale(locales[nextIndex].code);
+                    (currentIndex + offset + displayedLocales.length) % displayedLocales.length;
+                  setActiveLocale(displayedLocales[nextIndex].code);
                   document
                     .getElementById(
-                      `${instanceId}-${locales[nextIndex].code}-tab`,
+                      `${instanceId}-${displayedLocales[nextIndex].code}-tab`,
                     )
                     ?.focus();
                 }}
@@ -92,7 +96,7 @@ export default function LocalizedEditorFields({
         </div>
       </div>
 
-      {locales.map((locale) => {
+      {displayedLocales.map((locale) => {
         const isActive = activeLocale === locale.code;
         const tabId = `${instanceId}-${locale.code}-tab`;
         const panelId = `${instanceId}-${locale.code}-panel`;

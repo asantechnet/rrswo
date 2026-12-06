@@ -14,8 +14,7 @@ class PublicBlogController extends Controller
 {
     private function query(string $locale)
     {
-        return BlogPost::query()->where('status', 'published')->whereDate('published_at', '<=', now('Asia/Kabul')->toDateString())
-            ->whereHas('translations', fn ($q) => $q->where('locale', $locale)->whereNotNull('title')->where('title', '!=', '')->whereNotNull('body')->whereNotNull('reading_minutes'))
+        return BlogPost::query()->publiclyEligible($locale)
             ->with(['translations' => fn ($q) => $q->where('locale', $locale), 'category.translations' => fn ($q) => $q->where('locale', $locale), 'featuredMedia']);
     }
 

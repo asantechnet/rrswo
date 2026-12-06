@@ -86,7 +86,7 @@ export default function AboutSettingsPage({ locale }) {
     try {
       const data = await getAboutSettingsForEdit();
       const initial = defaults();
-      reset({ ...initial, translations: data.translations ?? initial.translations, ...Object.fromEntries(sections.map((section) => [`${section}_media_id`, data.media_ids?.[section] ?? null])) });
+      reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(sections.map((section) => [section, Object.fromEntries(Object.entries(initial.translations[language][section]).map(([field, fallback]) => [field, data.translations?.[language]?.[section]?.[field] ?? fallback]))]))])), ...Object.fromEntries(sections.map((section) => [`${section}_media_id`, data.media_ids?.[section] ?? null])) });
       setImages(data.translations ? data.images ?? {} : Object.fromEntries(sections.map((section) => [section, assetUrl(defaultImages[section])])));
       setRemovedImages({});
       setStatus("ready");
@@ -97,7 +97,7 @@ export default function AboutSettingsPage({ locale }) {
     getAboutSettingsForEdit().then((data) => {
       if (!active) return;
       const initial = defaults();
-      reset({ ...initial, translations: data.translations ?? initial.translations, ...Object.fromEntries(sections.map((section) => [`${section}_media_id`, data.media_ids?.[section] ?? null])) });
+      reset({ ...initial, translations: Object.fromEntries(languages.map((language) => [language, Object.fromEntries(sections.map((section) => [section, Object.fromEntries(Object.entries(initial.translations[language][section]).map(([field, fallback]) => [field, data.translations?.[language]?.[section]?.[field] ?? fallback]))]))])), ...Object.fromEntries(sections.map((section) => [`${section}_media_id`, data.media_ids?.[section] ?? null])) });
       setImages(data.translations ? data.images ?? {} : Object.fromEntries(sections.map((section) => [section, assetUrl(defaultImages[section])])));
       setRemovedImages({});
       setStatus("ready");

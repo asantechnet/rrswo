@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   AlertCircle,
   BriefcaseBusiness,
   ChevronLeft,
   FilePenLine,
-  Inbox,
   Languages,
   Megaphone,
   Newspaper,
@@ -20,10 +19,14 @@ import {
   YAxis,
 } from "recharts";
 import { useTranslation } from "react-i18next";
+import { toGregorian, toJalaali } from "jalaali-js";
 import Badge from "../../components/ui/Badge";
 import Skeleton from "../../components/ui/Skeleton";
+import Button from "../../components/ui/Button";
+import { calendarForLocale, formatCalendarValue, valueToCalendarParts } from "../../components/ui/dateUtils";
+import { httpClient } from "../../api/httpClient";
 import { localizedPath } from "../../lib/localizedPath";
-import { getOverviewSnapshot } from "../overview/overviewMockData";
+import { overviewMessages } from "../overview/overviewMessages";
 
 const summaryIcons = {
   drafts: FilePenLine,
@@ -116,7 +119,7 @@ export function DashboardOverviewLoading() {
       <span className="sr-only" role="status">
         {t("dashboard.overviewPage.loading")}
       </span>
-      <div className="flex gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="dashboard-kpi-scroll flex gap-4 overflow-x-auto pb-1">
         {Array.from({ length: 4 }, (_, index) => (
           <article
             className="min-h-28 w-[80%] shrink-0 rounded-md border border-border bg-white p-4 sm:w-[calc((100%-0.75rem)/2)] sm:p-5 lg:w-72 xl:w-auto xl:flex-1"
@@ -184,7 +187,7 @@ export function DashboardOverviewLoading() {
   );
 }
 
-function OverviewState({ icon: Icon, message, role = "status", title }) {
+function OverviewState({ icon: Icon, message, role = "status", title, onRetry, retryLabel }) {
   return (
     <main className="flex min-h-[calc(100dvh-4.75rem)] items-center justify-center p-5 sm:p-8">
       <section
@@ -198,18 +201,19 @@ function OverviewState({ icon: Icon, message, role = "status", title }) {
           {title}
         </h2>
         <p className="mt-2 text-sm leading-6 text-muted">{message}</p>
+        {onRetry && <Button className="mt-4" onClick={onRetry}>{retryLabel}</Button>}
       </section>
     </main>
   );
 }
 
-function SummaryCards({ summaries }) {
+function SummaryCards({ summaries, locale }) {
   const { t } = useTranslation();
 
   return (
     <section
       aria-label={t("dashboard.overviewPage.contentSummary")}
-      className="flex gap-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="dashboard-kpi-scroll flex gap-4 overflow-x-auto pb-1"
     >
       {summaries.map((summary) => {
         const Icon = summaryIcons[summary.id];
@@ -227,7 +231,7 @@ function SummaryCards({ summaries }) {
               </span>
             </div>
             <p className="mt-4 font-heading text-[2.5rem] font-extrabold leading-none tracking-tight text-brand-primary">
-              {summary.value}
+              {summary.id === "publishedActivities" ? 0 : summary.value ?? overviewMessages[locale].unavailable}
             </p>
           </article>
         );
@@ -236,7 +240,7 @@ function SummaryCards({ summaries }) {
   );
 }
 
-function PublishingLegend({ direction }) {
+function PublishingLegend({ direction, locale }) {
   const { t } = useTranslation();
 
   return (
@@ -256,25 +260,48 @@ function PublishingLegend({ direction }) {
           aria-hidden="true"
           className="size-2.5 rounded-sm bg-brand-secondary"
         />
-        {t("dashboard.overviewPage.activities")}
+        {t("dashboard.overviewPage.activities")} · {overviewMessages[locale].unavailable}
       </li>
     </ul>
   );
 }
 
-function PublishingChart({ data, direction }) {
+function PublishingChart({ data, daily, today, direction, locale }) {
   const { t } = useTranslation();
+  const m = overviewMessages[locale];
   const reducedMotion = useReducedMotion();
-  const chartData = data.map((item) => ({
-    ...item,
-    label: t(`dashboard.overviewPage.months.${item.id}`),
-  }));
-  const totals = data.reduce(
+  let chartData;
+  if (locale === "en") {
+    chartData = data.map((item) => ({
+      ...item,
+      label: new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${item.id}-01T12:00:00Z`)),
+    }));
+  } else {
+    const [year, month, day] = today.split("-").map(Number);
+    const current = toJalaali(year, month, day);
+    chartData = Array.from({ length: 6 }, (_, index) => {
+      const monthIndex = current.jy * 12 + current.jm - 1 - (5 - index);
+      const jy = Math.floor(monthIndex / 12);
+      const jm = monthIndex % 12 + 1;
+      const { gy, gm, gd } = toGregorian(jy, jm, 1);
+      const start = `${gy}-${String(gm).padStart(2, "0")}-${String(gd).padStart(2, "0")}`;
+      const nextYear = jm === 12 ? jy + 1 : jy;
+      const nextMonth = jm === 12 ? 1 : jm + 1;
+      const next = toGregorian(nextYear, nextMonth, 1);
+      const end = `${next.gy}-${String(next.gm).padStart(2, "0")}-${String(next.gd).padStart(2, "0")}`;
+      return {
+        id: `${jy}-${jm}`,
+        label: `${calendarForLocale(locale).months[jm - 1]} ${new Intl.NumberFormat(`${locale}-AF`, { useGrouping: false }).format(jy)}`,
+        blogPosts: daily.filter((item) => item.date >= start && item.date < end).reduce((sum, item) => sum + Number(item.total), 0),
+        activities: null,
+      };
+    });
+  }
+  const totals = chartData.reduce(
     (accumulator, item) => ({
-      activities: accumulator.activities + item.activities,
       blogPosts: accumulator.blogPosts + item.blogPosts,
     }),
-    { activities: 0, blogPosts: 0 },
+    { blogPosts: 0 },
   );
 
   return (
@@ -290,7 +317,7 @@ function PublishingChart({ data, direction }) {
           {t("dashboard.overviewPage.publishingTitle")}
         </h2>
         <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
-          {t("dashboard.overviewPage.publishingDescription")}
+          {m.publishingDescription}
         </p>
       </div>
       {chartData.length ? (
@@ -343,9 +370,9 @@ function PublishingChart({ data, direction }) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <PublishingLegend direction={direction} />
+          <PublishingLegend direction={direction} locale={locale} />
           <p className="sr-only">
-            {t("dashboard.overviewPage.chartSummary", totals)}
+            {m.chartSummary.replace("{count}", totals.blogPosts)}
           </p>
           <details className="mt-4 border-t border-border pt-3">
             <summary className="cursor-pointer text-sm font-bold text-brand-primary outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2">
@@ -376,7 +403,7 @@ function PublishingChart({ data, direction }) {
                         {item.label}
                       </th>
                       <td className="px-2 py-2 text-end">{item.blogPosts}</td>
-                      <td className="px-2 py-2 text-end">{item.activities}</td>
+                      <td className="px-2 py-2 text-end">{m.unavailable}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -395,6 +422,7 @@ function PublishingChart({ data, direction }) {
 
 function NeedsAttention({ items, locale }) {
   const { t } = useTranslation();
+  const m = overviewMessages[locale];
 
   return (
     <section
@@ -408,13 +436,13 @@ function NeedsAttention({ items, locale }) {
         {t("dashboard.overviewPage.needsAttention")}
       </h2>
       <p className="mt-1 text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
-        {t("dashboard.overviewPage.needsAttentionDescription")}
+        {m.attentionDescription}
       </p>
-      <ul className="mt-4 divide-y divide-border border-y border-border">
+      <ul aria-label={t("dashboard.overviewPage.needsAttention")} tabIndex={items.length ? 0 : undefined} className="dashboard-attention-scroll mt-4 max-h-64 divide-y divide-border overflow-y-auto border-y border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary sm:max-h-80 xl:max-h-96">
         {items.map((item) => {
-          const Icon = attentionIcons[item.id];
+          const Icon = attentionIcons[item.kind];
           return (
-            <li key={item.id}>
+            <li key={`${item.kind}-${item.id}`}>
               <Link
                 className="group flex min-h-18 items-center gap-3 py-3 outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2"
                 to={dashboardPath(locale, item.path)}
@@ -424,12 +452,12 @@ function NeedsAttention({ items, locale }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-ink transition-colors group-hover:text-brand-primary">
-                    {t(`dashboard.overviewPage.${item.id}Title`)}
+                    <bdi dir="auto" lang={item.titleLocale || undefined}>{item.title || "—"}</bdi>
                   </span>
                   <span className="mt-0.5 block text-xs leading-5 text-slate-400">
-                    {t(`dashboard.overviewPage.${item.id}Context`, {
-                      count: item.count,
-                    })}
+                    {m.types[item.type]} · {m[item.kind]}
+                    {item.deadline && ` · ${formatDate(item.deadline, locale)}`}
+                    {item.missing && ` · ${item.missing.map((language) => m.languages[language]).join(", ")}`}
                   </span>
                 </span>
                 <ChevronLeft
@@ -441,15 +469,14 @@ function NeedsAttention({ items, locale }) {
           );
         })}
       </ul>
-      <p className="mt-4 text-xs leading-5 text-muted">
-        {t("dashboard.overviewPage.placeholderLinkHint")}
-      </p>
+      {!items.length && <p className="mt-4 text-sm text-muted">{m.noAttention}</p>}
     </section>
   );
 }
 
 function RecentContent({ items, locale }) {
   const { t } = useTranslation();
+  const m = overviewMessages[locale];
 
   return (
     <section
@@ -464,7 +491,7 @@ function RecentContent({ items, locale }) {
           {t("dashboard.overviewPage.recentContent")}
         </h2>
         <p className="text-xs leading-5 text-slate-400 sm:text-sm sm:leading-6">
-          {t("dashboard.overviewPage.recentContentDescription")}
+          {m.recentDescription}
         </p>
       </div>
       <ul className="divide-y divide-border">
@@ -477,13 +504,13 @@ function RecentContent({ items, locale }) {
               className="min-w-0 text-sm font-bold text-ink underline decoration-brand-secondary/0 underline-offset-4 transition hover:text-brand-primary hover:decoration-brand-secondary focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2"
               to={dashboardPath(locale, item.path)}
             >
-              {t(`dashboard.overviewPage.recent.${item.id}`)}
+              <bdi dir="auto" lang={item.titleLocale || undefined}>{item.title || "—"}</bdi>
             </Link>
             <p className="flex items-center justify-between gap-3 text-xs text-muted sm:block">
               <span className="font-bold text-ink sm:sr-only">
                 {t("dashboard.overviewPage.type")}
               </span>
-              <span>{t(`dashboard.overviewPage.types.${item.type}`)}</span>
+              <span>{m.types[item.type]}</span>
             </p>
             <p className="flex items-center justify-between gap-3 sm:block">
               <span className="text-xs font-bold text-ink sm:sr-only">
@@ -497,43 +524,46 @@ function RecentContent({ items, locale }) {
               <span className="font-bold text-ink sm:sr-only">
                 {t("dashboard.overviewPage.date")}
               </span>
-              <time dateTime={item.date}>{formatDate(item.date, locale)}</time>
+              <time dateTime={item.date}>{formatCalendarValue(valueToCalendarParts(item.date, locale, "date"), locale, "date")}</time>
             </p>
           </li>
         ))}
       </ul>
+      {!items.length && <p className="px-4 py-4 text-sm text-muted sm:px-5">{m.noRecent}</p>}
     </section>
   );
 }
 
 export default function DashboardOverviewPage({ locale }) {
   const { t } = useTranslation();
-  const [isPreparingMockData, setIsPreparingMockData] = useState(true);
-  const snapshot = isPreparingMockData
-    ? { status: "loading" }
-    : getOverviewSnapshot();
+  const m = overviewMessages[locale] || overviewMessages.en;
+  const [snapshot, setSnapshot] = useState({ status: "loading" });
+  const load = useCallback(async (signal) => {
+    setSnapshot({ status: "loading" });
+    try {
+      const response = await httpClient.get("/dashboard/overview", { params: { locale }, signal });
+      if (!signal?.aborted) setSnapshot({ status: "ready", data: response.data.data });
+    } catch {
+      if (!signal?.aborted) setSnapshot({ status: "error" });
+    }
+  }, [locale]);
 
   useEffect(() => {
-    const timeout = window.setTimeout(() => setIsPreparingMockData(false), 320);
-    return () => window.clearTimeout(timeout);
-  }, []);
+    const controller = new AbortController();
+    queueMicrotask(() => { if (!controller.signal.aborted) void load(controller.signal); });
+    return () => controller.abort();
+  }, [load]);
 
   if (snapshot.status === "loading") return <DashboardOverviewLoading />;
-  if (snapshot.status === "empty")
-    return (
-      <OverviewState
-        icon={Inbox}
-        message={t("dashboard.overviewPage.emptyDescription")}
-        title={t("dashboard.overviewPage.emptyTitle")}
-      />
-    );
   if (snapshot.status === "error")
     return (
       <OverviewState
         icon={AlertCircle}
-        message={t("dashboard.overviewPage.errorDescription")}
+        message={m.errorDescription}
         role="alert"
         title={t("dashboard.overviewPage.errorTitle")}
+        retryLabel={m.retry}
+        onRetry={() => void load()}
       />
     );
 
@@ -541,11 +571,14 @@ export default function DashboardOverviewPage({ locale }) {
 
   return (
     <main className="space-y-5 p-4 lg:p-6">
-      <SummaryCards summaries={data.summaries} />
+      <SummaryCards summaries={data.summaries} locale={locale} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(18rem,0.9fr)]">
         <PublishingChart
           data={data.publishing}
+          daily={data.publishingDaily}
+          today={data.today}
           direction={locale === "en" ? "ltr" : "rtl"}
+          locale={locale}
         />
         <NeedsAttention items={data.attention} locale={locale} />
       </div>
