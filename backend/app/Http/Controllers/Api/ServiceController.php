@@ -30,7 +30,7 @@ class ServiceController extends Controller
         return response()->json(['data' => $services->map(fn ($service) => [
             'id' => $service->id,
             'icon' => $service->icon,
-            'translation' => $service->translations->first()?->only(['title', 'description', 'focus']),
+            'translation' => $service->translations->first()?->only(['title', 'description']),
         ])]);
     }
 

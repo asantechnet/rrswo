@@ -31,6 +31,7 @@ class UpdateBrandingRequest extends FormRequest
         return [
             'primary_color' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'secondary_color' => ['required', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'show_donate_button' => ['sometimes', 'boolean'],
             'dark_logo' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'white_logo' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             // PNG is the recommended format. ICO is retained for legacy

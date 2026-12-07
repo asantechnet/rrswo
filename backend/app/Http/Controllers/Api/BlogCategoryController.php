@@ -25,6 +25,13 @@ class BlogCategoryController extends Controller
         return $this->save($request, $blogCategory);
     }
 
+    public function destroy(BlogCategory $blogCategory)
+    {
+        $blogCategory->delete();
+
+        return response()->noContent();
+    }
+
     private function save(Request $request, BlogCategory $category)
     {
         $input = $request->validate([

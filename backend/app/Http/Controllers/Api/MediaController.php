@@ -11,6 +11,7 @@ use App\Models\BannerSetting;
 use App\Models\BlogPost;
 use App\Models\BrandingSetting;
 use App\Models\HomeHeroSetting;
+use App\Models\InformationEntry;
 use App\Models\MediaItem;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -123,6 +124,9 @@ class MediaController extends Controller
         }
         if (BlogPost::query()->where('featured_media_id', $media->id)->exists()) {
             $usage[] = 'blog.featured_image';
+        }
+        if (InformationEntry::query()->where('media_id', $media->id)->exists()) {
+            $usage[] = 'success_story.image';
         }
         foreach (['home', 'overview', 'approach'] as $section) {
             if (AboutSetting::query()->where("{$section}_media_id", $media->id)->exists()) {

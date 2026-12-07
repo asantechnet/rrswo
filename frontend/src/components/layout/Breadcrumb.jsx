@@ -35,6 +35,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory }
                 {t("navigation.home")}
               </Link>
             </li>
+            {page.parent === "about" && <li className="inline-flex items-center gap-2"><ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" /><Link className="transition hover:text-white" to={localizedPath(locale, "about-us")}>{t("navigation.about")}</Link></li>}
             {detailTitle && <li className="inline-flex items-center gap-2"><ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" /><Link className="transition hover:text-white" to={pagePath}>{t(`navigation.${page.key}`)}</Link></li>}
             <li className="inline-flex items-center gap-2" aria-current="page">
               <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />

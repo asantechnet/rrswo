@@ -17,6 +17,7 @@ import Tooltip from "../../components/ui/Tooltip";
 import { formatCalendarValue, valueToCalendarParts } from "../../components/ui/dateUtils";
 import { localizedPath } from "../../lib/localizedPath";
 import EditorPage from "../components/editor/EditorPage";
+import { categoryMessages } from "../components/categoryMessages";
 import { deletePost, listCategories, listPosts } from "../blog/blogApi";
 import { blogMessages } from "../blog/blogMessages";
 
@@ -64,7 +65,7 @@ export default function BlogListPage({ locale }) {
         <span className="min-w-0 truncate">{shortTitle}</span>
       </Link>;
     } },
-    { accessorKey: "category", header: m.category, enableSorting: false, cell: ({ row }) => row.original.category?.names?.[locale] || row.original.category?.names?.en || "—" },
+    { accessorKey: "category", header: m.category, enableSorting: false, cell: ({ row }) => row.original.category?.names?.[locale] || row.original.category?.names?.en || categoryMessages[locale].unavailable },
     { accessorKey: "status", header: m.status, enableSorting: false, cell: ({ row }) => <Badge variant={row.original.status === "published" ? "success" : "warning"}>{m[row.original.status]}</Badge> },
     { accessorKey: "published_at", header: m.date, enableSorting: false, cell: ({ row }) => {
       const date = row.original.published_at;

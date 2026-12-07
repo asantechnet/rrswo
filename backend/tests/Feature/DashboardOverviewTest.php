@@ -39,7 +39,7 @@ class DashboardOverviewTest extends TestCase
         $project = Project::create(['reference' => 'P1', 'start_date' => '2026-01-01', 'end_date' => '2026-12-31', 'project_status' => 'ongoing', 'publication_status' => 'draft']);
         $project->translations()->create(['locale' => 'en', 'title' => 'Draft project', 'donor' => 'Donor']);
         $service = Service::create(['icon' => 'Heart']);
-        $service->translations()->create(['locale' => 'en', 'title' => 'Service', 'description' => 'Description', 'focus' => 'Focus']);
+        $service->translations()->create(['locale' => 'en', 'title' => 'Service', 'description' => 'Description']);
         foreach (['2026-12-05', '2026-12-06', '2026-12-13', '2026-12-14'] as $i => $date) {
             $job = Vacancy::create(['slug' => 'job-'.$i, 'status' => 'published', 'closing_date' => $date]);
             $job->translations()->create(['locale' => 'en', 'title' => 'Job '.$i, 'summary' => 'Summary', 'description' => ['type' => 'doc'], 'department' => 'Team', 'employment_type' => 'Full time', 'location' => 'Kabul']);

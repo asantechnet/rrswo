@@ -1,12 +1,14 @@
 export const messages = {
   en: {
+    donate: "Donate",
     navigation: {
+      policies: "Policies", reports: "Reports", successStory: "Success Stories",
       more: "More", ourMission: "Our Mission", ourVision: "Our Vision",
       projects: "Projects", ongoingProjects: "Ongoing Projects", completedProjects: "Completed Projects",
       home: "Home",
       about: "About Us",
       services: "Services",
-      activities: "Activities",
+      activities: "Programs",
       blog: "Media",
       jobs: "Jobs",
       contact: "Contact",
@@ -37,7 +39,7 @@ export const messages = {
     pages: {
       about: { title: "About Us" },
       services: { title: "Our services" },
-      activities: { title: "Activities" },
+      activities: { title: "Programs" },
       blog: { title: "News and stories" },
       jobs: { title: "Jobs" },
       contact: { title: "Contact us" },
@@ -89,13 +91,15 @@ export const messages = {
     notFound: "The page you are looking for is not available.",
   },
   fa: {
+    donate: "کمک مالی",
     navigation: {
+      policies: "پالیسی‌ها", reports: "گزارش‌ها", successStory: "داستان‌های موفقیت",
       more: "بیشتر", ourMission: "ماموریت ما", ourVision: "چشم‌انداز ما",
       projects: "پروژه‌ها", ongoingProjects: "پروژه‌های جاری", completedProjects: "پروژه‌های تکمیل‌شده",
       home: "خانه",
       about: "درباره ما",
       services: "خدمات",
-      activities: "فعالیت‌ها",
+      activities: "برنامه‌ها",
       blog: "رسانه",
       jobs: "فرصت‌های کاری",
       contact: "تماس",
@@ -121,7 +125,7 @@ export const messages = {
     pages: {
       about: { title: "درباره ما" },
       services: { title: "خدمات ما" },
-      activities: { title: "فعالیت‌ها" },
+      activities: { title: "برنامه‌ها" },
       blog: { title: "خبرها و داستان‌ها" },
       jobs: { title: "فرصت‌های کاری" },
       contact: { title: "تماس با ما" },
@@ -174,13 +178,15 @@ export const messages = {
     notFound: "صفحهٔ مورد نظر در دسترس نیست.",
   },
   ps: {
+    donate: "مرسته",
     navigation: {
+      policies: "پالیسۍ", reports: "راپورونه", successStory: "د بریا کیسې",
       more: "نور", ourMission: "زموږ ماموریت", ourVision: "زموږ لیدلوری",
       projects: "پروژې", ongoingProjects: "روانې پروژې", completedProjects: "بشپړې شوې پروژې",
       home: "کور",
       about: "زموږ په اړه",
       services: "خدمتونه",
-      activities: "فعالیتونه",
+      activities: "پروګرامونه",
       blog: "رسنۍ",
       jobs: "د کار فرصتونه",
       contact: "اړیکه",
@@ -206,7 +212,7 @@ export const messages = {
     pages: {
       about: { title: "زموږ په اړه" },
       services: { title: "زموږ خدمتونه" },
-      activities: { title: "فعالیتونه" },
+      activities: { title: "پروګرامونه" },
       blog: { title: "خبرونه او کیسې" },
       jobs: { title: "د کار فرصتونه" },
       contact: { title: "له موږ سره اړیکه" },

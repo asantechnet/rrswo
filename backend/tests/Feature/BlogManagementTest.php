@@ -39,6 +39,7 @@ class BlogManagementTest extends TestCase
         $this->getJson('/api/blog-posts')->assertUnauthorized();
         $this->postJson('/api/blog-posts', $this->payload())->assertUnauthorized();
         $this->getJson('/api/blog-categories')->assertUnauthorized();
+        $this->deleteJson('/api/blog-categories/1')->assertUnauthorized();
     }
 
     public function test_generated_slugs_are_unique_and_stable(): void
@@ -76,6 +77,13 @@ class BlogManagementTest extends TestCase
         $user->update(['name' => 'Updated name']);
         $this->getJson('/api/blog-posts/'.$id)->assertOk()->assertJsonPath('data.author', 'Updated name');
         $this->deleteJson('/api/media/'.$media->id)->assertStatus(409);
+        $this->deleteJson('/api/blog-categories/'.$category->id)->assertNoContent();
+        $this->assertDatabaseHas('blog_posts', ['id' => $id, 'blog_category_id' => null]);
+        $this->getJson('/api/public/blog-posts/what-is-human-rights?locale=en')->assertOk()->assertJsonPath('data.category', null);
+        $this->assertDatabaseHas('media_items', ['id' => $media->id]);
+        $category = BlogCategory::create(['slug' => 'replacement']);
+        $category->translations()->create(['locale' => 'en', 'name' => 'Replacement']);
+        $payload['blog_category_id'] = $category->id;
         $partial = $payload;
         $partial['translations']['fa'] = ['title' => 'عنوان'];
         $this->putJson('/api/blog-posts/'.$id, $partial)->assertUnprocessable()->assertJsonValidationErrors('translations.fa.body');

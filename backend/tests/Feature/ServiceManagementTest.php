@@ -15,15 +15,15 @@ class ServiceManagementTest extends TestCase
 
     private function payload(): array
     {
-        return ['icon' => 'education', 'translations' => ['en' => ['title' => 'Learning', 'description' => 'Description', 'focus' => 'Focus'], 'fa' => ['title' => '', 'description' => '', 'focus' => ''], 'ps' => ['title' => '', 'description' => '', 'focus' => '']]];
+        return ['icon' => 'education', 'translations' => ['en' => ['title' => 'Learning', 'description' => 'Description'], 'fa' => ['title' => '', 'description' => ''], 'ps' => ['title' => '', 'description' => '']]];
     }
 
     public function test_service_character_limits_are_applied_to_all_translations(): void
     {
         $this->actingAs(User::factory()->create());
-        foreach (['title' => 60, 'description' => 180, 'focus' => 120] as $field => $limit) {
+        foreach (['title' => 60, 'description' => 180] as $field => $limit) {
             $payload = $this->payload();
-            $payload['translations']['fa'] = ['title' => 'عنوان', 'description' => 'عنوان', 'focus' => 'عنوان'];
+            $payload['translations']['fa'] = ['title' => 'عنوان', 'description' => 'عنوان'];
             $payload['translations']['fa'][$field] = str_repeat('ب', $limit - 1).'😀';
             $this->postJson('/api/services', $payload)->assertCreated();
             $payload['translations']['fa'][$field] .= '😀';
@@ -61,12 +61,12 @@ class ServiceManagementTest extends TestCase
         $this->postJson('/api/services', $payload)->assertUnprocessable()->assertJsonValidationErrors('translations');
         $payload = $this->payload();
         $payload['translations']['fa']['title'] = 'عنوان';
-        $this->putJson('/api/services/'.$id, $payload)->assertUnprocessable()->assertJsonValidationErrors(['translations.fa.description', 'translations.fa.focus']);
-        $payload['translations']['fa'] = ['title' => 'عنوان', 'description' => 'توضیح', 'focus' => 'تمرکز'];
+        $this->putJson('/api/services/'.$id, $payload)->assertUnprocessable()->assertJsonValidationErrors(['translations.fa.description']);
+        $payload['translations']['fa'] = ['title' => 'عنوان', 'description' => 'توضیح'];
         $this->putJson('/api/services/'.$id, $payload)->assertOk()->assertJsonPath('data.translations.fa.title', 'عنوان');
         $this->getJson('/api/services?search=عنوان&per_page=1')->assertOk()->assertJsonCount(1, 'data');
         $this->getJson('/api/services/'.$id)->assertOk()->assertJsonPath('data.created_at', '2026-12-06')->assertJsonMissingPath('data.sort_order');
-        $payload['translations']['fa'] = ['title' => '', 'description' => '', 'focus' => ''];
+        $payload['translations']['fa'] = ['title' => '', 'description' => ''];
         $this->putJson('/api/services/'.$id, $payload)->assertOk()->assertJsonMissingPath('data.translations.fa');
         $this->deleteJson('/api/services/'.$id)->assertNoContent();
         $this->assertDatabaseMissing('services', ['id' => $id]);
@@ -80,7 +80,7 @@ class ServiceManagementTest extends TestCase
         $id = $this->postJson('/api/services', $first)->json('data.id');
         $second = $this->payload();
         $second['translations']['en']['title'] = 'Second';
-        $second['translations']['fa'] = ['title' => 'عنوان', 'description' => 'توضیح', 'focus' => 'تمرکز'];
+        $second['translations']['fa'] = ['title' => 'عنوان', 'description' => 'توضیح'];
         $this->postJson('/api/services', $second)->assertCreated();
         $third = $this->payload();
         $third['translations']['en']['title'] = 'Third';

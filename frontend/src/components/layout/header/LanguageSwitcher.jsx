@@ -30,7 +30,6 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
 
   const currentLanguage = {
     code: locale,
-    label: t(`languages.${locale}`),
     flag: localeMetadata[locale].flag,
   };
   const triggerColor = light
@@ -54,7 +53,6 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
           aria-label=""
           className="size-6 rounded-full object-cover lg:size-5"
         />
-        <span className="hidden lg:inline">{currentLanguage.label}</span>
         <ChevronDown className={`size-3.5 transition-transform lg:size-4 ${isOpen ? "rotate-180" : ""}`} />
       </Button>
 
@@ -71,11 +69,12 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
             <Button
               key={language}
               role="menuitem"
+              aria-label={t(`languages.${language}`)}
               onClick={() => {
                 setIsOpen(false);
                 onNavigate(localizedPath(language, slug));
               }}
-              className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-start text-sm font-semibold transition lg:gap-3 lg:py-3 lg:text-base ${
+              className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-start text-sm font-semibold transition ${
                 isCurrent
                   ? "bg-brand-primary text-white"
                   : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"
@@ -89,7 +88,7 @@ export default function LanguageSwitcher({ compact = false, locale, slug, onNavi
                 aria-label=""
                 className="size-4 rounded-full object-cover lg:size-[1.125rem]"
               />
-              <span className="flex-1">{t(`languages.${language}`)}</span>
+              <span>{t(`languages.${language}`)}</span>
             </Button>
           );
         })}

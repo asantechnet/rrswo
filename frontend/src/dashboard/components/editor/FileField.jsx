@@ -77,6 +77,7 @@ function FilePickerControl({
   previewAreaClassName = "",
   previewImageClassName = "",
   previewObjectFit = "object-cover",
+  showFileNameOnly = false,
   required,
   value,
   variant = "compactPreview",
@@ -208,7 +209,9 @@ function FilePickerControl({
               disabled && "cursor-not-allowed opacity-55",
             )}
           >
-            {canDisplayImage ? (
+            {showFileNameOnly && displayedFile && !displayedImage ? (
+              <span className="max-w-full truncate text-sm font-bold text-ink" title={displayName}>{displayName}</span>
+            ) : canDisplayImage ? (
               <img
                 alt={
                   displayName
@@ -236,6 +239,7 @@ function FilePickerControl({
                     ? (chooseMediaLabel ?? displayMessages.chooseMedia)
                     : ariaLabel}
                 </span>
+                {displayedFile && displayName && !displayedImage && <span className="mt-1 max-w-full truncate text-xs text-muted">{displayName}</span>}
                 {helpText && (
                   <span className="field-help mt-1 max-w-sm text-xs leading-5 text-slate-400">
                     {helpText}

@@ -21,7 +21,7 @@ import { editorLocales } from "../components/editor/editorLocales";
 import useUnsavedChangesWarning from "../components/editor/useUnsavedChangesWarning";
 import { serviceMessages } from "./serviceMessages";
 
-const emptyTranslation = () => ({ title: "", description: "", focus: "" });
+const emptyTranslation = () => ({ title: "", description: "" });
 const emptyForm = () => ({ icon: "education", translations: { en: emptyTranslation(), fa: emptyTranslation(), ps: emptyTranslation() } });
 
 export function ServiceEditorSkeleton({ m, dir, isNew = false }) {
@@ -32,7 +32,7 @@ export function ServiceEditorSkeleton({ m, dir, isNew = false }) {
         <div className="border-b border-border pb-4"><div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"><div className="space-y-1"><Skeleton className="h-6 w-28" /><Skeleton className="h-5 w-64 max-w-full" /></div><Skeleton className="h-4 w-16" /></div>
           <div className="mt-4 grid grid-cols-3 rounded-md border border-border bg-surface-muted p-1">{[0, 1, 2].map((index) => <div className="grid min-h-10 place-items-center px-2" key={index}><Skeleton className="h-4 w-16 max-w-full" /></div>)}</div>
         </div>
-        <div className="grid grid-cols-1 gap-4 pt-5 sm:grid-cols-12"><div className="sm:col-span-6">{field()}</div><div className="sm:col-span-6">{field()}</div><div className="sm:col-span-12">{field("h-28")}</div><div className="sm:col-span-12">{field("h-28")}</div></div>
+        <div className="grid grid-cols-1 gap-4 pt-5 sm:grid-cols-12"><div className="sm:col-span-6">{field()}</div><div className="sm:col-span-6">{field()}</div><div className="sm:col-span-12">{field("h-28")}</div></div>
       </section>
       <div className="flex justify-end gap-2"><Skeleton className="h-10 w-20" /><Skeleton className="h-10 w-28" /></div>
     </div>
@@ -42,7 +42,7 @@ export function ServiceEditorSkeleton({ m, dir, isNew = false }) {
 export default function ServiceEditorPage({ locale, id }) {
   const m = serviceMessages[locale] ?? serviceMessages.en;
   const lengthMessages = heroMessages[locale] ?? heroMessages.en;
-  const limits = { title: 60, description: 180, focus: 120 };
+  const limits = { title: 60, description: 180 };
   const dir = locale === "en" ? "ltr" : "rtl";
   const navigate = useNavigate();
   const [values, setValues] = useState(emptyForm);
@@ -70,7 +70,7 @@ export default function ServiceEditorPage({ locale, id }) {
     for (const lang of ["en", "fa", "ps"]) {
       const entry = values.translations[lang];
       if (lang === "en" || Object.values(entry).some((value) => value.trim())) {
-        for (const field of ["title", "description", "focus"]) {
+        for (const field of ["title", "description"]) {
           if (!entry[field].trim()) nextErrors[`translations.${lang}.${field}`] = m.validation;
           else if (contentLength(entry[field]) > limits[field]) nextErrors[`translations.${lang}.${field}`] = lengthMessages.tooLong;
         }
@@ -92,7 +92,7 @@ export default function ServiceEditorPage({ locale, id }) {
         {({ locale: lang, direction }) => <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
           <div className="sm:col-span-6"><Field label={m.titleField} required={lang === "en"} helpTextSize="counter" helpText={`${contentLength(values.translations[lang].title)} / ${limits.title} ${lengthMessages.count}`} error={errors[`translations.${lang}.title`]}><Input dir={direction} value={values.translations[lang].title} onChange={(event) => updateTranslation(lang, "title", event.target.value)} /></Field></div>
           <div className="sm:col-span-6"><Field label={m.icon} error={errors.icon}><IconPicker value={values.icon} onChange={(value) => update("icon", value)} icons={serviceIcons} labels={serviceIconLabels} names={Object.fromEntries(Object.entries(serviceIconNames).map(([key, translations]) => [key, translations[locale] ?? translations.en]))} searchLabel={m.iconSearch} emptyLabel={m.iconEmpty} label={m.icon} dir={dir} /></Field></div>
-          {[["description", m.descriptionField], ["focus", m.focus]].map(([key, label]) => <div key={key} className="sm:col-span-12"><Field label={label} required={lang === "en"} helpTextSize="counter" helpText={`${contentLength(values.translations[lang][key])} / ${limits[key]} ${lengthMessages.count}`} error={errors[`translations.${lang}.${key}`]}><Textarea dir={direction} rows={4} value={values.translations[lang][key]} onChange={(event) => updateTranslation(lang, key, event.target.value)} /></Field></div>)}
+          {[["description", m.descriptionField]].map(([key, label]) => <div key={key} className="sm:col-span-12"><Field label={label} required={lang === "en"} helpTextSize="counter" helpText={`${contentLength(values.translations[lang][key])} / ${limits[key]} ${lengthMessages.count}`} error={errors[`translations.${lang}.${key}`]}><Textarea dir={direction} rows={4} value={values.translations[lang][key]} onChange={(event) => updateTranslation(lang, key, event.target.value)} /></Field></div>)}
         </div>}
       </LocalizedEditorFields>
       <EditorActions onCancel={() => navigate(localizedPath(locale, "dashboard/services"))} cancelLabel={m.cancel} isSaving={saving} saveLabel={m.save} savingLabel={m.saving} />

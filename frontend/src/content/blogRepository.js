@@ -1,8 +1,9 @@
 import { httpClient } from "../api/httpClient";
+import { categoryMessages } from "../dashboard/components/categoryMessages";
 
 function mapPost(post, locale) {
   return { id: post.id, slug: post.slug, image: post.image, publishedAt: post.published_at,
-    content: { [locale]: { title: post.title, imageAlt: post.title || "", category: post.category,
+    content: { [locale]: { title: post.title, imageAlt: post.title || "", category: post.category || categoryMessages[locale].unavailable,
       excerpt: post.excerpt, body: post.body, author: post.author, readMinutes: post.reading_minutes } } };
 }
 

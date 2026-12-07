@@ -18,7 +18,8 @@ export default function PublicLayout({ locale, slug, children, hideChrome = fals
   }, [i18n, locale]);
 
   useEffect(() => {
-    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    if (hash === "#services" && !slug) document.getElementById("services")?.scrollIntoView();
+    else if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [locale, slug, hash]);
 
   return (

@@ -11,6 +11,7 @@ import { useAuth } from "../../auth/authContext";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import Skeleton from "../../components/ui/Skeleton";
+import Switch from "../../components/ui/Switch";
 import EditorPage from "../components/editor/EditorPage";
 import EditorSection from "../components/editor/EditorSection";
 import FileFieldController from "../components/editor/FileFieldController";
@@ -30,6 +31,7 @@ function formValues(branding) {
   return {
     primaryColor: branding.primaryColor,
     secondaryColor: branding.secondaryColor,
+    showDonateButton: branding.showDonateButton,
     darkLogo: emptyAssetValue(),
     whiteLogo: emptyAssetValue(),
     favicon: emptyAssetValue(),
@@ -99,6 +101,10 @@ export function BrandingSettingsLoading({ messages }) {
           </div>
         </section>
         <section className="rounded-lg border border-border bg-white p-4 shadow-card sm:p-6">
+          <div className="border-b border-border pb-4"><Skeleton className="h-5 w-36" /></div>
+          <div className="flex items-center justify-between gap-5 pt-5"><div className="space-y-2"><Skeleton className="h-4 w-36" /><Skeleton className="h-3 w-40" /></div><Skeleton className="h-6 w-11 rounded-full" /></div>
+        </section>
+        <section className="rounded-lg border border-border bg-white p-4 shadow-card sm:p-6">
           <Skeleton className="h-5 w-44" />
           <Skeleton className="mt-2 h-4 w-full max-w-xl" />
           <div className="mt-5 grid gap-5 lg:grid-cols-3">
@@ -138,6 +144,7 @@ export default function BrandingSettingsPage({ locale }) {
   const schema = useMemo(() => z.object({
     primaryColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/, messages.hexInvalid),
     secondaryColor: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/, messages.hexInvalid),
+    showDonateButton: z.boolean(),
     darkLogo: z.object({ file: z.instanceof(File).nullable(), media: z.any().nullable(), removeExisting: z.boolean() }),
     whiteLogo: z.object({ file: z.instanceof(File).nullable(), media: z.any().nullable(), removeExisting: z.boolean() }),
     favicon: z.object({ file: z.instanceof(File).nullable(), media: z.any().nullable(), removeExisting: z.boolean() }),
@@ -156,6 +163,7 @@ export default function BrandingSettingsPage({ locale }) {
   });
   const primaryColor = useWatch({ control, name: "primaryColor" });
   const secondaryColor = useWatch({ control, name: "secondaryColor" });
+  const showDonateButton = useWatch({ control, name: "showDonateButton" });
   const [pickerTarget, setPickerTarget] = useState(null);
   const media = mediaMessages[locale] ?? mediaMessages.en;
 
@@ -179,6 +187,7 @@ export default function BrandingSettingsPage({ locale }) {
         removeFavicon: values.favicon.removeExisting,
         removeWhiteLogo: values.whiteLogo.removeExisting,
         secondaryColor: values.secondaryColor.trim(),
+        showDonateButton: values.showDonateButton,
         whiteLogo: values.whiteLogo.file,
         whiteLogoMediaId: values.whiteLogo.media?.id,
       });
@@ -245,6 +254,13 @@ export default function BrandingSettingsPage({ locale }) {
           <div className="grid gap-5 md:grid-cols-2">
             <ColorField error={errors.primaryColor?.message} label={messages.primaryColor} messages={messages} name="primaryColor" register={register} setValue={setValue} value={primaryColor} />
             <ColorField error={errors.secondaryColor?.message} label={messages.secondaryColor} messages={messages} name="secondaryColor" register={register} setValue={setValue} value={secondaryColor} />
+          </div>
+        </EditorSection>
+
+        <EditorSection title={messages.websiteOptions}>
+          <div className="flex items-center justify-between gap-5">
+            <div><label className="text-sm font-bold text-ink" htmlFor="show-donate-button">{messages.showDonateButton}</label><p className="mt-1 text-xs leading-5 text-slate-400">{messages.donateHelp}</p></div>
+            <Switch id="show-donate-button" checked={showDonateButton} disabled={isSubmitting} onCheckedChange={(checked) => setValue("showDonateButton", checked, { shouldDirty: true })} />
           </div>
         </EditorSection>
 

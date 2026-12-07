@@ -22,6 +22,7 @@ export default function useMediaLibrary({ enabled = true, perPage = 24 } = {}) {
 
     const request = ++requestId.current;
     setStatus("loading");
+    setIsLoadingMore(false);
     setLoadMoreError(false);
 
     try {
@@ -35,6 +36,30 @@ export default function useMediaLibrary({ enabled = true, perPage = 24 } = {}) {
       if (request === requestId.current) setStatus("error");
     }
   }, [enabled, perPage, search]);
+
+  const refreshLoaded = useCallback(async (extra = 0) => {
+    const request = ++requestId.current;
+    setIsLoadingMore(false);
+    setLoadMoreError(false);
+    const target = Math.max(page, Math.ceil((items.length + extra) / perPage), 1);
+    try {
+      let all = [];
+      let response;
+      let current = 1;
+      do {
+        response = await getMedia({ page: current, perPage, search });
+        all = appendUnique(all, response.items);
+        current += 1;
+      } while (current <= target && current <= response.meta.last_page);
+      if (request !== requestId.current) return;
+      setItems(all);
+      setMeta(response.meta);
+      setPage(current - 1);
+      setStatus("ready");
+    } catch {
+      if (request === requestId.current) setStatus("error");
+    }
+  }, [items.length, page, perPage, search]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => { void load(); }, 0);
@@ -96,6 +121,7 @@ export default function useMediaLibrary({ enabled = true, perPage = 24 } = {}) {
     loadMore,
     loadMoreError,
     meta,
+    refreshLoaded,
     search,
     status,
     updateSearch,

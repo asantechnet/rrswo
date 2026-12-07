@@ -14,3 +14,5 @@ export async function saveCategory(id, values) {
   const response = id ? await httpClient.put(`/blog-categories/${id}`, values) : await httpClient.post("/blog-categories", values);
   return response.data;
 }
+
+export async function deleteCategory(id) { await ensureCsrfCookie(); await httpClient.delete(`/blog-categories/${id}`); }

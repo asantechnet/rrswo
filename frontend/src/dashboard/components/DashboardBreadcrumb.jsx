@@ -6,6 +6,7 @@ import { dashboardNavigation } from "../dashboardNavigation";
 import { blogMessages } from "../blog/blogMessages";
 import { jobMessages } from "../pages/jobMessages";
 import { serviceMessages } from "../pages/serviceMessages";
+import { informationMessages } from "../../content/informationMessages";
 
 function navigationItemFor(path) {
   for (const item of dashboardNavigation) {
@@ -40,7 +41,10 @@ export default function DashboardBreadcrumb({ locale, path = "" }) {
       label: t("dashboard.dashboard"),
       key: "dashboard",
     },
-    ...(segments[0] === "blog" && (segments[1] === "new" || (segments.length === 3 && segments[2] === "edit")) ? [
+    ...(["policies", "reports", "success-story"].includes(segments[0]) && (segments[1] === "new" || (segments.length === 3 && segments[2] === "edit")) ? [
+      { href: localizedPath(locale, `dashboard/${segments[0]}`), label: informationMessages[locale][segments[0]], key: segments[0] },
+      { label: segments[1] === "new" ? informationMessages[locale].add : informationMessages[locale].edit, key: "editor" },
+    ] : segments[0] === "blog" && (segments[1] === "new" || (segments.length === 3 && segments[2] === "edit")) ? [
       { href: localizedPath(locale, "dashboard/blog"), label: t("dashboard.blog"), key: "blog" },
       { label: segments[1] === "new" ? blogMessages[locale].breadcrumbNew : blogMessages[locale].edit, key: "editor" },
     ] : segments[0] === "services" && (segments[1] === "new" || (segments.length === 3 && segments[2] === "edit")) ? [

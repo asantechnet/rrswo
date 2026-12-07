@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { CircleHelp, HeartHandshake } from "lucide-react";
 import { serviceIcons } from "./serviceIcons";
 import { servicesContent } from "../../content/servicesContent";
@@ -7,12 +8,13 @@ import { serviceStateMessages } from "./serviceStateMessages";
 import { displayedServices, serviceNumber } from "./serviceDisplay";
 
 export default function ServicesSection({ locale }) {
+  const [expanded, setExpanded] = useState(false);
   const content = servicesContent[locale] ?? servicesContent.en;
   const { data, loading, error, retry } = useServices(locale);
   const messages = serviceStateMessages[locale] ?? serviceStateMessages.en;
 
   return (
-    <section aria-labelledby="services-overview-title" className="overflow-hidden bg-surface-muted px-5 py-18 sm:px-8 sm:py-24 lg:py-30">
+    <section id="services" aria-labelledby="services-overview-title" className="scroll-mt-[4.75rem] lg:scroll-mt-[5.5rem] overflow-hidden bg-surface-muted px-5 py-18 sm:px-8 sm:py-24 lg:py-30">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><HeartHandshake aria-hidden="true" className="size-5" strokeWidth={2} />{content.homeEyebrow}</p>
@@ -22,7 +24,7 @@ export default function ServicesSection({ locale }) {
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
-          {loading ? <ServiceSkeletons label={messages.loading} /> : error || !data.length ? <ServiceState error={error} retry={retry} messages={messages} /> : displayedServices(data, true).map((service, index) => {
+          {loading ? <ServiceSkeletons label={messages.loading} /> : error || !data.length ? <ServiceState error={error} retry={retry} messages={messages} /> : displayedServices(data, !expanded).map((service, index) => {
             const Icon = serviceIcons[service.icon] || CircleHelp;
 
             return (
@@ -40,6 +42,7 @@ export default function ServicesSection({ locale }) {
             );
           })}
         </div>
+        {!loading && !error && data.length > 6 && !expanded && <div className="mt-10 flex justify-center"><button type="button" className="rounded-md bg-brand-primary px-6 py-3 font-bold text-white transition hover:bg-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary" onClick={() => setExpanded(true)}>{content.seeMore}</button></div>}
       </div>
     </section>
   );

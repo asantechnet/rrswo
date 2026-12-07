@@ -19,15 +19,13 @@ class SaveServiceRequest extends FormRequest
         return [
             'icon' => ['required', Rule::in(self::ICONS)],
             'translations' => ['required', 'array:en,fa,ps'],
-            'translations.en' => ['required', 'array:title,description,focus'],
-            'translations.fa' => ['nullable', 'array:title,description,focus'],
-            'translations.ps' => ['nullable', 'array:title,description,focus'],
+            'translations.en' => ['required', 'array:title,description'],
+            'translations.fa' => ['nullable', 'array:title,description'],
+            'translations.ps' => ['nullable', 'array:title,description'],
             'translations.en.title' => ['required', 'string', 'max:60'],
             'translations.en.description' => ['required', 'string', 'max:180'],
-            'translations.en.focus' => ['required', 'string', 'max:120'],
             'translations.*.title' => ['nullable', 'string', 'max:60'],
             'translations.*.description' => ['nullable', 'string', 'max:180'],
-            'translations.*.focus' => ['nullable', 'string', 'max:120'],
         ];
     }
 
@@ -39,7 +37,7 @@ class SaveServiceRequest extends FormRequest
                 if (! is_array($entry) || ! collect($entry)->contains(fn ($value) => is_string($value) && trim($value) !== '')) {
                     continue;
                 }
-                foreach (['title', 'description', 'focus'] as $field) {
+                foreach (['title', 'description'] as $field) {
                     if (! is_string($entry[$field] ?? null) || trim($entry[$field]) === '') {
                         $validator->errors()->add("translations.$locale.$field", 'Complete all fields in this translation.');
                     }

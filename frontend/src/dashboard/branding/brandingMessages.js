@@ -1,5 +1,6 @@
 export const brandingMessages = {
   en: {
+    websiteOptions: "Website options", showDonateButton: "Show Donate button", donateHelp: "Links to Contact Us.",
     title: "Branding",
     description: "Manage shared colors, logos, and browser icon.",
     loading: "Loading saved branding",
@@ -46,6 +47,7 @@ export const brandingMessages = {
     unsaved: "You have unsaved branding changes. Your browser will warn before you close or refresh this page.",
   },
   fa: {
+    websiteOptions: "گزینه‌های وب‌سایت", showDonateButton: "نمایش دکمه کمک مالی", donateHelp: "پیوند به صفحه تماس با ما.",
     title: "هویت بصری",
     description: "رنگ‌ها، نشان‌ها و آیکن مرورگر را مدیریت کنید.",
     loading: "در حال بارگیری هویت بصری ذخیره‌شده",
@@ -92,6 +94,7 @@ export const brandingMessages = {
     unsaved: "تغییرات ذخیره‌نشده دارید. مرورگر پیش از بستن یا تازه‌سازی این صفحه هشدار می‌دهد.",
   },
   ps: {
+    websiteOptions: "د وېب‌پاڼې اختیارونه", showDonateButton: "د مرستې تڼۍ ښکاره کړئ", donateHelp: "د اړیکې پاڼې ته ځي.",
     title: "د برانډ هویت",
     description: "رنګونه، لوګوګانې او د براوزر نښه اداره کړئ.",
     loading: "خوندي شوی برانډ هویت بارېږي",

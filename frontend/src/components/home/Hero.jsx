@@ -59,7 +59,7 @@ export default function Hero({ locale }) {
           <h1 id="hero-title" className="max-w-[750px] font-heading text-3xl font-extrabold leading-[1.16] tracking-tight text-white sm:text-4xl md:text-5xl">{content.title}</h1>
           <p className="mt-6 max-w-2xl text-base leading-6 text-white/90 sm:text-lg sm:leading-8">{content.description}</p>
           <div className="mt-10 flex flex-row items-center justify-center gap-2 sm:gap-4">
-            <Link to={localizedPath(locale, "services")} className="cursor-pointer rounded-md bg-brand-secondary px-3 py-3 sm:px-6 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.primaryAction")}</Link>
+            <Link to={`${localizedPath(locale)}#services`} className="cursor-pointer rounded-md bg-brand-secondary px-3 py-3 sm:px-6 text-sm font-bold text-white shadow-lg shadow-brand-primary/25 transition hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.primaryAction")}</Link>
             <Link to={localizedPath(locale, "contact-us")} className="cursor-pointer rounded-md border border-white/80 px-3 py-3 sm:px-6 text-sm font-bold text-white transition hover:border-white hover:bg-white hover:text-brand-primary focus-visible:outline-white sm:px-7">{t("hero.secondaryAction")}</Link>
           </div>
           {(!image || imageFailed) && <p role="status" className="mt-5 text-sm text-white">{m.missingImage}</p>}

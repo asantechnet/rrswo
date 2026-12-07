@@ -19,6 +19,7 @@ class BrandingSettingsTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.primary_color', '#0e2366')
             ->assertJsonPath('data.secondary_color', '#6688ee')
+            ->assertJsonPath('data.show_donate_button', false)
             ->assertJsonPath('data.dark_logo_url', null)
             ->assertJsonPath('data.white_logo_url', null)
             ->assertJsonPath('data.favicon_url', null);
@@ -30,6 +31,21 @@ class BrandingSettingsTest extends TestCase
     {
         $this->postJson('/api/branding', $this->validColors())
             ->assertUnauthorized();
+    }
+
+    public function test_donate_button_setting_is_saved_and_exposed_publicly(): void
+    {
+        $this->actingAs(User::factory()->create(), 'web');
+
+        $this->postJson('/api/branding', [...$this->validColors(), 'show_donate_button' => true])
+            ->assertOk()->assertJsonPath('data.show_donate_button', true);
+        $this->getJson('/api/branding')->assertJsonPath('data.show_donate_button', true);
+        $this->postJson('/api/branding', $this->validColors())->assertOk()->assertJsonPath('data.show_donate_button', true);
+        $this->postJson('/api/branding', [...$this->validColors(), 'show_donate_button' => false])
+            ->assertOk()->assertJsonPath('data.show_donate_button', false);
+        $this->getJson('/api/branding')->assertJsonPath('data.show_donate_button', false);
+        $this->postJson('/api/branding', [...$this->validColors(), 'show_donate_button' => 'invalid'])
+            ->assertUnprocessable()->assertJsonValidationErrors('show_donate_button');
     }
 
     public function test_an_authenticated_administrator_can_save_colours_and_allowed_assets(): void

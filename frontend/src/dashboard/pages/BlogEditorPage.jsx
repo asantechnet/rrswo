@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { getApiError } from "../../api/httpClient";
 import Button from "../../components/ui/Button";
+import ConfirmationDialog from "../../components/ui/ConfirmationDialog";
+import { categoryMessages } from "../components/categoryMessages";
 import DatePicker from "../../components/ui/DatePicker";
 import DropdownSelect from "../../components/ui/DropdownSelect";
 import Field from "../../components/ui/Field";
@@ -23,6 +25,7 @@ import { emptyRichTextDocument } from "../components/editor/richTextValue";
 import useUnsavedChangesWarning from "../components/editor/useUnsavedChangesWarning";
 import MediaPickerDialog from "../media/MediaPickerDialog";
 import {
+  deleteCategory,
   getPost,
   listCategories,
   saveCategory,
@@ -193,6 +196,10 @@ export default function BlogEditorPage({ locale, id }) {
     names: { en: "", fa: "", ps: "" },
   });
   const [categoryError, setCategoryError] = useState("");
+  const [categoryBusy, setCategoryBusy] = useState(false);
+  const [confirmCategoryDelete, setConfirmCategoryDelete] = useState(false);
+  const categoryBusyRef = useRef(false);
+  const cm = categoryMessages[locale] ?? categoryMessages.en;
   const failedMessage = useRef(m.failed);
   const form = useForm({
     resolver: zodResolver(schema),
@@ -349,16 +356,42 @@ export default function BlogEditorPage({ locale, id }) {
     }
   }
   async function saveCategoryForm() {
+    if (categoryBusyRef.current) return;
+    categoryBusyRef.current = true;
+    setCategoryBusy(true);
     setCategoryError("");
     try {
       const item = await saveCategory(categoryId || null, categoryForm);
-      const data = await listCategories();
-      setCategories(data);
+      setCategories((current) => [...current.filter((category) => category.id !== item.id), item].sort((a, b) => a.slug.localeCompare(b.slug)));
       setValue("blog_category_id", String(item.id), { shouldDirty: true });
       setCategoryOpen(false);
       toast.success(m.categorySaved);
     } catch (e) {
       setCategoryError(getApiError(e).message || m.saveFailed);
+    } finally {
+      categoryBusyRef.current = false;
+      setCategoryBusy(false);
+    }
+  }
+  async function removeCategory() {
+    if (categoryBusyRef.current || !categoryId) return;
+    categoryBusyRef.current = true;
+    setCategoryBusy(true);
+    setCategoryError("");
+    try {
+      await deleteCategory(categoryId);
+      setCategories((current) => current.filter((item) => String(item.id) !== categoryId));
+      if (String(getValues("blog_category_id")) === categoryId) setValue("blog_category_id", "", { shouldDirty: true });
+      setCategoryId("");
+      setCategoryForm({ names: { en: "", fa: "", ps: "" } });
+      setConfirmCategoryDelete(false);
+      toast.success(cm.remove);
+    } catch (e) {
+      setCategoryError(getApiError(e).message || m.saveFailed);
+      setConfirmCategoryDelete(false);
+    } finally {
+      categoryBusyRef.current = false;
+      setCategoryBusy(false);
     }
   }
   const field = (lang, name, label, Component = Input, props = {}) => (
@@ -432,7 +465,7 @@ export default function BlogEditorPage({ locale, id }) {
                       }
                       onBlur={field.onBlur}
                       options={[
-                        { value: "none", label: "—" },
+                        { value: "none", label: cm.unavailable },
                         ...categories.map((item) => ({
                           value: String(item.id),
                           label: item.names?.[locale] || item.names?.en,
@@ -446,6 +479,7 @@ export default function BlogEditorPage({ locale, id }) {
                 <Button
                   variant="outline"
                   type="button"
+                  disabled={categoryBusy}
                   onClick={() => setCategoryOpen(!categoryOpen)}
                 >
                   {m.categoryManage}
@@ -456,6 +490,7 @@ export default function BlogEditorPage({ locale, id }) {
               <div className="mt-5 space-y-3 rounded-lg border border-border bg-surface-muted p-4">
                 <DropdownSelect
                   aria-label={m.categoryManage}
+                  disabled={categoryBusy}
                   dir={dir}
                   value={categoryId || "new"}
                   onValueChange={(value) => {
@@ -486,6 +521,7 @@ export default function BlogEditorPage({ locale, id }) {
                     >
                       <Input
                         dir={lang === "en" ? "ltr" : "rtl"}
+                        disabled={categoryBusy}
                         value={categoryForm.names[lang]}
                         onChange={(e) =>
                           setCategoryForm({
@@ -505,9 +541,10 @@ export default function BlogEditorPage({ locale, id }) {
                     {categoryError}
                   </p>
                 )}
-                <Button type="button" onClick={() => void saveCategoryForm()}>
+                <Button type="button" disabled={categoryBusy} isLoading={categoryBusy} loadingLabel={m.saving} onClick={() => void saveCategoryForm()}>
                   {m.categorySave}
                 </Button>
+                {categoryId && <Button className="ms-2" type="button" variant="outline" disabled={categoryBusy} onClick={() => setConfirmCategoryDelete(true)}>{cm.remove}</Button>}
               </div>
             )}
           </EditorSection>
@@ -590,6 +627,7 @@ export default function BlogEditorPage({ locale, id }) {
           }}
         />
       </form>
+      <ConfirmationDialog open={confirmCategoryDelete} onOpenChange={setConfirmCategoryDelete} title={cm.confirm} description={cm.description} cancelLabel={m.cancel} confirmLabel={cm.remove} confirmVariant="destructive" isPending={categoryBusy} pendingLabel={cm.deleting} onConfirm={() => void removeCategory()} dir={dir} />
       <MediaPickerDialog
         open={picker}
         onOpenChange={setPicker}

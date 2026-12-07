@@ -7,6 +7,7 @@ export const DEFAULT_SECONDARY_COLOR = "#6688ee";
 export const defaultBranding = Object.freeze({
   primaryColor: DEFAULT_PRIMARY_COLOR,
   secondaryColor: DEFAULT_SECONDARY_COLOR,
+  showDonateButton: false,
   darkLogoUrl: assetUrl("media/logo.png"),
   whiteLogoUrl: assetUrl("media/logo-white.png"),
   faviconUrl: defaultFaviconUrl,
@@ -24,6 +25,7 @@ export function isHexColor(value) {
 
 export function toBrandingSettings(data = {}) {
   return {
+    showDonateButton: data.show_donate_button === true,
     primaryColor: isHexColor(data.primary_color)
       ? data.primary_color.toLowerCase()
       : defaultBranding.primaryColor,

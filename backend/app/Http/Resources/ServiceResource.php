@@ -16,7 +16,6 @@ class ServiceResource extends JsonResource
             'translations' => $this->translations->keyBy('locale')->map(fn ($item) => [
                 'title' => $item->title,
                 'description' => $item->description,
-                'focus' => $item->focus,
             ]),
         ];
     }

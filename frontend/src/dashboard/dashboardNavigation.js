@@ -1,5 +1,7 @@
 import {
   BriefcaseBusiness,
+  BookHeart,
+  ChartColumn,
   FolderKanban,
   FileText,
   House,
@@ -19,13 +21,16 @@ import {
 export const dashboardNavigation = [
   { key: "overview", path: "", icon: LayoutDashboard, group: "primary" },
   { key: "home", path: "home", icon: House, group: "content" },
-  { key: "about", path: "about", icon: Info, group: "content" },
+  { key: "about", path: "about", icon: Info, group: "about" },
+  { key: "policies", path: "policies", icon: FileText, group: "about" },
+  { key: "reports", path: "reports", icon: ChartColumn, group: "about" },
+  { key: "successStory", path: "success-story", icon: BookHeart, group: "about" },
   { key: "services", path: "services", icon: Wrench, group: "content" },
   { key: "projects", path: "projects", icon: FolderKanban, group: "content" },
   { key: "activities", path: "activities", icon: Megaphone, group: "content" },
   { key: "blog", path: "blog", icon: Newspaper, group: "content" },
   { key: "jobs", path: "jobs", icon: BriefcaseBusiness, group: "content" },
-  { key: "media", path: "media", icon: Image, group: "content" },
+  { key: "media", path: "media", icon: Image, group: "setup" },
   { key: "testimonial", path: "testimonial", icon: MessageCircleHeart, group: "content" },
   { key: "banner", path: "banner", icon: PanelTop, group: "setup" },
   { key: "branding", path: "branding", icon: Palette, group: "setup" },
@@ -35,6 +40,7 @@ export const dashboardNavigation = [
 ];
 
 export function getDashboardItem(path = "") {
+  if (/^(policies|reports|success-story)\//.test(path)) return dashboardNavigation.find((item) => item.path === path.split("/")[0]);
   if (path.startsWith("projects/")) return dashboardNavigation.find((item) => item.key === "projects");
   if (path.startsWith("blog/")) return dashboardNavigation.find((item) => item.key === "blog");
   if (path.startsWith("services/")) return dashboardNavigation.find((item) => item.key === "services");

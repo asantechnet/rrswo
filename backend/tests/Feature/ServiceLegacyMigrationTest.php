@@ -21,7 +21,7 @@ class ServiceLegacyMigrationTest extends TestCase
             $table->index(['sort_order', 'id']);
         });
         $id = DB::table('services')->insertGetId(['icon' => 'heart', 'sort_order' => 42, 'created_at' => now(), 'updated_at' => now()]);
-        Service::findOrFail($id)->translations()->create(['locale' => 'en', 'title' => 'Existing service', 'description' => 'Existing description', 'focus' => 'Existing focus']);
+        Service::findOrFail($id)->translations()->create(['locale' => 'en', 'title' => 'Existing service', 'description' => 'Existing description']);
 
         $migration = require database_path('migrations/2026_12_06_061311_allow_legacy_service_sort_order_to_be_null.php');
         $migration->up();

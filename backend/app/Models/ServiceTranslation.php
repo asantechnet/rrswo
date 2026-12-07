@@ -8,5 +8,5 @@ class ServiceTranslation extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['locale', 'title', 'description', 'focus'];
+    protected $fillable = ['locale', 'title', 'description'];
 }

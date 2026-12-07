@@ -15,6 +15,8 @@ import { ServiceEditorSkeleton } from "../pages/ServiceEditorPage";
 import ProjectEditorPage from "../pages/ProjectEditorPage";
 import ProjectListPage from "../pages/ProjectListPage";
 import { ServiceListSkeleton } from "../pages/ServiceListPage";
+import { InformationListSkeleton } from "../pages/InformationListPage";
+import { InformationEditorSkeleton } from "../pages/InformationEditorPage";
 import { serviceMessages } from "../pages/serviceMessages";
 import { jobMessages } from "../pages/jobMessages";
 import { AboutSettingsLoading } from "../pages/AboutSettingsPage";
@@ -39,6 +41,8 @@ function DashboardPageLoading({ locale, path }) {
   if (path === "projects/new" || /^projects\/\d+\/edit$/.test(path)) return <ProjectEditorPage locale={locale} id={path === "projects/new" ? undefined : path.split("/")[1]} isSkeleton />;
   if (path === "projects") return <ProjectListPage locale={locale} isSkeleton />;
   if (path === "services/new" || /^services\/\d+\/edit$/.test(path)) return <ServiceEditorSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} isNew={path === "services/new"} />;
+  if (/^(policies|reports|success-story)$/.test(path)) return <InformationListSkeleton locale={locale} type={path} />;
+  if (/^(policies|reports|success-story)\/(new|\d+\/edit)$/.test(path)) return <InformationEditorSkeleton locale={locale} type={path.split("/")[0]} isNew={path.endsWith("/new")} />;
   if (path === "services") return <ServiceListSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} />;
   if (path === "blog/new" || /^blog\/\d+\/edit$/.test(path)) return <BlogEditorSkeleton m={blog} dir={direction} isNew={path === "blog/new"} />;
   if (path === "jobs/new" || /^jobs\/\d+\/edit$/.test(path)) return <JobEditorSkeleton m={jobMessages[locale] ?? jobMessages.en} dir={direction} isNew={path === "jobs/new"} />;

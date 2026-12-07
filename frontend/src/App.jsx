@@ -21,8 +21,10 @@ import ActivityDetailPage from "./pages/ActivityDetailPage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
 import ContentPage from "./pages/ContentPage";
+import InformationPage from "./pages/InformationPage";
+import InformationListPage from "./dashboard/pages/InformationListPage";
+import InformationEditorPage from "./dashboard/pages/InformationEditorPage";
 import NotFoundPage from "./pages/NotFoundPage";
-import ServicesPage from "./pages/ServicesPage";
 import ContactPage from "./pages/ContactPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import JobsPage from "./pages/JobsPage";
@@ -96,6 +98,12 @@ function LocalizedSite() {
             <SectionSettingsPage key={dashboardPath} locale={locale} section={dashboardPath} />
           ) : dashboardPath === "about" ? (
             <AboutSettingsPage locale={locale} />
+          ) : /^(policies|reports|success-story)$/.test(dashboardPath) ? (
+            <InformationListPage key={dashboardPath} locale={locale} type={dashboardPath} />
+          ) : /^(policies|reports|success-story)\/new$/.test(dashboardPath) ? (
+            <InformationEditorPage key={dashboardPath} locale={locale} type={dashboardPath.split("/")[0]} />
+          ) : /^(policies|reports|success-story)\/\d+\/edit$/.test(dashboardPath) ? (
+            <InformationEditorPage key={dashboardPath} locale={locale} type={dashboardPath.split("/")[0]} id={dashboardPath.split("/")[1]} />
           ) : dashboardPath === "home" ? (
             <HomeHeroSettingsPage locale={locale} />
           ) : dashboardPath === "blog" ? (
@@ -147,11 +155,11 @@ function LocalizedSite() {
         <main>
           <Hero locale={locale} />
           <AboutSection locale={locale} />
-          <ServicesSection key={locale} locale={locale} />
+          <ServicesSection key={`services:${locale}`} locale={locale} />
           <Testimonial locale={locale} />
           <ActivitiesCarousel locale={locale} />
           <CommunityBanner locale={locale} />
-          <BlogsCarousel key={locale} locale={locale} />
+          <BlogsCarousel key={`blogs:${locale}`} locale={locale} />
         </main>
       ) : (
         <>
@@ -177,10 +185,10 @@ function LocalizedSite() {
             <JobDetailPage key={`${locale}:${jobSlug}`} slug={jobSlug} locale={locale} page={page} />
           ) : page.key === "about" ? (
             <AboutPage locale={locale} />
-          ) : page.key === "services" ? (
-            <ServicesPage key={locale} locale={locale} />
           ) : page.key === "ongoingProjects" || page.key === "completedProjects" ? (
             <ProjectsPage key={`${locale}:${page.key}`} locale={locale} status={page.key === "ongoingProjects" ? "ongoing" : "completed"} />
+          ) : ["policies", "reports", "successStory"].includes(page.key) ? (
+            <InformationPage key={`${locale}:${page.slug}`} locale={locale} page={page.slug} />
           ) : page.key === "activities" ? (
             <ActivitiesPage locale={locale} />
           ) : page.key === "blog" ? (
