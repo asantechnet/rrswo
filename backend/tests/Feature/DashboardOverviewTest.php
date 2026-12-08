@@ -3,6 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\BlogPost;
+use App\Models\MediaItem;
+use App\Models\Program;
+use App\Models\ProgramCategory;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\User;
@@ -20,10 +23,10 @@ class DashboardOverviewTest extends TestCase
         $this->actingAs(User::factory()->create());
         $this->getJson('/api/dashboard/overview?locale=xx')->assertUnprocessable();
         $response = $this->getJson('/api/dashboard/overview?locale=fa')->assertOk();
-        $response->assertJsonPath('data.summaries.0.value', 0)->assertJsonPath('data.summaries.1.value', null)
+        $response->assertJsonPath('data.summaries.0.value', 0)->assertJsonPath('data.summaries.1.value', 0)
             ->assertJsonPath('data.summaries.2.value', 0)->assertJsonPath('data.summaries.3.value', 0)
             ->assertJsonCount(6, 'data.publishing')->assertJsonCount(0, 'data.attention')->assertJsonCount(0, 'data.recentContent');
-        $response->assertJsonPath('data.publishing.0.activities', null);
+        $response->assertJsonPath('data.publishing.0.activities', 0);
     }
 
     public function test_counts_public_eligibility_dates_translations_and_records(): void
@@ -36,6 +39,13 @@ class DashboardOverviewTest extends TestCase
         }
         $draft = BlogPost::create(['slug' => 'draft', 'status' => 'draft']);
         $draft->translations()->create(['locale' => 'en', 'title' => 'Draft post']);
+        $media = MediaItem::create(['path' => 'media/program.jpg', 'original_name' => 'program.jpg', 'mime_type' => 'image/jpeg', 'file_size' => 5]);
+        $programCategory = ProgramCategory::create(['slug' => 'education']);
+        $programCategory->translations()->create(['locale' => 'en', 'name' => 'Education']);
+        $program = Program::create(['slug' => 'program', 'status' => 'published', 'published_at' => '2026-12-06', 'program_category_id' => $programCategory->id, 'featured_media_id' => $media->id]);
+        $program->translations()->create(['locale' => 'en', 'title' => 'Program', 'description' => ['type' => 'doc', 'content' => [['type' => 'paragraph', 'content' => [['type' => 'text', 'text' => 'Description']]]]], 'location' => 'Ghor']);
+        $programDraft = Program::create(['slug' => 'draft-program', 'status' => 'draft']);
+        $programDraft->translations()->create(['locale' => 'en', 'title' => 'Draft program']);
         $project = Project::create(['reference' => 'P1', 'start_date' => '2026-01-01', 'end_date' => '2026-12-31', 'project_status' => 'ongoing', 'publication_status' => 'draft']);
         $project->translations()->create(['locale' => 'en', 'title' => 'Draft project', 'donor' => 'Donor']);
         $service = Service::create(['icon' => 'Heart']);
@@ -50,11 +60,11 @@ class DashboardOverviewTest extends TestCase
         $jobDraft = Vacancy::create(['slug' => 'draft-job', 'status' => 'draft']);
         $jobDraft->translations()->create(['locale' => 'en', 'title' => 'Draft job']);
         $response = $this->getJson('/api/dashboard/overview?locale=en')->assertOk();
-        $response->assertJsonPath('data.summaries.0.value', 3)->assertJsonPath('data.summaries.2.value', 3)->assertJsonPath('data.summaries.3.value', 3)
+        $response->assertJsonPath('data.summaries.0.value', 3)->assertJsonPath('data.summaries.1.value', 1)->assertJsonPath('data.summaries.2.value', 3)->assertJsonPath('data.summaries.3.value', 4)
             ->assertJsonPath('data.publishing.0.id', '2026-07')->assertJsonPath('data.publishing.0.blogPosts', 1)
             ->assertJsonPath('data.publishing.5.blogPosts', 1)->assertJsonCount(4, 'data.recentContent');
         $attention = collect($response->json('data.attention'));
-        $this->assertSame(3, $attention->where('kind', 'draftContent')->count());
+        $this->assertSame(4, $attention->where('kind', 'draftContent')->count());
         $this->assertSame(['2026-12-06', '2026-12-13'], $attention->where('kind', 'jobDeadline')->pluck('deadline')->values()->all());
         $this->assertTrue($attention->contains(fn ($item) => $item['id'] === 'service-'.$service->id && $item['kind'] === 'missingTranslation' && $item['missing'] === ['fa', 'ps']));
         $this->assertTrue($attention->contains(fn ($item) => $item['id'] === 'blog-'.$draft->id && $item['path'] === 'blog/'.$draft->id.'/edit'));

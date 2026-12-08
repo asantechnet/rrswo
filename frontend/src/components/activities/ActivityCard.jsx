@@ -1,6 +1,5 @@
 import { CalendarDays, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { assetUrl } from "../../config/site";
 import { formatActivityDate } from "../../content/activitiesContent";
 import { localizedPath } from "../../lib/localizedPath";
 
@@ -20,7 +19,7 @@ export default function ActivityCard({
       <Link
         aria-label={`${label}: ${content.title}`}
         className="block h-full"
-        to={localizedPath(locale, `activities/${activity.id}`)}
+        to={localizedPath(locale, `activities/${activity.slug}`)}
       >
         <div
           className={`relative overflow-hidden bg-brand-primary/10 ${isCarouselCard ? "home-activities__image" : "aspect-[1.4]"}`}
@@ -28,7 +27,7 @@ export default function ActivityCard({
           <img
             alt=""
             className="size-full object-cover transition duration-500 group-hover:scale-110"
-            src={assetUrl(activity.image)}
+            src={activity.image}
           />
           <span className="absolute start-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand-primary shadow-sm backdrop-blur-sm">
             {content.category}
@@ -62,7 +61,7 @@ export default function ActivityCard({
           <p
             className={`mt-3 text-base leading-7 text-muted ${isCarouselCard ? "home-activities__card-summary line-clamp-2" : "line-clamp-3"}`}
           >
-            {content.summary}
+            {content.excerpt}
           </p>
           <span
             className={`inline-flex text-sm font-bold text-brand-primary transition-colors group-hover:text-brand-secondary ${isCarouselCard ? "home-activities__card-link" : "mt-5"}`}

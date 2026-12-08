@@ -5,6 +5,7 @@ import { localizedPath } from "../../lib/localizedPath";
 import { dashboardNavigation } from "../dashboardNavigation";
 import { blogMessages } from "../blog/blogMessages";
 import { jobMessages } from "../pages/jobMessages";
+import { programMessages } from "../programs/programMessages";
 import { serviceMessages } from "../pages/serviceMessages";
 import { informationMessages } from "../../content/informationMessages";
 
@@ -53,6 +54,9 @@ export default function DashboardBreadcrumb({ locale, path = "" }) {
     ] : segments[0] === "jobs" && (segments[1] === "new" || (segments.length === 3 && segments[2] === "edit")) ? [
       { href: localizedPath(locale, "dashboard/jobs"), label: t("dashboard.jobs"), key: "jobs" },
       { label: segments[1] === "new" ? jobMessages[locale].create : jobMessages[locale].edit, key: "editor" },
+    ] : segments[0] === "activities" && (segments[1] === "new" || (segments.length === 3 && segments[2] === "edit")) ? [
+      { href: localizedPath(locale, "dashboard/activities"), label: t("dashboard.activities"), key: "activities" },
+      { label: segments[1] === "new" ? programMessages[locale].create : programMessages[locale].edit, key: "editor" },
     ] : segments.map((segment, index) => {
       const segmentPath = segments.slice(0, index + 1).join("/");
 

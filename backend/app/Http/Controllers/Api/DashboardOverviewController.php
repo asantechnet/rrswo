@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Models\Program;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\Vacancy;
@@ -18,14 +19,20 @@ class DashboardOverviewController extends Controller
         $today = now('Asia/Kabul')->startOfDay();
         // English is mandatory for publication, so each public post is counted once.
         $published = fn () => BlogPost::query()->publiclyEligible('en');
-        $publishing = collect(range(5, 0))->map(function ($offset) use ($today, $published) {
+        $publishedPrograms = fn () => Program::query()->publiclyEligible('en');
+        $publishing = collect(range(5, 0))->map(function ($offset) use ($today, $published, $publishedPrograms) {
             $month = $today->copy()->startOfMonth()->subMonths($offset);
 
-            return ['id' => $month->format('Y-m'), 'blogPosts' => $published()->whereDate('published_at', '>=', $month->toDateString())->whereDate('published_at', '<', $month->copy()->addMonth()->toDateString())->count(), 'activities' => null];
+            return [
+                'id' => $month->format('Y-m'),
+                'blogPosts' => $published()->whereDate('published_at', '>=', $month->toDateString())->whereDate('published_at', '<', $month->copy()->addMonth()->toDateString())->count(),
+                'activities' => $publishedPrograms()->whereDate('published_at', '>=', $month->toDateString())->whereDate('published_at', '<', $month->copy()->addMonth()->toDateString())->count(),
+            ];
         });
 
         $modules = [
             ['model' => BlogPost::class, 'type' => 'blog', 'path' => 'blog', 'status' => 'status'],
+            ['model' => Program::class, 'type' => 'activity', 'path' => 'activities', 'status' => 'status'],
             ['model' => Vacancy::class, 'type' => 'job', 'path' => 'jobs', 'status' => 'status'],
             ['model' => Project::class, 'type' => 'project', 'path' => 'projects', 'status' => 'publication_status'],
             ['model' => Service::class, 'type' => 'service', 'path' => 'services', 'status' => null],
@@ -64,13 +71,15 @@ class DashboardOverviewController extends Controller
         return ['data' => [
             'summaries' => [
                 ['id' => 'publishedBlogs', 'value' => $published()->count()],
-                ['id' => 'publishedActivities', 'value' => null],
+                ['id' => 'publishedActivities', 'value' => $publishedPrograms()->count()],
                 ['id' => 'openJobs', 'value' => $jobs->count()],
                 ['id' => 'drafts', 'value' => $drafts],
             ],
             'publishing' => $publishing,
             // Daily aggregates cover six complete Gregorian or Solar Hijri months.
             'publishingDaily' => $published()->whereDate('published_at', '>=', $today->copy()->subDays(190)->toDateString())
+                ->selectRaw('published_at as date, count(*) as total')->groupBy('published_at')->orderBy('published_at')->get(),
+            'programPublishingDaily' => $publishedPrograms()->whereDate('published_at', '>=', $today->copy()->subDays(190)->toDateString())
                 ->selectRaw('published_at as date, count(*) as total')->groupBy('published_at')->orderBy('published_at')->get(),
             'today' => $today->toDateString(),
             'attention' => $attention->values(),

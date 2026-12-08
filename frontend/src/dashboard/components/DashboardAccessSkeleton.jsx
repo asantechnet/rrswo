@@ -27,10 +27,12 @@ import { MediaGridSkeleton } from "../media/MediaGrid";
 import { mediaMessages } from "../media/mediaMessages";
 import { brandingMessages } from "../branding/brandingMessages";
 import { blogMessages } from "../blog/blogMessages";
+import { programMessages } from "../programs/programMessages";
 
 function DashboardPageLoading({ locale, path }) {
   const direction = localeMetadata[locale].direction;
   const blog = blogMessages[locale] ?? blogMessages.en;
+  const program = programMessages[locale] ?? programMessages.en;
   if (path === "") return <DashboardOverviewLoading />;
   if (path === "profile") return <AdministratorProfileLoading />;
   if (path === "email-configuration") return <EmailConfigurationLoading locale={locale} />;
@@ -46,6 +48,31 @@ function DashboardPageLoading({ locale, path }) {
   if (path === "services") return <ServiceListSkeleton m={serviceMessages[locale] ?? serviceMessages.en} dir={direction} />;
   if (path === "blog/new" || /^blog\/\d+\/edit$/.test(path)) return <BlogEditorSkeleton m={blog} dir={direction} isNew={path === "blog/new"} />;
   if (path === "jobs/new" || /^jobs\/\d+\/edit$/.test(path)) return <JobEditorSkeleton m={jobMessages[locale] ?? jobMessages.en} dir={direction} isNew={path === "jobs/new"} />;
+  if (path === "activities") {
+    return (
+      <EditorPage title={program.title} description={program.description} actions={<Skeleton className="h-10 w-28" />}>
+        <FilterBar dir={direction} label={program.filters}>
+          <Skeleton className="h-10 min-w-0 flex-1" />
+          <Skeleton className="h-10 w-10 md:w-24" />
+        </FilterBar>
+        <DataTable
+          columns={[
+            { header: program.titleField, accessorKey: "title", meta: { loadingVariant: "imageTitle" } },
+            { header: program.category, accessorKey: "category" },
+            { header: program.location, accessorKey: "location" },
+            { header: program.status, accessorKey: "status" },
+            { header: program.date, accessorKey: "date" },
+            { header: program.actions, accessorKey: "actions", meta: { align: "end", loadingVariant: "actions" } },
+          ]}
+          data={[]}
+          dir={direction}
+          isLoading
+          loadingLabel={program.loading}
+          tableLabel={program.title}
+        />
+      </EditorPage>
+    );
+  }
   if (path === "blog") return <EditorPage title={blog.title} description={blog.description} actions={<Skeleton className="h-10 w-24" />}><FilterBar dir={direction} label={blog.filters}><Skeleton className="h-10 min-w-0 flex-1" /><Skeleton className="h-10 w-10 md:w-24" /></FilterBar><DataTable columns={[{ header:blog.title, accessorKey:"title", meta:{ loadingVariant:"imageTitle" } }, { header:blog.category, accessorKey:"category" }, { header:blog.status, accessorKey:"status" }, { header:blog.date, accessorKey:"date" }, { header:blog.actions, accessorKey:"actions", meta:{ align:"end", loadingVariant:"actions" } }]} data={[]} dir={direction} isLoading loadingLabel={blog.loadingPosts} tableLabel={blog.title} /></EditorPage>;
   if (path === "media") {
     const media = mediaMessages[locale] ?? mediaMessages.en;

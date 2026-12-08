@@ -1,8 +1,8 @@
 export const overviewMessages = {
   en: {
     unavailable: "Not available", draftModules: "Media posts, jobs and projects", jobsLocale: "Available in the selected language",
-    publishingDescription: "Media posts published over the last six months.",
-    chartSummary: "{count} media posts published in these six months. Activity data is not available.",
+    publishingDescription: "Media posts and programs published over the last six months.",
+    chartSummary: "{blogCount} media posts and {activityCount} programs published in these six months.",
     attentionDescription: "Items needing your review.",
     draftContent: "Draft to review", jobDeadline: "Closing within seven days", missingTranslation: "Optional translation missing",
     languages: { fa: "Dari", ps: "Pashto" }, types: { blog: "Media post", job: "Job", project: "Project", service: "Service" },

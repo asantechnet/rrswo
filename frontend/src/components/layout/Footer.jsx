@@ -10,8 +10,8 @@ import Button from "../ui/Button";
 import Input from "../ui/Input";
 import RrswoLogo from "../brand/RrswoLogo";
 
-const exploreLinks = [pageBySlug[""], pageBySlug["about-us"], pageBySlug["projects/completed"]];
-const quickLinks = [pageBySlug.activities, pageBySlug.blog, pageBySlug.jobs, pageBySlug["contact-us"]];
+const exploreLinks = [pageBySlug[""], pageBySlug["about-us"], pageBySlug["projects/completed"], pageBySlug["success-story"], pageBySlug.reports];
+const quickLinks = [pageBySlug.activities, pageBySlug.blog, pageBySlug.jobs, pageBySlug["contact-us"], pageBySlug.policies];
 
 function FooterLinks({ items, locale }) {
   const { t } = useTranslation();

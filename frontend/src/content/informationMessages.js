@@ -10,3 +10,31 @@ Object.assign(informationMessages.ps, { addTitles: { policies: "پالیسۍ ز�
 informationMessages.en.pageCreated = "Created At";
 informationMessages.fa.pageCreated = "تاریخ ایجاد";
 informationMessages.ps.pageCreated = "د جوړېدو نېټه";
+informationMessages.en.pageDescriptions = {
+  policies: "Manage policies and their publication on the website.",
+  reports: "Manage reports and their publication on the website.",
+  "success-story": "Manage success stories and their publication on the website.",
+};
+informationMessages.fa.pageDescriptions = {
+  policies: "پالیسی‌ها و انتشار آن‌ها در وب‌سایت را مدیریت کنید.",
+  reports: "گزارش‌ها و انتشار آن‌ها در وب‌سایت را مدیریت کنید.",
+  "success-story": "داستان‌های موفقیت و انتشار آن‌ها در وب‌سایت را مدیریت کنید.",
+};
+informationMessages.ps.pageDescriptions = {
+  policies: "پالیسي او په وېبپاڼه کې د هغې خپرېدل اداره کړئ.",
+  reports: "راپورونه او په وېبپاڼه کې د هغو خپرېدل اداره کړئ.",
+  "success-story": "د بریا کیسې او په وېبپاڼه کې د هغو خپرېدل اداره کړئ.",
+};
+
+Object.assign(informationMessages.en, {
+  publicEyebrow: { policies: "Our standards", reports: "Our reporting", "success-story": "Stories from communities" },
+  publicTitle: { policies: "Policies that guide our work.", reports: "Reports and accountability.", "success-story": "Stories of change." },
+});
+Object.assign(informationMessages.fa, {
+  publicEyebrow: { policies: "استانداردهای ما", reports: "گزارش‌دهی ما", "success-story": "داستان‌هایی از جوامع" },
+  publicTitle: { policies: "پالیسی‌های راهنمای کار ما.", reports: "گزارش‌ها و پاسخگویی.", "success-story": "داستان‌های تغییر." },
+});
+Object.assign(informationMessages.ps, {
+  publicEyebrow: { policies: "زموږ معیارونه", reports: "زموږ راپور ورکول", "success-story": "د ټولنو کیسې" },
+  publicTitle: { policies: "تګلارې چې زموږ کار رهبري کوي.", reports: "راپورونه او حساب ورکونه.", "success-story": "د بدلون کیسې." },
+});

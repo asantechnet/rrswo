@@ -28,7 +28,6 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ContactPage from "./pages/ContactPage";
 import JobDetailPage from "./pages/JobDetailPage";
 import JobsPage from "./pages/JobsPage";
-import { getActivityBySlug } from "./content/activitiesContent";
 import DashboardLayout from "./dashboard/layouts/DashboardLayout";
 import DashboardOverviewPage from "./dashboard/pages/DashboardOverviewPage";
 import DashboardPlaceholderPage from "./dashboard/pages/DashboardPlaceholderPage";
@@ -44,6 +43,8 @@ import ServiceListPage from "./dashboard/pages/ServiceListPage";
 import ServiceEditorPage from "./dashboard/pages/ServiceEditorPage";
 import JobListPage from "./dashboard/pages/JobListPage";
 import JobEditorPage from "./dashboard/pages/JobEditorPage";
+import ProgramListPage from "./dashboard/pages/ProgramListPage";
+import ProgramEditorPage from "./dashboard/pages/ProgramEditorPage";
 import SectionSettingsPage from "./dashboard/pages/SectionSettingsPage";
 import EmailConfigurationPage from "./dashboard/pages/EmailConfigurationPage";
 import AboutSettingsPage from "./dashboard/pages/AboutSettingsPage";
@@ -58,7 +59,6 @@ function LocalizedSite() {
   const { pathname, search } = useLocation();
   const { locale, slug, page, activitySlug, blogSlug, jobSlug, dashboardPath } =
     parseLocalizedPath(pathname);
-  const activity = activitySlug ? getActivityBySlug(activitySlug) : null;
   const authRoute = getAuthRoute(dashboardPath);
 
   if (authRoute) {
@@ -110,6 +110,12 @@ function LocalizedSite() {
             <BlogListPage locale={locale} />
           ) : dashboardPath === "projects" ? (
             <ProjectListPage locale={locale} />
+          ) : dashboardPath === "activities" ? (
+            <ProgramListPage locale={locale} />
+          ) : dashboardPath === "activities/new" ? (
+            <ProgramEditorPage locale={locale} />
+          ) : /^activities\/\d+\/edit$/.test(dashboardPath) ? (
+            <ProgramEditorPage locale={locale} id={dashboardPath.split("/")[1]} />
           ) : dashboardPath === "projects/new" ? (
             <ProjectEditorPage locale={locale} />
           ) : /^projects\/\d+\/edit$/.test(dashboardPath) ? (
@@ -138,10 +144,7 @@ function LocalizedSite() {
     );
   }
 
-  if (
-    !page ||
-    (activitySlug && !activity)
-  ) {
+  if (!page) {
     return (
       <PublicLayout locale={locale} slug={slug} hideChrome>
         <NotFoundPage locale={locale} />
@@ -163,22 +166,9 @@ function LocalizedSite() {
         </main>
       ) : (
         <>
-          {!blogSlug && !jobSlug && <Breadcrumb
-            detailCategory={
-              activity
-                ? (activity.content[locale] ?? activity.content.en).category
-                : undefined
-            }
-            detailTitle={
-              activity
-                ? (activity.content[locale] ?? activity.content.en).title
-                : undefined
-            }
-            locale={locale}
-            page={page}
-          />}
-          {activity ? (
-            <ActivityDetailPage activity={activity} locale={locale} />
+          {!blogSlug && !jobSlug && !activitySlug && <Breadcrumb locale={locale} page={page} />}
+          {activitySlug ? (
+            <ActivityDetailPage key={`${locale}:${activitySlug}`} locale={locale} page={page} slug={activitySlug} />
           ) : blogSlug ? (
             <BlogPostPage key={`${locale}:${blogSlug}`} slug={blogSlug} locale={locale} page={page} />
           ) : jobSlug ? (

@@ -6,10 +6,19 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import ActivityCard from "../activities/ActivityCard";
+import { ActivityCardSkeleton } from "../activities/ActivityLoading";
 import { localeMetadata } from "../../config/site";
-import { activities, activityPageContent } from "../../content/activitiesContent";
+import { activityPageContent } from "../../content/activitiesContent";
 import { homeActivitiesContent } from "../../content/homeActivitiesContent";
+import { listPublicPrograms, mapProgram } from "../../content/programApi";
 import IconButton from "../ui/IconButton";
+import Button from "../ui/Button";
+
+const messages = {
+  en: { loading: "Loading programs", empty: "There are no programs available in this language.", error: "Programs could not be loaded.", retry: "Try again" },
+  fa: { loading: "در حال بارگذاری برنامه‌ها", empty: "در حال حاضر برنامه‌ای به این زبان موجود نیست.", error: "بارگذاری برنامه‌ها ممکن نشد.", retry: "تلاش دوباره" },
+  ps: { loading: "پروګرامونه باریږي", empty: "اوس مهال په دې ژبه پروګرام نشته.", error: "پروګرامونه بار نه شول.", retry: "بیا هڅه وکړئ" },
+};
 
 export default function ActivitiesCarousel({ locale }) {
   const content = homeActivitiesContent[locale] ?? homeActivitiesContent.en;
@@ -18,6 +27,20 @@ export default function ActivitiesCarousel({ locale }) {
   const previousButtonRef = useRef(null);
   const nextButtonRef = useRef(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [result, setResult] = useState({ loading: true, items: [] });
+  const [attempt, setAttempt] = useState(0);
+  const m = messages[locale] ?? messages.en;
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => { if (active) setResult({ loading: true, items: [] }); });
+    listPublicPrograms({ locale, per_page: 6 }).then((data) => {
+      if (active) setResult({ loading: false, items: data.data.map((program) => mapProgram(program, locale)) });
+    }).catch(() => {
+      if (active) setResult({ loading: false, items: [], error: true });
+    });
+    return () => { active = false; };
+  }, [attempt, locale]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,7 +64,7 @@ export default function ActivitiesCarousel({ locale }) {
         </div>
 
         <div className="mt-6 lg:mt-8">
-          <Swiper
+          {result.loading ? <div aria-busy="true" aria-label={m.loading} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1, 2, 3].map((item) => <ActivityCardSkeleton key={item} />)}</div> : result.error ? <div role="alert"><p>{m.error}</p><Button className="mt-3" onClick={() => setAttempt((current) => current + 1)}>{m.retry}</Button></div> : result.items.length === 0 ? <p className="text-muted">{m.empty}</p> : <Swiper
           dir={direction}
           key={locale}
           a11y={{
@@ -66,12 +89,12 @@ export default function ActivitiesCarousel({ locale }) {
           spaceBetween={6}
           watchOverflow
         >
-          {activities.map((activity) => (
+          {result.items.map((activity) => (
             <SwiperSlide className="!h-auto pb-11" key={activity.id}>
               <ActivityCard activity={activity} label={activityPage.readMore} locale={locale} variant="carousel" />
             </SwiperSlide>
           ))}
-        </Swiper>
+        </Swiper>}
         </div>
       </div>
     </section>

@@ -15,8 +15,11 @@ use App\Http\Controllers\Api\HomeHeroController;
 use App\Http\Controllers\Api\InformationEntryController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\ProgramCategoryController;
+use App\Http\Controllers\Api\ProgramController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\PublicBlogController;
+use App\Http\Controllers\Api\PublicProgramController;
 use App\Http\Controllers\Api\PublicVacancyController;
 use App\Http\Controllers\Api\SectionSettingsController;
 use App\Http\Controllers\Api\ServiceController;
@@ -48,10 +51,12 @@ Route::middleware('auth:sanctum')->get('/about-settings/edit', [AboutSettingsCon
 Route::middleware('auth:sanctum')->put('/about-settings', [AboutSettingsController::class, 'update']);
 Route::get('/public/blog-posts', [PublicBlogController::class, 'index']);
 Route::get('/public/projects', [ProjectController::class, 'publicIndex']);
+Route::get('/public/programs', [PublicProgramController::class, 'index']);
 Route::get('/public/services', [ServiceController::class, 'publicIndex']);
 Route::get('/public/vacancies', [PublicVacancyController::class, 'index']);
 Route::get('/public/vacancies/{slug}', [PublicVacancyController::class, 'show']);
 Route::get('/public/blog-posts/{slug}', [PublicBlogController::class, 'show']);
+Route::get('/public/programs/{slug}', [PublicProgramController::class, 'show']);
 
 // POST is intentional: PHP reliably populates multipart file uploads for POST
 // requests, while PUT multipart handling varies by server/runtime.
@@ -67,6 +72,10 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::post('/information/{type}/{id}', [InformationEntryController::class, 'update'])->whereIn('type', ['policies', 'reports', 'success-story'])->whereNumber('id');
     Route::delete('/information/{type}/{id}', [InformationEntryController::class, 'destroy'])->whereIn('type', ['policies', 'reports', 'success-story'])->whereNumber('id');
     Route::apiResource('projects', ProjectController::class);
+    Route::apiResource('programs', ProgramController::class);
+    Route::apiResource('program-categories', ProgramCategoryController::class)
+        ->parameters(['program-categories' => 'programCategory'])
+        ->only(['index', 'store', 'update', 'destroy']);
     Route::apiResource('services', ServiceController::class);
     Route::apiResource('vacancies', VacancyController::class);
     Route::apiResource('blog-posts', BlogPostController::class)->parameters(['blog-posts' => 'blogPost']);

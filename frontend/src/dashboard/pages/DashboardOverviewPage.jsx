@@ -231,7 +231,7 @@ function SummaryCards({ summaries, locale }) {
               </span>
             </div>
             <p className="mt-4 font-heading text-[2.5rem] font-extrabold leading-none tracking-tight text-brand-primary">
-              {summary.id === "publishedActivities" ? 0 : summary.value ?? overviewMessages[locale].unavailable}
+              {summary.value ?? overviewMessages[locale].unavailable}
             </p>
           </article>
         );
@@ -240,7 +240,7 @@ function SummaryCards({ summaries, locale }) {
   );
 }
 
-function PublishingLegend({ direction, locale }) {
+function PublishingLegend({ direction }) {
   const { t } = useTranslation();
 
   return (
@@ -260,13 +260,13 @@ function PublishingLegend({ direction, locale }) {
           aria-hidden="true"
           className="size-2.5 rounded-sm bg-brand-secondary"
         />
-        {t("dashboard.overviewPage.activities")} · {overviewMessages[locale].unavailable}
+        {t("dashboard.overviewPage.activities")}
       </li>
     </ul>
   );
 }
 
-function PublishingChart({ data, daily, today, direction, locale }) {
+function PublishingChart({ data, daily, programDaily, today, direction, locale }) {
   const { t } = useTranslation();
   const m = overviewMessages[locale];
   const reducedMotion = useReducedMotion();
@@ -293,15 +293,16 @@ function PublishingChart({ data, daily, today, direction, locale }) {
         id: `${jy}-${jm}`,
         label: `${calendarForLocale(locale).months[jm - 1]} ${new Intl.NumberFormat(`${locale}-AF`, { useGrouping: false }).format(jy)}`,
         blogPosts: daily.filter((item) => item.date >= start && item.date < end).reduce((sum, item) => sum + Number(item.total), 0),
-        activities: null,
+        activities: programDaily.filter((item) => item.date >= start && item.date < end).reduce((sum, item) => sum + Number(item.total), 0),
       };
     });
   }
   const totals = chartData.reduce(
     (accumulator, item) => ({
       blogPosts: accumulator.blogPosts + item.blogPosts,
+      activities: accumulator.activities + item.activities,
     }),
-    { blogPosts: 0 },
+    { blogPosts: 0, activities: 0 },
   );
 
   return (
@@ -370,9 +371,11 @@ function PublishingChart({ data, daily, today, direction, locale }) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <PublishingLegend direction={direction} locale={locale} />
+          <PublishingLegend direction={direction} />
           <p className="sr-only">
-            {m.chartSummary.replace("{count}", totals.blogPosts)}
+            {m.chartSummary
+              .replace("{blogCount}", totals.blogPosts)
+              .replace("{activityCount}", totals.activities)}
           </p>
           <details className="mt-4 border-t border-border pt-3">
             <summary className="cursor-pointer text-sm font-bold text-brand-primary outline-none focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2">
@@ -403,7 +406,7 @@ function PublishingChart({ data, daily, today, direction, locale }) {
                         {item.label}
                       </th>
                       <td className="px-2 py-2 text-end">{item.blogPosts}</td>
-                      <td className="px-2 py-2 text-end">{m.unavailable}</td>
+                      <td className="px-2 py-2 text-end">{item.activities}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -576,6 +579,7 @@ export default function DashboardOverviewPage({ locale }) {
         <PublishingChart
           data={data.publishing}
           daily={data.publishingDaily}
+          programDaily={data.programPublishingDaily}
           today={data.today}
           direction={locale === "en" ? "ltr" : "rtl"}
           locale={locale}
