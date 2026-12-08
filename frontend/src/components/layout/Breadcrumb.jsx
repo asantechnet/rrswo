@@ -2,10 +2,11 @@ import { ChevronRight, Home } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { localizedPath } from "../../lib/localizedPath";
-import { assetUrl } from "../../config/site";
+import { useWebsiteOptions } from "../../websiteOptions/websiteOptionsContext";
 
 export default function Breadcrumb({ locale, page, detailTitle, detailCategory }) {
   const { t } = useTranslation();
+  const { websiteOptions } = useWebsiteOptions();
   const homePath = localizedPath(locale);
   const pageTitle = detailTitle ?? t(`navigation.${page.key}`);
   const breadcrumbTitle = detailCategory ?? pageTitle;
@@ -17,7 +18,7 @@ export default function Breadcrumb({ locale, page, detailTitle, detailCategory }
       className="relative isolate mt-[4.75rem] flex min-h-52 items-center overflow-hidden px-5 py-12 sm:px-8 lg:mt-[5.5rem] lg:min-h-[19.125rem]"
     >
       <img
-        src={assetUrl("media/breadcrumb.jpg")}
+        src={websiteOptions.breadcrumbBackgroundUrl}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 -z-20 size-full object-cover object-center"

@@ -9,6 +9,7 @@ import { DashboardOverviewLoading } from "../pages/DashboardOverviewPage";
 import { AdministratorProfileLoading } from "../pages/AdministratorProfilePage";
 import { EmailConfigurationLoading } from "../pages/EmailConfigurationPage";
 import { BrandingSettingsLoading } from "../pages/BrandingSettingsPage";
+import { WebsiteOptionsLoading } from "../pages/WebsiteOptionsPage";
 import { BlogEditorSkeleton } from "../pages/BlogEditorPage";
 import { JobEditorSkeleton } from "../pages/JobEditorPage";
 import { ServiceEditorSkeleton } from "../pages/ServiceEditorPage";
@@ -26,6 +27,7 @@ import EditorPage from "./editor/EditorPage";
 import { MediaGridSkeleton } from "../media/MediaGrid";
 import { mediaMessages } from "../media/mediaMessages";
 import { brandingMessages } from "../branding/brandingMessages";
+import { websiteOptionsMessages } from "../websiteOptions/websiteOptionsMessages";
 import { blogMessages } from "../blog/blogMessages";
 import { programMessages } from "../programs/programMessages";
 
@@ -37,6 +39,7 @@ function DashboardPageLoading({ locale, path }) {
   if (path === "profile") return <AdministratorProfileLoading />;
   if (path === "email-configuration") return <EmailConfigurationLoading locale={locale} />;
   if (path === "branding") return <BrandingSettingsLoading messages={brandingMessages[locale] ?? brandingMessages.en} />;
+  if (path === "website-options") return <WebsiteOptionsLoading messages={websiteOptionsMessages[locale] ?? websiteOptionsMessages.en} />;
   if (path === "footer") return <FooterSettingsLoading locale={locale} />;
   if (path === "about") return <AboutSettingsLoading locale={locale} />;
   if (path === "home") return <HomeHeroLoading locale={locale} />;

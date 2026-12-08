@@ -60,10 +60,6 @@ class BrandingController extends Controller
 
                 $settings->primary_color = strtolower($request->validated('primary_color'));
                 $settings->secondary_color = strtolower($request->validated('secondary_color'));
-                if ($request->has('show_donate_button')) {
-                    $settings->show_donate_button = $request->boolean('show_donate_button');
-                }
-
                 foreach ([
                     'dark_logo' => ['path' => 'dark_logo_path', 'media' => 'dark_logo_media_id'],
                     'white_logo' => ['path' => 'white_logo_path', 'media' => 'white_logo_media_id'],

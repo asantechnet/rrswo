@@ -15,7 +15,6 @@ export async function saveBranding({
   removeFavicon,
   removeWhiteLogo,
   secondaryColor,
-  showDonateButton,
   whiteLogo,
   whiteLogoMediaId,
 }) {
@@ -24,7 +23,6 @@ export async function saveBranding({
   const formData = new FormData();
   formData.append("primary_color", primaryColor);
   formData.append("secondary_color", secondaryColor);
-  formData.append("show_donate_button", showDonateButton ? "1" : "0");
   formData.append("remove_dark_logo", removeDarkLogo ? "1" : "0");
   formData.append("remove_white_logo", removeWhiteLogo ? "1" : "0");
   formData.append("remove_favicon", removeFavicon ? "1" : "0");

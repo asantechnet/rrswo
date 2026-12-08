@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { MessageCircle, Send } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { assetUrl } from "../../config/site";
+import { useWebsiteOptions } from "../../websiteOptions/websiteOptionsContext";
 import Button from "../ui/Button";
 import Field from "../ui/Field";
 import DropdownSelect from "../ui/DropdownSelect";
@@ -14,6 +14,7 @@ import { phoneDigits, useFooterSettings } from "../../content/footerSettingsCont
 export default function ContactForm() {
   const { t, i18n } = useTranslation();
   const { settings, status, refresh } = useFooterSettings();
+  const { websiteOptions } = useWebsiteOptions();
   const whatsappNumber = phoneDigits(settings?.phone);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const {
@@ -53,7 +54,7 @@ export default function ContactForm() {
       <div className="mx-auto max-w-7xl rounded-lg bg-[#edf2ff] p-4 sm:p-6 lg:p-12">
         <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="relative min-h-80 overflow-hidden rounded-lg border border-brand-primary/10 bg-brand-primary shadow-card lg:col-span-5 lg:min-h-full">
-            <img src={assetUrl("media/contact.png")} alt={t("contact.imageAlt")} className="absolute inset-0 size-full object-cover" />
+            <img src={websiteOptions.contactUsImageUrl} alt={t("contact.imageAlt")} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/80 via-brand-primary/10 to-transparent" />
             <div className="absolute bottom-4 start-4 end-4 rounded-lg border border-white/50 bg-white/90 p-4 shadow-sm backdrop-blur-md">
               <div className="flex items-center gap-3">

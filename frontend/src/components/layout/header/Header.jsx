@@ -9,11 +9,11 @@ import NavigationDropdown from "./NavigationDropdown";
 import QuickContact from "./QuickContact";
 import IconButton from "../../ui/IconButton";
 import RrswoLogo from "../../brand/RrswoLogo";
-import { useBranding } from "../../../branding/brandingContext";
+import { useWebsiteOptions } from "../../../websiteOptions/websiteOptionsContext";
 
 export default function Header({ locale, slug }) {
   const { t } = useTranslation();
-  const { branding } = useBranding();
+  const { websiteOptions } = useWebsiteOptions();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -84,7 +84,7 @@ export default function Header({ locale, slug }) {
             onNavigate={navigate}
             light={hasSolidHeader}
           />
-          {branding.showDonateButton && <Link to={localizedPath(locale, "contact-us")} className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md bg-brand-secondary px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{t("donate")}</Link>}
+          {websiteOptions.showDonateButton && <Link to={localizedPath(locale, "contact-us")} className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md bg-brand-secondary px-4 text-sm font-bold text-white transition hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{t("donate")}</Link>}
         </div>
 
         <div className="flex items-center gap-1.5 xl:hidden">
@@ -154,7 +154,7 @@ export default function Header({ locale, slug }) {
             <NavigationDropdown key={`${item.key}-${isMenuOpen}`} item={item} locale={locale} slug={slug} mobile active={isActiveSection(item)} onNavigate={() => setIsMenuOpen(false)} triggerClassName={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-start text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10"}`} />
           ) : <Link key={item.key} to={localizedPath(locale, item.slug)} aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined} onClick={() => setIsMenuOpen(false)} className={`rounded-lg px-4 py-3 text-base font-bold transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"}`}>{t(`navigation.${item.key}`)}</Link>)}
 
-          {branding.showDonateButton && <div className="mt-auto pt-5"><Link to={localizedPath(locale, "contact-us")} onClick={() => setIsMenuOpen(false)} className="block rounded-lg bg-brand-secondary px-4 py-3 text-center text-base font-bold text-white transition hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{t("donate")}</Link></div>}
+          {websiteOptions.showDonateButton && <div className="mt-auto pt-5"><Link to={localizedPath(locale, "contact-us")} onClick={() => setIsMenuOpen(false)} className="block rounded-lg bg-brand-secondary px-4 py-3 text-center text-base font-bold text-white transition hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{t("donate")}</Link></div>}
 
         </nav>
       </aside>

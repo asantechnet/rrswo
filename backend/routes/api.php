@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\PublicVacancyController;
 use App\Http\Controllers\Api\SectionSettingsController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\VacancyController;
+use App\Http\Controllers\Api\WebsiteOptionsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/profile/email-change/verify/{pendingEmailChange}', EmailChangeVerificationController::class)
@@ -41,6 +42,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 });
 
 Route::get('/branding', [BrandingController::class, 'show']);
+Route::get('/website-options', [WebsiteOptionsController::class, 'show']);
 Route::get('/home-hero', [HomeHeroController::class, 'show']);
 Route::middleware('auth:sanctum')->get('/home-hero/edit', [HomeHeroController::class, 'edit']);
 Route::middleware('auth:sanctum')->put('/home-hero', [HomeHeroController::class, 'update']);
@@ -61,6 +63,7 @@ Route::get('/public/programs/{slug}', [PublicProgramController::class, 'show']);
 // POST is intentional: PHP reliably populates multipart file uploads for POST
 // requests, while PUT multipart handling varies by server/runtime.
 Route::middleware('auth:sanctum')->post('/branding', [BrandingController::class, 'update']);
+Route::middleware('auth:sanctum')->put('/website-options', [WebsiteOptionsController::class, 'update']);
 
 Route::middleware('auth:sanctum')->apiResource('media', MediaController::class)
     ->only(['index', 'store', 'destroy']);

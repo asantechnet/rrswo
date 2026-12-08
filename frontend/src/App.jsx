@@ -54,6 +54,8 @@ import AuthPages from "./auth/AuthPages";
 import { AuthProvider } from "./auth/AuthProvider";
 import { DashboardAccess, LoginAccess } from "./auth/DashboardAccess";
 import BrandingProvider from "./branding/BrandingProvider";
+import WebsiteOptionsProvider from "./websiteOptions/WebsiteOptionsProvider";
+import WebsiteOptionsPage from "./dashboard/pages/WebsiteOptionsPage";
 
 function LocalizedSite() {
   const { pathname, search } = useLocation();
@@ -92,6 +94,8 @@ function LocalizedSite() {
             <EmailConfigurationPage locale={locale} />
           ) : dashboardPath === "branding" ? (
             <BrandingSettingsPage locale={locale} />
+          ) : dashboardPath === "website-options" ? (
+            <WebsiteOptionsPage locale={locale} />
           ) : dashboardPath === "media" ? (
             <MediaLibraryPage locale={locale} />
           ) : dashboardPath === "testimonial" || dashboardPath === "banner" ? (
@@ -201,11 +205,13 @@ const router = createBrowserRouter([{ path: "*", element: <RouteContent /> }], {
 export default function App() {
   return (
     <BrandingProvider>
-      <FooterSettingsProvider>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
-      </FooterSettingsProvider>
+      <WebsiteOptionsProvider>
+        <FooterSettingsProvider>
+        <AuthProvider>
+          <RouterProvider router={router} />
+        </AuthProvider>
+        </FooterSettingsProvider>
+      </WebsiteOptionsProvider>
     </BrandingProvider>
   );
 }

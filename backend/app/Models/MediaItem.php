@@ -49,4 +49,10 @@ class MediaItem extends Model
         return in_array($this->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true)
             && $this->file_size <= 5 * 1024 * 1024;
     }
+
+    public function isWebsiteImageCompatible(): bool
+    {
+        return in_array($this->mime_type, ['image/jpeg', 'image/png', 'image/webp'], true)
+            && $this->file_size <= self::MAX_FILE_SIZE_KILOBYTES * 1024;
+    }
 }

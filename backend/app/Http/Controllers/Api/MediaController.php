@@ -14,6 +14,7 @@ use App\Models\HomeHeroSetting;
 use App\Models\InformationEntry;
 use App\Models\MediaItem;
 use App\Models\User;
+use App\Models\WebsiteOption;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -116,6 +117,20 @@ class MediaController extends Controller
             }
             if ($branding->favicon_media_id === $media->id) {
                 $usage[] = 'branding.favicon';
+            }
+        }
+
+        $websiteOptions = WebsiteOption::query()
+            ->where('breadcrumb_background_media_id', $media->id)
+            ->orWhere('contact_us_media_id', $media->id)
+            ->first();
+
+        if ($websiteOptions !== null) {
+            if ($websiteOptions->breadcrumb_background_media_id === $media->id) {
+                $usage[] = 'website_options.breadcrumb_background';
+            }
+            if ($websiteOptions->contact_us_media_id === $media->id) {
+                $usage[] = 'website_options.contact_us_image';
             }
         }
 

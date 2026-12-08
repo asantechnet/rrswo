@@ -22,7 +22,6 @@ class BrandingSettingsResource extends JsonResource
         return [
             'primary_color' => $this->primary_color,
             'secondary_color' => $this->secondary_color,
-            'show_donate_button' => (bool) $this->show_donate_button,
             'dark_logo_url' => $this->darkLogoMedia?->url() ?? $this->assetUrl($this->dark_logo_path),
             'white_logo_url' => $this->whiteLogoMedia?->url() ?? $this->assetUrl($this->white_logo_path),
             'favicon_url' => $this->faviconMedia?->url() ?? $this->assetUrl($this->favicon_path),

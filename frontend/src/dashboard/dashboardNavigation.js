@@ -35,6 +35,7 @@ export const dashboardNavigation = [
   { key: "banner", path: "banner", icon: PanelTop, group: "setup" },
   { key: "branding", path: "branding", icon: Palette, group: "setup" },
   { key: "footer", path: "footer", icon: FileText, group: "setup" },
+  { key: "websiteOptions", path: "website-options", icon: PanelTop, group: "setup" },
   { key: "emailConfiguration", path: "email-configuration", icon: Mail, group: "setup" },
   { key: "profile", path: "profile", icon: UserRound, group: "account" },
 ];
