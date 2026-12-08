@@ -82,7 +82,7 @@ class PublicProgramController extends Controller
         return ['data' => ProgramCategory::query()
             ->whereHas('programs', fn ($programs) => $programs->publiclyEligible($locale))
             ->with(['translations' => fn ($translations) => $translations->where('locale', $locale)])
-            ->orderBy('id')
+            ->orderByDesc('id')
             ->get()
             ->map(fn (ProgramCategory $category) => ['id' => $category->id, 'slug' => $category->slug, 'name' => $category->translations->first()?->name])];
     }

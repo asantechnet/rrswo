@@ -36,7 +36,7 @@ export default function Header({ locale, slug }) {
 
   const publicNavigation = navigationItems.map((item) => item.key === "activities" && programCategories.length ? {
     ...item,
-    children: programCategories.map((category) => ({ key: `program-category-${category.id}`, slug: `activities/category/${category.slug}`, label: category.name })),
+    children: programCategories.slice(0, 5).map((category) => ({ key: `program-category-${category.id}`, slug: `activities/category/${category.slug}`, label: category.name })),
   } : item);
 
   useEffect(() => {
