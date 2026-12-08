@@ -10,10 +10,11 @@ export const localeMetadata = {
 
 export const navigationItems = [
   { key: "home", slug: "" },
-  { key: "about", slug: "about-us", children: [{ key: "ourMission", slug: "about-us", hash: "#our-mission" }, { key: "ourVision", slug: "about-us", hash: "#our-vision" }, { key: "policies", slug: "policies", parent: "about" }, { key: "reports", slug: "reports", parent: "about" }, { key: "successStory", slug: "success-story", parent: "about" }, { key: "jobs", slug: "jobs" }] },
+  { key: "about", slug: "about-us", children: [{ key: "ourMission", slug: "about-us", hash: "#our-mission" }, { key: "ourVision", slug: "about-us", hash: "#our-vision" }, { key: "policies", slug: "policies", parent: "about" }, { key: "reports", slug: "reports", parent: "about" }, { key: "successStory", slug: "success-story", parent: "about" }] },
   { key: "activities", slug: "activities" },
   { key: "projects", slug: "projects", children: [{ key: "ongoingProjects", slug: "projects/ongoing" }, { key: "completedProjects", slug: "projects/completed" }] },
   { key: "blog", slug: "blog" },
+  { key: "jobs", slug: "jobs" },
   { key: "contact", slug: "contact-us" },
 ];
 

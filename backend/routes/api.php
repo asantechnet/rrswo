@@ -54,6 +54,7 @@ Route::middleware('auth:sanctum')->put('/about-settings', [AboutSettingsControll
 Route::get('/public/blog-posts', [PublicBlogController::class, 'index']);
 Route::get('/public/projects', [ProjectController::class, 'publicIndex']);
 Route::get('/public/programs', [PublicProgramController::class, 'index']);
+Route::get('/public/program-categories', [PublicProgramController::class, 'categories']);
 Route::get('/public/services', [ServiceController::class, 'publicIndex']);
 Route::get('/public/vacancies', [PublicVacancyController::class, 'index']);
 Route::get('/public/vacancies/{slug}', [PublicVacancyController::class, 'show']);

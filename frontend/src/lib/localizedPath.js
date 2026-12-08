@@ -11,6 +11,9 @@ export function parseLocalizedPath(pathname) {
   const activitySlug = activitySegments[0] === "activities" && activitySegments.length === 2
     ? activitySegments[1]
     : null;
+  const activityCategorySlug = activitySegments[0] === "activities" && activitySegments[1] === "category" && activitySegments.length === 3
+    ? activitySegments[2]
+    : null;
   const blogSlug = blogSegments[0] === "blog" && blogSegments.length === 2
     ? blogSegments[1]
     : null;
@@ -22,8 +25,9 @@ export function parseLocalizedPath(pathname) {
     locale,
     slug,
     dashboardPath,
-    page: activitySlug ? pageBySlug.activities : blogSlug ? pageBySlug.blog : jobSlug ? pageBySlug.jobs : pageBySlug[slug] ?? null,
+    page: activitySlug || activityCategorySlug ? pageBySlug.activities : blogSlug ? pageBySlug.blog : jobSlug ? pageBySlug.jobs : pageBySlug[slug] ?? null,
     activitySlug,
+    activityCategorySlug,
     blogSlug,
     jobSlug,
   };

@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { localizedPath } from "../../../lib/localizedPath";
 
-export default function NavigationDropdown({ item, locale, slug, mobile = false, active = false, triggerClassName = "", onNavigate }) {
+export default function NavigationDropdown({ item, locale, slug, mobile = false, active = false, triggerClassName = "", onNavigate, allowParentNavigation = false }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const { hash } = useLocation();
@@ -29,16 +29,7 @@ export default function NavigationDropdown({ item, locale, slug, mobile = false,
       onBlur={closeOnBlur}
       onKeyDown={handleKeyDown}
     >
-      <button
-        type="button"
-        aria-controls={contentId}
-        aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
-        className={triggerClassName}
-      >
-        {t(`navigation.${item.key}`)}
-        <ChevronDown aria-hidden="true" className={`size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
-      </button>
+      {allowParentNavigation ? <div className={triggerClassName}><Link to={localizedPath(locale, item.slug)} onClick={() => onNavigate?.()} className={mobile ? "min-w-0 flex-1" : ""}>{t(`navigation.${item.key}`)}</Link><button type="button" aria-label={t(`navigation.${item.key}`)} aria-controls={contentId} aria-expanded={open} onClick={() => setOpen((value) => !value)} className="grid size-5 shrink-0 place-items-center"><ChevronDown aria-hidden="true" className={`size-4 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} /></button></div> : <button type="button" aria-controls={contentId} aria-expanded={open} onClick={() => setOpen((value) => !value)} className={triggerClassName}>{t(`navigation.${item.key}`)}<ChevronDown aria-hidden="true" className={`size-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} /></button>}
       <div
         id={contentId}
         aria-hidden={!open}
@@ -59,7 +50,7 @@ export default function NavigationDropdown({ item, locale, slug, mobile = false,
                 onClick={() => { setOpen(false); onNavigate?.(); }}
                 className={`group flex min-h-11 items-center justify-between gap-4 rounded-md px-3 py-2.5 text-start text-sm font-bold text-brand-primary transition-colors hover:bg-brand-secondary/10 focus-visible:bg-brand-secondary/10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-secondary ${active && slug === child.slug && hash === (child.hash ?? "") ? "bg-brand-secondary/10" : ""}`}
               >
-                <span>{t(`navigation.${child.key}`)}</span>
+                <span>{child.label ?? t(`navigation.${child.key}`)}</span>
                 <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-brand-secondary transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 motion-reduce:transition-none" />
               </Link>
             ))}

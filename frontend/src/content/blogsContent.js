@@ -1,7 +1,5 @@
 export const blogPageContent = {
   en: {
-    eyebrow: "News and perspectives",
-    title: "Media and News",
     description: "Thoughtful updates on education, health, rights, and the community-led work that shapes stronger futures.",
     featured: "Featured story",
     latest: "Latest stories",
@@ -20,8 +18,6 @@ export const blogPageContent = {
     copied: "Link copied",
   },
   fa: {
-    eyebrow: "خبرها و دیدگاه‌ها",
-    title: "رسانه و خبرها",
     description: "تازه‌ترین مطالب دربارهٔ آموزش، صحت، حقوق و کارهای جامعه‌محوری که آینده‌های نیرومندتر می‌سازند.",
     featured: "داستان برگزیده",
     latest: "تازه‌ترین داستان‌ها",
@@ -40,8 +36,6 @@ export const blogPageContent = {
     copied: "پیوند کاپی شد",
   },
   ps: {
-    eyebrow: "خبرونه او لیدلوري",
-    title: "رسنۍ او خبرونه",
     description: "د زده‌کړې، روغتیا، حقونو او ټولنه‌محور کارونو په اړه تازه مطالب چې پیاوړې راتلونکې جوړوي.",
     featured: "غوره شوې کیسه",
     latest: "وروستۍ کیسې",

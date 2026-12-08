@@ -10,6 +10,7 @@ import QuickContact from "./QuickContact";
 import IconButton from "../../ui/IconButton";
 import RrswoLogo from "../../brand/RrswoLogo";
 import { useWebsiteOptions } from "../../../websiteOptions/websiteOptionsContext";
+import { listPublicProgramCategories } from "../../../content/programApi";
 
 export default function Header({ locale, slug }) {
   const { t } = useTranslation();
@@ -17,6 +18,7 @@ export default function Header({ locale, slug }) {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [programCategories, setProgramCategories] = useState([]);
   const hasSolidHeader = slug !== "" || isScrolled;
 
   useEffect(() => {
@@ -25,6 +27,17 @@ export default function Header({ locale, slug }) {
     window.addEventListener("scroll", updateScrollState, { passive: true });
     return () => window.removeEventListener("scroll", updateScrollState);
   }, [slug]);
+
+  useEffect(() => {
+    let active = true;
+    listPublicProgramCategories(locale).then((categories) => { if (active) setProgramCategories(categories); }).catch(() => { if (active) setProgramCategories([]); });
+    return () => { active = false; };
+  }, [locale]);
+
+  const publicNavigation = navigationItems.map((item) => item.key === "activities" && programCategories.length ? {
+    ...item,
+    children: programCategories.map((category) => ({ key: `program-category-${category.id}`, slug: `activities/category/${category.slug}`, label: category.name })),
+  } : item);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
@@ -70,8 +83,8 @@ export default function Header({ locale, slug }) {
           aria-label="Primary navigation"
           className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex"
         >
-          {navigationItems.map((item) => item.children ? (
-            <NavigationDropdown key={item.key} item={item} locale={locale} slug={slug} active={isActiveSection(item)} triggerClassName={`${linkClass(isActiveSection(item))} inline-flex items-center gap-1`} />
+          {publicNavigation.map((item) => item.children ? (
+            <NavigationDropdown key={item.key} item={item} locale={locale} slug={slug} active={isActiveSection(item)} allowParentNavigation={item.key === "activities"} triggerClassName={`${linkClass(isActiveSection(item))} inline-flex items-center gap-1`} />
           ) : <Link key={item.key} to={localizedPath(locale, item.slug)} aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined} className={linkClass(item.key !== "home" && isActiveSection(item))}>{t(`navigation.${item.key}`)}</Link>)}
 
         </nav>
@@ -150,8 +163,8 @@ export default function Header({ locale, slug }) {
           className="ui-popover-scroll mt-5 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto"
           aria-label="Mobile primary navigation"
         >
-          {navigationItems.map((item) => item.children ? (
-            <NavigationDropdown key={`${item.key}-${isMenuOpen}`} item={item} locale={locale} slug={slug} mobile active={isActiveSection(item)} onNavigate={() => setIsMenuOpen(false)} triggerClassName={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-start text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10"}`} />
+          {publicNavigation.map((item) => item.children ? (
+            <NavigationDropdown key={`${item.key}-${isMenuOpen}`} item={item} locale={locale} slug={slug} mobile active={isActiveSection(item)} allowParentNavigation={item.key === "activities"} onNavigate={() => setIsMenuOpen(false)} triggerClassName={`flex w-full items-center justify-between rounded-lg px-4 py-3 text-start text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10"}`} />
           ) : <Link key={item.key} to={localizedPath(locale, item.slug)} aria-current={isActiveSection(item) ? (slug === item.slug ? "page" : "location") : undefined} onClick={() => setIsMenuOpen(false)} className={`rounded-lg px-4 py-3 text-base font-bold transition ${isActiveSection(item) ? "bg-brand-primary text-white" : "text-ink hover:bg-brand-secondary/10 hover:text-brand-primary"}`}>{t(`navigation.${item.key}`)}</Link>)}
 
           {websiteOptions.showDonateButton && <div className="mt-auto pt-5"><Link to={localizedPath(locale, "contact-us")} onClick={() => setIsMenuOpen(false)} className="block rounded-lg bg-brand-secondary px-4 py-3 text-center text-base font-bold text-white transition hover:bg-[var(--brand-secondary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">{t("donate")}</Link></div>}

@@ -54,12 +54,7 @@ export default function JobsPage({ locale }) {
   return (
     <main className="bg-white px-5 pb-6 pt-16 sm:px-8 sm:pt-20 lg:pt-24">
       <div className="mx-auto max-w-7xl">
-        <header className="mx-auto max-w-3xl text-center">
-          <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><BriefcaseBusiness aria-hidden="true" className="size-5" />{content.eyebrow}</p>
-          <h1 className="mt-4 font-heading text-h2 font-extrabold leading-tight tracking-tight text-brand-primary">{content.title}</h1>
-        </header>
-
-        <div className="mt-10 flex items-center justify-between gap-4 border-y border-border py-4 sm:mt-12">
+        <div className="flex items-center justify-between gap-4 border-y border-border py-4">
           <SearchField className="min-w-0 flex-1 sm:max-w-xs" id="jobs-search" label={content.search} clearLabel={labels.clearSearch} placeholder={content.searchPlaceholder} maxLength={100} value={search} dir={dir} onChange={(e) => { setSearch(e.target.value); setPage(1); }} onClear={() => { setSearch(""); setPage(1); }} />
           <FilterPopover hideTitle dir={dir} title={content.filters} open={isFilterOpen} onOpenChange={(open) => { if (open) setPendingFilters(selectedFilters); setIsFilterOpen(open); }} activeFilterCount={Object.values(selectedFilters).reduce((count, values) => count + (values?.length || 0), 0)} activeFiltersLabel={labels.activeFilters} clearLabel={labels.resetFilters} applyLabel={labels.applyFilters} onClear={() => { setPendingFilters({}); setSelectedFilters({}); setPage(1); setIsFilterOpen(false); }} onApply={() => { setSelectedFilters(pendingFilters); setPage(1); }} trigger={<Button aria-label={content.filters} variant="outline" startIcon={<SlidersHorizontal className="size-4" />}><span className="hidden md:inline">{content.filters}</span></Button>}>
             {filterGroups.map((group) => <fieldset key={group.key}><legend className="text-sm font-extrabold text-ink">{group.label}</legend><div className="mt-2.5 grid gap-2">{group.values.map((value) => <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm text-muted transition hover:bg-surface-muted" key={value}><input checked={pendingFilters[group.key]?.includes(value) ?? false} className="size-4 rounded border-border text-brand-primary focus:ring-brand-secondary" onChange={() => toggleFilter(group.key, value)} type="checkbox" />{value}</label>)}</div></fieldset>)}

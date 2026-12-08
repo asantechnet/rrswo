@@ -59,7 +59,7 @@ import WebsiteOptionsPage from "./dashboard/pages/WebsiteOptionsPage";
 
 function LocalizedSite() {
   const { pathname, search } = useLocation();
-  const { locale, slug, page, activitySlug, blogSlug, jobSlug, dashboardPath } =
+  const { locale, slug, page, activitySlug, activityCategorySlug, blogSlug, jobSlug, dashboardPath } =
     parseLocalizedPath(pathname);
   const authRoute = getAuthRoute(dashboardPath);
 
@@ -170,7 +170,7 @@ function LocalizedSite() {
         </main>
       ) : (
         <>
-          {!blogSlug && !jobSlug && !activitySlug && <Breadcrumb locale={locale} page={page} />}
+          {!blogSlug && !jobSlug && !activitySlug && <Breadcrumb categorySlug={activityCategorySlug} locale={locale} page={page} />}
           {activitySlug ? (
             <ActivityDetailPage key={`${locale}:${activitySlug}`} locale={locale} page={page} slug={activitySlug} />
           ) : blogSlug ? (
@@ -184,7 +184,7 @@ function LocalizedSite() {
           ) : ["policies", "reports", "successStory"].includes(page.key) ? (
             <InformationPage key={`${locale}:${page.slug}`} locale={locale} page={page.slug} />
           ) : page.key === "activities" ? (
-            <ActivitiesPage locale={locale} />
+            <ActivitiesPage locale={locale} categorySlug={activityCategorySlug} />
           ) : page.key === "blog" ? (
             <BlogPage key={locale} locale={locale} />
           ) : page.key === "jobs" ? (

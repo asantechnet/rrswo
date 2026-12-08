@@ -31,6 +31,7 @@ export async function deleteProgramCategory(id) {
 }
 
 export const listPublicPrograms = (params) => httpClient.get("/public/programs", { params }).then((response) => response.data);
+export const listPublicProgramCategories = (locale) => httpClient.get("/public/program-categories", { params: { locale } }).then((response) => response.data.data);
 export const getPublicProgram = (slug, locale) => httpClient.get(`/public/programs/${encodeURIComponent(slug)}`, { params: { locale } }).then((response) => response.data.data);
 
 export function mapProgram(program, locale) {

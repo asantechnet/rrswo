@@ -1,7 +1,5 @@
 export const activityPageContent = {
   en: {
-    eyebrow: "Field updates",
-    title: "Programs with communities.",
     description: "A curated view of RRSWO programme updates, from classroom support and health awareness to protection and emergency coordination.",
     readMore: "View program",
     details: "Program details",
@@ -14,8 +12,6 @@ export const activityPageContent = {
     back: "Back to programs",
   },
   fa: {
-    eyebrow: "گزارش‌های میدانی",
-    title: "برنامه‌ها در کنار جوامع.",
     description: "مروری برگزیده بر برنامه‌های RRSWO؛ از پشتیبانی صنف‌ها و آگاهی‌دهی صحی تا حمایت و هماهنگی در وضعیت‌های اضطراری.",
     readMore: "دیدن برنامه",
     details: "جزئیات برنامه",
@@ -28,8 +24,6 @@ export const activityPageContent = {
     back: "بازگشت به برنامه‌ها",
   },
   ps: {
-    eyebrow: "میداني تازه معلومات",
-    title: "له ټولنو سره پروګرامونه.",
     description: "د RRSWO د پروګرامونو غوره تازه معلومات؛ د ټولګیو له ملاتړ او روغتیايي پوهاوي څخه تر خوندیتوب او بیړنۍ همغږۍ پورې.",
     readMore: "برنامه وګورئ",
     details: "د برنامه جزیات",

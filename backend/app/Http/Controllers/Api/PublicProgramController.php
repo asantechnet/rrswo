@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Blog\BlogText;
 use App\Http\Controllers\Controller;
 use App\Models\Program;
+use App\Models\ProgramCategory;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -72,6 +73,18 @@ class PublicProgramController extends Controller
         return $query->orderByDesc('published_at')->orderByDesc('id')
             ->paginate($input['per_page'] ?? 12)
             ->through(fn (Program $program): array => $this->shape($program));
+    }
+
+    public function categories(Request $request): array
+    {
+        $locale = $request->validate(['locale' => ['required', Rule::in(['en', 'fa', 'ps'])]])['locale'];
+
+        return ['data' => ProgramCategory::query()
+            ->whereHas('programs', fn ($programs) => $programs->publiclyEligible($locale))
+            ->with(['translations' => fn ($translations) => $translations->where('locale', $locale)])
+            ->orderBy('id')
+            ->get()
+            ->map(fn (ProgramCategory $category) => ['id' => $category->id, 'slug' => $category->slug, 'name' => $category->translations->first()?->name])];
     }
 
     public function show(Request $request, string $slug): array

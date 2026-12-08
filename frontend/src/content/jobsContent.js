@@ -1,7 +1,5 @@
 export const jobsPageContent = {
   en: {
-    eyebrow: "Work with RRSWO",
-    title: "Current opportunities",
     filters: "Filters",
     filterHint: "Refine opportunities by team, type, or location.",
     clearFilters: "Clear filters",
@@ -23,8 +21,6 @@ export const jobsPageContent = {
     related: "Other opportunities",
   },
   fa: {
-    eyebrow: "همکاری با RRSWO",
-    title: "فرصت‌های کاری فعلی",
     filters: "فیلترها",
     filterHint: "فرصت‌ها را بر اساس بخش، نوع قرارداد یا موقعیت محدود کنید.",
     clearFilters: "پاک کردن فیلترها",
@@ -46,8 +42,6 @@ export const jobsPageContent = {
     related: "فرصت‌های دیگر",
   },
   ps: {
-    eyebrow: "له RRSWO سره کار وکړئ",
-    title: "اوسنۍ کاري فرصتونه",
     filters: "فلټرونه",
     filterHint: "فرصتونه د ټیم، دندې ډول یا ځای له مخې محدود کړئ.",
     clearFilters: "فلټرونه پاک کړئ",

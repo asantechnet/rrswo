@@ -26,15 +26,3 @@ informationMessages.ps.pageDescriptions = {
   "success-story": "د بریا کیسې او په وېبپاڼه کې د هغو خپرېدل اداره کړئ.",
 };
 
-Object.assign(informationMessages.en, {
-  publicEyebrow: { policies: "Our standards", reports: "Our reporting", "success-story": "Stories from communities" },
-  publicTitle: { policies: "Policies that guide our work.", reports: "Reports and accountability.", "success-story": "Stories of change." },
-});
-Object.assign(informationMessages.fa, {
-  publicEyebrow: { policies: "استانداردهای ما", reports: "گزارش‌دهی ما", "success-story": "داستان‌هایی از جوامع" },
-  publicTitle: { policies: "پالیسی‌های راهنمای کار ما.", reports: "گزارش‌ها و پاسخگویی.", "success-story": "داستان‌های تغییر." },
-});
-Object.assign(informationMessages.ps, {
-  publicEyebrow: { policies: "زموږ معیارونه", reports: "زموږ راپور ورکول", "success-story": "د ټولنو کیسې" },
-  publicTitle: { policies: "تګلارې چې زموږ کار رهبري کوي.", reports: "راپورونه او حساب ورکونه.", "success-story": "د بدلون کیسې." },
-});

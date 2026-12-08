@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BookHeart, ChartColumn, Download, FileText } from "lucide-react";
+import { Download } from "lucide-react";
 import Button from "../components/ui/Button";
 import Dialog from "../components/ui/Dialog";
 import Skeleton from "../components/ui/Skeleton";
@@ -15,7 +15,6 @@ function ReportDates({ item, locale, messages }) {
 
 export default function InformationPage({ locale, page }) {
   const m = informationMessages[locale] ?? informationMessages.en;
-  const PageIcon = page === "policies" ? FileText : page === "reports" ? ChartColumn : BookHeart;
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState("loading");
   const [attempt, setAttempt] = useState(0);
@@ -33,11 +32,7 @@ export default function InformationPage({ locale, page }) {
   const contentLayout = page === "policies" || page === "reports" ? "grid gap-5 lg:grid-cols-2" : "space-y-4";
 
   return <main className="mx-auto mb-6 min-h-72 max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-    <header className="mx-auto max-w-3xl text-center">
-      <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><PageIcon aria-hidden="true" className="size-5" />{m.publicEyebrow[page]}</p>
-      <h1 className="mt-4 font-heading text-h2 font-extrabold leading-tight tracking-tight text-brand-primary">{m.publicTitle[page]}</h1>
-    </header>
-    <div className="mt-10 lg:mt-12">
+    <div>
       {status === "loading" && (page === "success-story" ? <div role="status" aria-label={m.loading} className={storyGrid}>{[0, 1, 2, 3].map((item) => <div key={item} className="overflow-hidden rounded-lg border border-border bg-white shadow-card"><Skeleton className="aspect-[4/3] w-full rounded-none" /><div className="p-4"><Skeleton className="h-5 w-3/4" /></div></div>)}</div> : <div role="status" aria-label={m.loading} className={contentLayout}>{[0, 1, 2, 3].map((item) => <Skeleton key={item} className="h-40 w-full" />)}</div>)}
       {status === "error" && <div role="alert" className="text-center"><p>{m.publicFailed}</p><Button className="mt-4" onClick={retry}>{m.retry}</Button></div>}
       {status === "ready" && !items.length && <p className="text-center text-muted">{m.publicEmpty}</p>}

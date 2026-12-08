@@ -1,4 +1,4 @@
-import { Newspaper, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import BlogCard from "../components/blog/BlogCard";
 import { blogPageContent } from "../content/blogsContent";
 import { blogRepository } from "../content/blogRepository";
@@ -28,11 +28,7 @@ export default function BlogPage({ locale }) {
   return (
     <main className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl">
-        <header className="mx-auto max-w-3xl text-center">
-          <p className="flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-brand-secondary"><Newspaper aria-hidden="true" className="size-5" />{content.eyebrow}</p>
-          <h1 className="mt-4 font-heading text-h2 font-extrabold leading-tight tracking-tight text-brand-primary">{content.title}</h1>
-        </header>
-        <div className="mt-10 flex items-center justify-between gap-4 border-y border-border py-4 sm:mt-12">
+        <div className="flex items-center justify-between gap-4 border-y border-border py-4">
           <SearchField className="min-w-0 flex-1 sm:max-w-xs" id="blog-search" label={m.search} clearLabel={labels.clearSearch} placeholder={m.searchPlaceholder} maxLength={100} value={search} dir={dir} onChange={(e) => { setSearch(e.target.value); setPage(1); }} onClear={() => { setSearch(""); setPage(1); }} />
           <FilterPopover hideTitle dir={dir} title={m.filters} open={filterOpen} onOpenChange={(open) => { if (open) setPending(filters); setFilterOpen(open); }} activeFilterCount={filters.length} activeFiltersLabel={labels.activeFilters} clearLabel={labels.resetFilters} applyLabel={labels.applyFilters} onClear={() => { setPending([]); setFilters([]); setPage(1); setFilterOpen(false); }} onApply={() => { setFilters(pending); setPage(1); }} trigger={<Button aria-label={m.filters} variant="outline" startIcon={<SlidersHorizontal className="size-4" />}><span className="hidden md:inline">{m.filters}</span></Button>}>
             <fieldset><legend className="text-sm font-extrabold text-ink">{m.category}</legend><div className="mt-2.5 grid gap-2">{state.categories?.length ? state.categories.map((category) => <label className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-sm text-muted transition hover:bg-surface-muted" key={category.id}><Checkbox checked={pending.includes(category.id)} onChange={() => setPending((current) => current.includes(category.id) ? current.filter((id) => id !== category.id) : [...current, category.id])} />{category.name}</label>) : <p className="text-sm text-muted">{m.noCategories}</p>}</div></fieldset>
