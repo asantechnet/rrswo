@@ -15,7 +15,7 @@ export default function ContactForm() {
   const { t, i18n } = useTranslation();
   const { settings, status, refresh } = useFooterSettings();
   const { websiteOptions } = useWebsiteOptions();
-  const whatsappNumber = phoneDigits(settings?.phone);
+  const whatsappNumber = phoneDigits(settings?.whatsapp_phone);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const {
     register,

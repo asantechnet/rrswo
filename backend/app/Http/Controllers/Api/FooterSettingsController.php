@@ -13,7 +13,7 @@ class FooterSettingsController extends Controller
     {
         $setting = FooterSetting::query()->where('site_key', 'site')->first();
 
-        return response()->json(['data' => $setting ? $setting->only(['translations', 'phone', 'email', 'instagram', 'facebook', 'twitter', 'youtube']) : $this->defaults()]);
+        return response()->json(['data' => $setting ? $setting->only(['translations', 'phone', 'whatsapp_phone', 'email', 'instagram', 'facebook', 'twitter', 'youtube']) : $this->defaults()]);
     }
 
     public function update(Request $request): JsonResponse
@@ -24,6 +24,12 @@ class FooterSettingsController extends Controller
                 $digits = preg_replace('/\D/', '', $value);
                 if (strlen($digits) < 8 || strlen($digits) > 15) {
                     $fail('The phone number must contain 8 to 15 digits.');
+                }
+            }],
+            'whatsapp_phone' => ['bail', 'nullable', 'string', 'max:30', 'regex:/^\+[1-9][0-9 ()-]{7,28}$/', function (string $attribute, mixed $value, \Closure $fail): void {
+                $digits = preg_replace('/\D/', '', $value);
+                if (strlen($digits) < 8 || strlen($digits) > 15) {
+                    $fail('The WhatsApp phone number must contain 8 to 15 digits.');
                 }
             }],
             'email' => ['required', 'email', 'max:255'],
@@ -37,7 +43,7 @@ class FooterSettingsController extends Controller
             $rules[$field] = ['nullable', 'string', 'max:2048', 'url:http,https'];
         }
         $validated = $request->validate($rules);
-        foreach (['instagram', 'facebook', 'twitter', 'youtube'] as $field) {
+        foreach (['whatsapp_phone', 'instagram', 'facebook', 'twitter', 'youtube'] as $field) {
             $validated[$field] = $validated[$field] ?? null;
         }
         FooterSetting::query()->updateOrCreate(['site_key' => 'site'], $validated);
@@ -53,7 +59,7 @@ class FooterSettingsController extends Controller
                 'fa' => ['description' => 'همراه با جوامع برای کرامت، فرصت و تغییر پایدار.', 'address' => 'کابل، افغانستان'],
                 'ps' => ['description' => 'له ټولنو سره د کرامت، فرصت او تلپاتې بدلون لپاره کار کوو.', 'address' => 'کابل، افغانستان'],
             ],
-            'phone' => '+93 79 433 0304', 'email' => 'info@rrswo.org',
+            'phone' => '+93 79 433 0304', 'whatsapp_phone' => null, 'email' => 'info@rrswo.org',
             'instagram' => null, 'facebook' => null, 'twitter' => null, 'youtube' => null,
         ];
     }

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class FooterSetting extends Model
 {
-    protected $fillable = ['site_key', 'translations', 'phone', 'email', 'instagram', 'facebook', 'twitter', 'youtube'];
+    protected $fillable = ['site_key', 'translations', 'phone', 'whatsapp_phone', 'email', 'instagram', 'facebook', 'twitter', 'youtube'];
 
     protected function casts(): array
     {

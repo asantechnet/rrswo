@@ -37,7 +37,7 @@ export default function Footer({ locale }) {
   const { t } = useTranslation();
   const { settings, status } = useFooterSettings();
   const { register, handleSubmit, formState: { errors } } = useForm();
-  const whatsappNumber = phoneDigits(settings?.phone);
+  const whatsappNumber = phoneDigits(settings?.whatsapp_phone);
 
   function requestUpdates({ phone }) {
     if (status !== "ready" || !whatsappNumber) return;
@@ -101,7 +101,7 @@ export default function Footer({ locale }) {
           <FooterLinks items={exploreLinks} locale={locale} />
         </div>
 
-        <div className="flex flex-col space-y-2 lg:items-center lg:justify-center lg:space-y-5">
+        <div className="flex flex-col space-y-6 lg:items-center lg:justify-center lg:space-y-5">
           <Link aria-label="RRSWO home" to={localizedPath(locale)}>
             <RrswoLogo className="w-32 xl:w-36" />
           </Link>
@@ -109,7 +109,7 @@ export default function Footer({ locale }) {
             {status === "loading" ? <Skeleton className="inline-block h-6 w-64 max-w-full" /> : status === "error" && !settings ? <span role="status">{locale === "en" ? "Footer information could not be loaded." : locale === "fa" ? "اطلاعات پاورقی بارگذاری نشد." : "د پاورقۍ معلومات پورته نه شول."}</span> : settings?.translations?.[locale]?.description}
           </p>
           {(settings?.phone || settings?.email) && (
-            <div className="flex flex-col gap-1 text-sm text-ink lg:items-center">
+            <div className="flex flex-col gap-3 text-sm text-ink lg:items-center lg:gap-1">
               {settings.phone && (
                 <p>{t("contact.ways.phoneTitle")}: {" "}<a className="text-brand-primary hover:underline" dir="ltr" href={`tel:+${phoneDigits(settings.phone)}`}>{settings.phone}</a></p>
               )}
@@ -154,7 +154,7 @@ export default function Footer({ locale }) {
 
       <hr className="border-ink/15" />
 
-      <div className="flex flex-col items-start justify-between gap-2 text-xs text-ink sm:text-sm md:flex-row md:items-center md:text-base">
+      <div className="flex flex-col items-center justify-between gap-2 text-center text-xs text-ink sm:text-sm md:flex-row md:text-start md:text-base">
         <p>
           © {new Date().getFullYear()} {content.rrswo}. {content.copyright}
         </p>
