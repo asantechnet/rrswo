@@ -10,6 +10,7 @@ frontend/node_modules/
 frontend/.codex-full-verify/
 frontend/dist/
 frontend/.env
+frontend/.env.production
 
 # Local scaffolding remnants
 .laravel-scaffold/
