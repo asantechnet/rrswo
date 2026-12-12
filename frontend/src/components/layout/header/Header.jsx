@@ -67,7 +67,7 @@ export default function Header({ locale, slug }) {
         hasSolidHeader ? "bg-white shadow-[0_0.5rem_1.5rem_var(--brand-primary-shadow-09)]" : "bg-transparent shadow-none"
       }`}
     >
-      <div className="relative mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[5.5rem] lg:px-10 xl:px-0">
+      <div className="relative mx-auto flex h-[4.75rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[5.5rem] lg:px-10 xl:px-6 2xl:px-0">
         <Link
           to={localizedPath(locale)}
           aria-label="RRSWO home"
